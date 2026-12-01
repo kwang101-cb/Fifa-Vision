@@ -1,0 +1,40 @@
+,dtype,n_missing,pct_missing,n_unique,example
+competition,object,0,0.0,1,FIFA World Cup
+season,int64,0,0.0,2,2018
+match_id,int64,0,0.0,128,7525
+match_date,object,0,0.0,48,2018-06-14
+kick_off_local,object,0,0.0,10,15:00:00.000
+stage,object,0,0.0,6,Group Stage
+home_team,object,0,0.0,40,Russia
+away_team,object,0,0.0,40,Saudi Arabia
+final_score,object,0,0.0,25,5-0
+event_id,object,0,0.0,3200,b9d7b536-849d-4d66-8c5d-12cb
+period,int64,0,0.0,5,1
+period_name,object,0,0.0,5,1st half
+match_minute,object,0,0.0,141,6
+game_clock,object,0,0.0,2511,05:26
+period_elapsed,object,0,0.0,3195,00:05:26.653
+team,object,0,0.0,40,Saudi Arabia
+player,object,0,0.0,727,Yasir Gharsan Al Shahrani
+position,object,0,0.0,25,Left Back
+outcome,object,0,0.0,8,Blocked
+on_target,bool,0,0.0,2,False
+is_goal,bool,0,0.0,2,False
+is_shootout,bool,0,0.0,2,False
+xg,float64,0,0.0,1522,0.0113
+shot_type,object,0,0.0,4,Open Play
+body_part,object,0,0.0,4,Right Foot
+technique,object,0,0.0,7,Normal
+play_pattern,object,0,0.0,9,From Throw In
+under_pressure,bool,0,0.0,2,False
+first_time,bool,0,0.0,2,False
+x,float64,0,0.0,340,103.0
+y,float64,0,0.0,414,21.0
+end_x,float64,0,0.0,235,106.0
+end_y,float64,0,0.0,326,24.0
+end_z,float64,1050,32.8,78,nan
+possession,int64,0,0.0,257,13
+clip_start_period_elapsed,object,0,0.0,2903,00:04:15.960
+clip_start_game_clock,object,0,0.0,2354,04:15
+clip_start_event,object,0,0.0,9,Pass
+seconds_from_possession_start,float64,0,0.0,711,70.7

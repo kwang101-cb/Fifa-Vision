@@ -1,0 +1,8 @@
+{
+ "backbone": "efficientnet_b0",
+ "n_frames": 16,
+ "t_start": 4.0,
+ "t_end": "shot_t - 1.5",
+ "missing_clip_ids": [],
+ "failed": []
+}

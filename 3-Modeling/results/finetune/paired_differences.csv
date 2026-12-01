@@ -1,0 +1,11 @@
+question,comparison,metric,difference,95% CI,CI excludes 0,P(diff > 0)
+Q1 lift over frozen video-only,fine-tuned minus Challenger: video-only mean-pool + LogReg,AUC,0.012,"[-0.051, +0.084]",False,0.62
+Q1 lift over frozen video-only,fine-tuned minus Challenger: video-only mean-pool + LogReg,AP,-0.015,"[-0.108, +0.071]",False,0.42
+Q1 lift over frozen video-only,fine-tuned minus Video-only LSTM (Part 1),AUC,-0.003,"[-0.111, +0.111]",False,0.5
+Q1 lift over frozen video-only,fine-tuned minus Video-only LSTM (Part 1),AP,0.005,"[-0.109, +0.107]",False,0.58
+Q2 gap to geometry-only,fine-tuned minus Geometry-only LogReg (full context),AUC,-0.145,"[-0.229, -0.055]",True,0.0
+Q2 gap to geometry-only,fine-tuned minus Geometry-only LogReg (full context),AP,-0.241,"[-0.338, -0.120]",True,0.0
+Q2 gap to xG,fine-tuned minus StatsBomb xG,AUC,-0.23,"[-0.310, -0.139]",True,0.0
+Q2 gap to xG,fine-tuned minus StatsBomb xG,AP,-0.363,"[-0.468, -0.227]",True,0.0
+vs frozen multimodal,fine-tuned minus Champion: multimodal LogReg (video + geometry),AUC,-0.126,"[-0.191, -0.059]",True,0.0
+vs frozen multimodal,fine-tuned minus Champion: multimodal LogReg (video + geometry),AP,-0.174,"[-0.260, -0.069]",True,0.0

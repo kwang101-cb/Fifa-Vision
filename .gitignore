@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Data
+.DS_Store
+all_event_clips/
+data/
+preliminary_training/
+research/
+scripts/
+Raw_Data/

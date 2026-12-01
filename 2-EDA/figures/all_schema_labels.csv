@@ -1,0 +1,53 @@
+,dtype,n_missing,pct_missing,n_unique,example
+clip_id,object,0,0.0,505,ARG_KSA_001_P1_2
+clip_file,object,0,0.0,505,clips/ARG_KSA_001_P1_2.mp4
+youtube_id,object,0,0.0,19,taD7yT6Bmi0
+status,object,0,0.0,1,ok
+video_shot_t_s,float64,0,0.0,505,251.95
+video_clip_start_s,float64,0,0.0,505,241.95
+clip_duration_s,float64,0,0.0,1,13.0
+shot_t_in_clip_s,float64,0,0.0,1,10.0
+possession_start_t_in_clip_s,float64,0,0.0,436,-72.07
+competition,object,0,0.0,1,FIFA World Cup
+season,int64,0,0.0,2,2022
+match_id,int64,0,0.0,19,3857300
+match_date,object,0,0.0,18,2022-11-22
+kick_off_local,object,0,0.0,8,10:00:00.000
+stage,object,0,0.0,5,Group Stage
+home_team,object,0,0.0,14,Argentina
+away_team,object,0,0.0,15,Saudi Arabia
+final_score,object,0,0.0,13,1-2
+event_id,object,0,0.0,505,529aa3ea-3b3d-460c-8e1e-1162
+period,int64,0,0.0,4,1
+period_name,object,0,0.0,4,1st half
+match_minute,object,0,0.0,131,2
+game_clock,object,0,0.0,483,01:34
+period_elapsed,object,0,0.0,505,00:01:34.952
+team,object,0,0.0,17,Argentina
+player,object,0,0.0,192,Lionel Andrés Messi Cuccitti
+position,object,0,0.0,24,Right Center Forward
+outcome,object,0,0.0,7,Saved
+on_target,bool,0,0.0,2,True
+is_goal,bool,0,0.0,2,False
+is_shootout,bool,0,0.0,1,False
+xg,float64,0,0.0,434,0.1531
+shot_type,object,0,0.0,3,Open Play
+body_part,object,0,0.0,4,Left Foot
+technique,object,0,0.0,7,Normal
+play_pattern,object,0,0.0,9,Regular Play
+under_pressure,bool,0,0.0,2,False
+first_time,bool,0,0.0,2,True
+x,float64,0,0.0,162,104.5
+y,float64,0,0.0,164,44.5
+end_x,float64,0,0.0,96,117.6
+end_y,float64,0,0.0,183,40.3
+end_z,float64,165,32.7,60,0.2
+possession,int64,0,0.0,200,3
+clip_start_period_elapsed,object,0,0.0,462,00:00:12.883
+clip_start_game_clock,object,0,0.0,451,00:12
+clip_start_event,object,0,0.0,8,Ball Recovery
+seconds_from_possession_start,float64,0,0.0,313,82.1
+n_players_freeze_frame,int64,0,0.0,20,16
+has_360,bool,0,0.0,2,True
+qa_wide_view_at_shot,object,504,99.8,1,nan
+on_disk,bool,0,0.0,1,True

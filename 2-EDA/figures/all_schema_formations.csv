@@ -1,0 +1,9 @@
+,dtype,n_missing,pct_missing,n_unique,example
+tournament,object,0,0.0,2,FIFA World Cup 2022
+match_id,int64,0,0.0,128,3857254
+period,int64,0,0.0,4,1
+minute,int64,0,0.0,82,0
+second,int64,0,0.0,60,0
+team,object,0,0.0,40,Denmark
+type,object,0,0.0,2,Starting XI
+formation,int64,0,0.0,17,352

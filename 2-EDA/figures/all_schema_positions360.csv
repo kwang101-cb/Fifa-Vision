@@ -1,0 +1,8 @@
+,dtype,n_missing,pct_missing,n_unique,example
+match_id,int32,0,0.0,64,3857254
+event_uuid,object,0,0.0,203882,9266e43f-c76a-413b-8c25-9b61
+teammate,bool,0,0.0,2,True
+actor,bool,0,0.0,2,False
+keeper,bool,0,0.0,2,False
+x,float32,0,0.0,1833801,45.648155
+y,float32,0,0.0,1844939,28.233793
