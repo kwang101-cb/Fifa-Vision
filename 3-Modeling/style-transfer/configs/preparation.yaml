@@ -1,0 +1,16 @@
+seed: 3407
+still_fps: 1
+real_end_seconds: 8.0
+minimum_scene_seconds: 1.0
+eval_matches: 4
+eval_match_ids: []
+eval_clips: 20
+anime_reference_frames: 1000
+clip_batch_size: 16
+frames_per_eval_clip: 4
+force: false
+shot_mix:
+  wide: 0.45
+  medium: 0.35
+  closeup: 0.15
+  crowd: 0.05

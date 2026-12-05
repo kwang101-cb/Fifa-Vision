@@ -1,0 +1,46 @@
+track: diffusion
+seed: 3407
+base_family: sd15_anime
+base_model: gsdf/Counterfeit-V3.0
+base_model_revision: main  # Resolved and logged as an exact commit when training starts.
+benchmark_steps: 500
+max_run_seconds: 6000
+allow_long_run: false
+negative_prompt: photo, realistic, 3d render, blurry, deformed, extra limbs, text, watermark
+validation_prompts:
+  - s2a_style, soccer match, players in blue and white kits, wide stadium view
+  - s2a_style, soccer players running, red and yellow kits, medium view
+  - s2a_style, soccer player in a green kit, close-up view
+  - s2a_style, spectators in a soccer stadium
+style_lora:
+  trigger_token: s2a_style
+  rank: 32
+  learning_rate: 0.0001
+  target_steps: 3000
+  checkpoint_every: 500
+  warmup_steps: 100
+  gradient_accumulation_steps: 4
+  gradient_checkpointing: true
+  buckets: [[768, 448], [640, 512], [512, 512], [512, 640], [448, 768]]
+image_pipeline:
+  resolution: [768, 448]
+  fallback_resolution: [640, 384]
+  strengths: [0.35, 0.5, 0.65, 0.75]
+  default_strength: 0.5
+  default_scales: [0.8, 0.6, 0.75]
+  controls:
+    lineart_anime:
+      model: lllyasviel/control_v11p_sd15s2_lineart_anime
+      scales: [0.6, 1.0]
+    depth:
+      model: lllyasviel/control_v11f1p_sd15_depth
+      scales: [0.4, 0.8]
+    openpose:
+      model: lllyasviel/control_v11p_sd15_openpose
+      scales: [0.5, 1.0]
+animatediff:
+  frames: 16
+  temporal_fps: 12
+  context_stride: 4
+  dtype: bfloat16
+  enable_vae_slicing: true

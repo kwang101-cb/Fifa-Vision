@@ -1,0 +1,204 @@
+"""Train SD1.5 UNet attention LoRA weights with resumable optimizer state."""
+
+from __future__ import annotations
+
+from contextlib import nullcontext
+from pathlib import Path
+import re
+import time
+
+import numpy as np
+import pandas as pd
+from PIL import Image, ImageOps
+import torch
+import torch.nn.functional as F
+from torch.utils.data import DataLoader, Dataset
+from torchvision import transforms
+
+from eval.contact_sheet import contact_sheet
+from s2a.runtime import (atomic_json, benchmark_result, capture_rng_state, restore_rng_state,
+                         save_checkpoint, seed_everything, tracked_run)
+
+
+class CaptionedStills(Dataset):
+    def __init__(self, manifest_path: Path, approved_only: bool, seed: int, buckets: list):
+        self.rows = pd.read_csv(manifest_path)
+        self.reviewed = approved_only
+        if approved_only:
+            self.rows = self.rows.loc[self.rows.approved.astype(str).str.lower().isin({"true", "1"})]
+            if not 150 <= len(self.rows) <= 300:
+                raise ValueError("Full LoRA training requires 150–300 approved stills in lora_curated.csv.")
+        if self.rows.empty:
+            raise ValueError("The LoRA manifest has no usable images")
+        if (self.rows.shot_type == "closeup").mean() > .2:
+            raise ValueError("LoRA close-ups must comprise at most 20% of training stills")
+        if not self.rows.caption.str.startswith("s2a_style,").all():
+            raise ValueError("Each LoRA caption must start with 's2a_style,'")
+        self.buckets = [tuple(size) for size in buckets]
+        self.transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize((.5,) * 3, (.5,) * 3)])
+
+    def __len__(self):
+        return len(self.rows)
+
+    def __getitem__(self, index):
+        row = self.rows.iloc[index]
+        with Image.open(row.image_path) as image:
+            image = image.convert("RGB")
+            ratio = image.width / image.height
+            size = min(self.buckets, key=lambda bucket: abs(np.log(ratio / (bucket[0] / bucket[1]))))
+            pixels = self.transform(ImageOps.fit(image, size, method=Image.Resampling.LANCZOS))
+        return pixels, row.caption
+
+
+def train_lora(data, config: dict, device, mode: str = "benchmark", resume: str = "", hf_token=False) -> dict:
+    from diffusers import DDPMScheduler, StableDiffusionPipeline
+    from diffusers.optimization import get_scheduler
+    from diffusers.utils import convert_state_dict_to_diffusers
+    from huggingface_hub import model_info
+    from peft import LoraConfig, get_peft_model_state_dict, set_peft_model_state_dict
+
+    if mode not in {"benchmark", "train"}:
+        raise ValueError("LoRA mode must be benchmark or train")
+    seed_everything(config["seed"])
+    options = config["style_lora"]
+    filename = "lora_curated.csv" if mode == "train" else "lora_candidates.csv"
+    dataset = CaptionedStills(data.prepared / filename, mode == "train", config["seed"], options["buckets"])
+    state = torch.load(resume, map_location="cpu", weights_only=False) if resume else None
+    with tracked_run(data, "diffusion", config, f"style-lora-{mode}") as (mlflow, output):
+        revision = config["base_model_revision"]
+        if state is not None:
+            if re.fullmatch(r"[0-9a-f]{40}", revision) and revision != state["base_model_revision"]:
+                raise ValueError("Checkpoint base-model revision differs from the selected model")
+            revision = state["base_model_revision"]
+        elif not re.fullmatch(r"[0-9a-f]{40}", revision):
+            info = model_info(config["base_model"], revision=revision, token=hf_token)
+            revision = info.sha
+            mlflow.set_tag("base_model_license", (info.card_data or {}).get("license", "see model card"))
+        mlflow.log_params({"base_model": config["base_model"], "base_model_revision": revision,
+                           "rank": options["rank"], "reviewed_data": dataset.reviewed,
+                           "training_images": len(dataset)})
+        pipe = StableDiffusionPipeline.from_pretrained(config["base_model"], revision=revision,
+            token=hf_token, torch_dtype=torch.float32, safety_checker=None, requires_safety_checker=False)
+        pipe.vae.requires_grad_(False)
+        pipe.text_encoder.requires_grad_(False)
+        pipe.unet.requires_grad_(False)
+        pipe.unet.add_adapter(LoraConfig(r=options["rank"], lora_alpha=options["rank"],
+            init_lora_weights="gaussian", target_modules=["to_q", "to_k", "to_v", "to_out.0"]))
+        pipe.to(device)
+        pipe.unet.train()
+        if options["gradient_checkpointing"]:
+            pipe.unet.enable_gradient_checkpointing()
+        trainable = [parameter for parameter in pipe.unet.parameters() if parameter.requires_grad]
+        optimizer = torch.optim.AdamW(trainable, lr=options["learning_rate"], weight_decay=.01)
+        lr_scheduler = get_scheduler("constant_with_warmup", optimizer=optimizer,
+                                     num_warmup_steps=options["warmup_steps"])
+        noise_scheduler = DDPMScheduler.from_config(pipe.scheduler.config)
+        step, epoch, next_batch, resume_rng = 0, 0, 0, None
+        if state is not None:
+            set_peft_model_state_dict(pipe.unet, state["lora"])
+            optimizer.load_state_dict(state["optimizer"])
+            lr_scheduler.load_state_dict(state["lr_scheduler"])
+            step, epoch = state["step"], state["epoch"]
+            next_batch = state.get("next_batch", 0)
+            resume_rng = state.get("rng")
+        target_steps = options["target_steps"]
+        start_step, started = step, time.perf_counter()
+        accumulation = options["gradient_accumulation_steps"]
+        optimizer.zero_grad(set_to_none=True)
+        microstep, accumulated_loss = 0, 0.0
+        result, stop_reason = {}, "target_steps_complete"
+        checkpoint = output / "checkpoints" / "latest.pt"
+
+        def save():
+            lora = get_peft_model_state_dict(pipe.unet)
+            save_checkpoint(checkpoint, {"lora": lora, "optimizer": optimizer.state_dict(),
+                "lr_scheduler": lr_scheduler.state_dict(), "step": step, "epoch": epoch,
+                "next_batch": next_batch, "rng": capture_rng_state(),
+                "base_model_revision": revision, "config": config})
+            lora_path = output / "checkpoints" / f"step_{step:06d}"
+            StableDiffusionPipeline.save_lora_weights(str(lora_path),
+                unet_lora_layers=convert_state_dict_to_diffusers(lora), safe_serialization=True)
+            atomic_json(lora_path / "base_model.json", {"repo_id": config["base_model"], "revision": revision})
+            mlflow.set_tags({"checkpoint_path": str(checkpoint), "lora_path": str(lora_path)})
+            return lora_path
+
+        while step < target_steps:
+            generator = torch.Generator().manual_seed(config["seed"] + epoch)
+            order = torch.randperm(len(dataset), generator=generator).tolist()
+            loader = DataLoader(dataset, batch_size=1, sampler=order[next_batch:], num_workers=0,
+                                generator=generator)
+            if resume_rng is not None:
+                restore_rng_state(resume_rng)
+                resume_rng = None
+            for batch_index, (pixels, captions) in enumerate(loader, start=next_batch):
+                next_batch = batch_index + 1
+                pixels = pixels.to(device)
+                tokens = pipe.tokenizer(list(captions), max_length=pipe.tokenizer.model_max_length,
+                    padding="max_length", truncation=True, return_tensors="pt").input_ids.to(device)
+                with torch.no_grad():
+                    latents = pipe.vae.encode(pixels).latent_dist.sample() * pipe.vae.config.scaling_factor
+                    hidden = pipe.text_encoder(tokens)[0]
+                noise = torch.randn_like(latents)
+                timesteps = torch.randint(0, noise_scheduler.config.num_train_timesteps,
+                                           (latents.shape[0],), device=device)
+                noisy = noise_scheduler.add_noise(latents, noise, timesteps)
+                target = noise_scheduler.get_velocity(latents, noise, timesteps) \
+                    if noise_scheduler.config.prediction_type == "v_prediction" else noise
+                autocast = torch.autocast("cuda", dtype=torch.bfloat16) if device.type == "cuda" else nullcontext()
+                with autocast:
+                    prediction = pipe.unet(noisy, timesteps, encoder_hidden_states=hidden).sample
+                    loss = F.mse_loss(prediction.float(), target.float())
+                if not torch.isfinite(loss):
+                    raise FloatingPointError(f"Non-finite LoRA loss at step {step}")
+                (loss / accumulation).backward()
+                accumulated_loss += float(loss.detach()) / accumulation
+                microstep += 1
+                if microstep % accumulation:
+                    continue
+                torch.nn.utils.clip_grad_norm_(trainable, 1.0)
+                optimizer.step()
+                lr_scheduler.step()
+                optimizer.zero_grad(set_to_none=True)
+                step += 1
+                mlflow.log_metrics({"loss": accumulated_loss, "learning_rate": lr_scheduler.get_last_lr()[0]}, step=step)
+                accumulated_loss = 0.0
+                if step % options["checkpoint_every"] == 0:
+                    save()
+                completed = step - start_step
+                if completed == config["benchmark_steps"]:
+                    if device.type == "cuda":
+                        torch.cuda.synchronize(device)
+                        mlflow.log_metric("peak_gpu_bytes", torch.cuda.max_memory_allocated(device))
+                    result = benchmark_result(mlflow, completed, time.perf_counter() - started, target_steps - start_step)
+                    if mode == "benchmark" or (result["projected_wall_seconds"] > 7200 and not config["allow_long_run"]):
+                        stop_reason = "benchmark_complete" if mode == "benchmark" else "long_run_approval_required"
+                        break
+                if step >= target_steps or time.perf_counter() - started >= config["max_run_seconds"]:
+                    stop_reason = "target_steps_complete" if step >= target_steps else "time_budget_reached"
+                    break
+            else:
+                epoch += 1
+                next_batch = 0
+                continue
+            break
+        if not result and step > start_step:
+            result = benchmark_result(mlflow, step - start_step, time.perf_counter() - started, target_steps - start_step)
+        lora_path = save()
+        pipe.unet.eval()
+        paths = []
+        with torch.inference_mode():
+            for index, prompt in enumerate(config["validation_prompts"]):
+                image = pipe(prompt, negative_prompt=config["negative_prompt"], width=768, height=448,
+                    num_inference_steps=20, generator=torch.Generator(device=device).manual_seed(config["seed"] + index)).images[0]
+                path = output / f"validation_{index:02d}.png"
+                image.save(path)
+                paths.append(str(path))
+        contact_sheet(paths, output / "validation.png")
+        mlflow.log_artifact(str(output / "validation.png"))
+        mlflow.log_artifacts(str(lora_path), artifact_path="lora")
+        result.update({"status": stop_reason, "step": step, "checkpoint": str(checkpoint),
+                       "lora_path": str(lora_path), "base_model_revision": revision,
+                       "reviewed_data": dataset.reviewed, "run_id": mlflow.active_run().info.run_id})
+        atomic_json(output / "result.json", result)
+        mlflow.log_artifact(str(output / "result.json"))
+        return result

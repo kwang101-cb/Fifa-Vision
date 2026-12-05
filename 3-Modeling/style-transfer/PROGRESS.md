@@ -1,0 +1,86 @@
+# Progress ledger
+
+## Project status
+
+**Current phase:** Training pipeline implemented for image CycleGAN and SD1.5 style LoRA.
+Environment readiness is assumed satisfactory per the owner's instruction. AI environment
+version 6 is the requested runtime. GPU training results will be recorded after execution.
+
+**Last updated:** 2026-12-05
+
+## Completed setup
+
+- Created two independent notebook sources: CycleGAN and Diffusers/AnimateDiff.
+- Created the managed Unity Catalog volumes
+  `kwang_serverless_stable_catalog.kwang_fifa_vision.soccer_goal_metadata` and
+  `kwang_serverless_stable_catalog.kwang_fifa_vision.anime_raw_media`.
+- Uploaded `labels.csv`, `video_sync.csv`, all 505 freeze-frame JSON files, and all 505 MP4s
+  from `Raw_Data/preliminary_training/clips` to `soccer_goal_metadata`. The unrelated
+  `Raw_Data/all_event_clips` collection is excluded.
+- Completed anime uploads to `anime_raw_media` using the explicitly selected `KWANG_FEVM`
+  profile. All 141 clips (5,468,877,445 bytes) have matching local and remote byte counts.
+  A second scan queued zero uploads and found zero partial downloads. `uploads/UPLOAD_STATUS.md`
+  and `uploads/anime_upload_ledger.json` record verified completions and attempt results.
+- Imported the two source-format notebooks and README into
+  `/Workspace/k.wang@databricks.com/Fifa-Vision/StyleTransfer`.
+- Defined the shared local/Databricks data-loading contract (including resolved clip paths) and
+  CUDA-first device selection.
+- Updated the hardware plan to two H100 80 GB GPUs, one per track, running concurrently in
+  independent single-GPU runtimes with separate MLflow experiments required for future runs.
+- Deployed saved job `449476492070857` (**FIFA Vision - Style Transfer Training**) with shared
+  preparation/baselines followed by parallel CycleGAN and diffusion training tasks.
+- Requested `databricks_ai_v6`. The workspace rejected built-in base environment selection with
+  `Only custom base environments ... are currently supported`, so the saved job uses Standard
+  environment version 6 and notebook dependency installation. `artifacts/deployment.json`
+  records the actual selected environment.
+- Added checkpoint resume including optimizer and RNG state, CycleGAN image-pool state, model
+  revision pinning, and numerical regression tests for the shared evaluation/data contracts.
+- Submitted pilot run `319396854557227`. The most recent job status is `RUNNING` on
+  `prepare_and_baselines`; `train_cyclegan` and `train_diffusion` wait for that dependency.
+  Each training task is configured for a 500-step benchmark on its own H100.
+- Six local code regression tests passed. All Python sources, YAML configurations, and the job
+  definition parsed successfully. GPU training metrics and outputs remain pending execution.
+
+## Environment assumption
+
+The owner explicitly requested proceeding with implementation and treating the environments as
+satisfactory. The pipeline selects `databricks_ai_v6` and proceeds directly to preparation,
+baseline evaluation, and the two training tasks. The historical checklist below is informational.
+
+## Historical Phase 0 verification table
+
+| Check | Result | Notes |
+|---|---|---|
+| Python version | Pending | Record separately for each GPU runtime. |
+| PyTorch version / CUDA build | Pending | Record the H100-compatible build and driver per track. |
+| H100 B capability and SD1.5 smoke test | Pending | Run in diffusion notebook and log to MLflow. |
+| H100 A capability and CycleGAN forward/backward | Pending | Run in CycleGAN notebook and log to MLflow. |
+| `StableDiffusionControlNetImg2ImgPipeline` | Pending | Record exact installed API name/version. |
+| `MultiControlNetModel` | Pending | Record exact installed API name/version. |
+| `MotionAdapter` | Pending | Record exact installed API name/version. |
+| `AnimateDiffVideoToVideoControlNetPipeline` / fallback | Pending | Do not substitute without recording it. |
+| AnimateDiff FreeNoise API | Pending | Check `enable_free_noise` or documented equivalent. |
+| `WanVideoToVideoPipeline`, `WanVACEPipeline` / successors | Pending | Record exact installed API name/version. |
+
+## Dataset status
+
+- Preliminary training data: `labels.csv`, `video_sync.csv`, `freeze_frames/`, and exactly the
+  505 MP4s in `Raw_Data/preliminary_training/clips` belong in `soccer_goal_metadata`.
+- `Raw_Data/all_event_clips` is intentionally excluded from this project volume.
+- Anime media is synchronized incrementally from completed owner-supplied MP4s in
+  `Raw_Data/anime`. See `uploads/UPLOAD_STATUS.md` for the current counts and remaining files.
+
+## Next gate
+
+Run the saved training job in `benchmark` mode. Preparation writes frame manifests, sample
+grids, and identity/cartoon baseline metrics. The dependent CycleGAN and diffusion tasks each
+run up to 500 optimizer steps and write MLflow losses, checkpoints, grids, and throughput.
+
+Full LoRA training uses 150–300 reviewed stills from `prepared/v1/lora_curated.csv` with an
+`approved` column. Pilot benchmarks use the automatically filtered caption candidates and are
+tagged with `reviewed_data=false`. Anime source-video splits need episode provenance review
+before reporting final held-out evaluation results.
+
+Temporal CycleGAN training, controlled-video sweeps, Wan, and the final comparison report remain
+later phases. The ControlNet image and AnimateDiff pipeline constructors are included for the
+diffusion inference stages.

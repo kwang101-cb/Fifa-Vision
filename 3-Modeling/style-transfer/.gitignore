@@ -1,0 +1,20 @@
+# Private / generated media and model artifacts
+artifacts/
+outputs/
+checkpoints/
+wandb/
+tensorboard/
+data/
+__pycache__/
+uploads/.anime_upload.lock
+uploads/*.tmp
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+*.mp4
+*.mov
+*.mkv
+*.png
+*.jpg
+*.npz

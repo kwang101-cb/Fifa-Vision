@@ -1,0 +1,48 @@
+# Shared private-research configuration. Read this from every later pipeline stage.
+project_name: soccer2anime
+seed: 3407
+temporal_fps: 12
+databricks_environment: databricks_ai_v6
+
+hardware:
+  concurrent_tracks: 2
+  cyclegan:
+    gpu_model: NVIDIA H100
+    gpu_count: 1
+    vram_gb: 80
+  diffusion:
+    gpu_model: NVIDIA H100
+    gpu_count: 1
+    vram_gb: 80
+
+paths:
+  # Local mode defaults to <repo>/Raw_Data. Override with S2A_LOCAL_RAW_ROOT when needed.
+  local_raw_data_root: Raw_Data
+  local_real_clips: Raw_Data/preliminary_training/clips
+  local_anime_media: Raw_Data/anime
+  databricks_catalog: kwang_serverless_stable_catalog
+  databricks_schema: kwang_fifa_vision
+  databricks_preliminary_training: /Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/soccer_goal_metadata
+  databricks_anime_media: /Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media
+  databricks_artifacts: /Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/style_transfer_artifacts
+
+working_resolution:
+  cyclegan: [960, 540]
+  diffusion: [768, 448]
+  diffusion_fallback: [640, 384]
+  wan: [832, 480]
+
+output:
+  fps_mode: twos
+  codec: libx264
+  pixel_format: yuv420p
+  crf: 18
+  upscale_to_1080p: false
+  keep_original_audio: true
+  keep_original_overlays: true
+
+privacy:
+  upload_preliminary_training_mp4: true
+  upload_all_event_clips_mp4: false
+  publish_weights_or_derived_media: false
+  anime_upload_state: incremental_sync

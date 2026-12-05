@@ -1,0 +1,63 @@
+{
+  "name": "FIFA Vision - Style Transfer Training",
+  "max_concurrent_runs": 1,
+  "performance_target": "PERFORMANCE_OPTIMIZED",
+  "tags": {"project": "soccer2anime", "aidevkit_project": "fifa-vision"},
+  "parameters": [
+    {"name": "run_mode", "default": "benchmark"},
+    {"name": "allow_long_run", "default": "false"},
+    {"name": "cyclegan_resume", "default": ""},
+    {"name": "diffusion_resume", "default": ""}
+  ],
+  "environments": [
+    {"environment_key": "ai_v6", "spec": {"base_environment": "databricks_ai_v6"}}
+  ],
+  "tasks": [
+    {
+      "task_key": "prepare_and_baselines",
+      "environment_key": "ai_v6",
+      "compute": {"hardware_accelerator": "GPU_1xH100"},
+      "timeout_seconds": 7000,
+      "max_retries": 0,
+      "notebook_task": {
+        "notebook_path": "/Workspace/k.wang@databricks.com/Fifa-Vision/StyleTransfer/notebooks/00_prepare_data",
+        "source": "WORKSPACE",
+        "base_parameters": {"environment": "databricks", "run_evaluation": "true"}
+      }
+    },
+    {
+      "task_key": "train_cyclegan",
+      "depends_on": [{"task_key": "prepare_and_baselines"}],
+      "environment_key": "ai_v6",
+      "compute": {"hardware_accelerator": "GPU_1xH100"},
+      "timeout_seconds": 7000,
+      "max_retries": 0,
+      "notebook_task": {
+        "notebook_path": "/Workspace/k.wang@databricks.com/Fifa-Vision/StyleTransfer/notebooks/01_train_cyclegan",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "environment": "databricks", "run_mode": "{{job.parameters.run_mode}}",
+          "allow_long_run": "{{job.parameters.allow_long_run}}",
+          "resume_checkpoint": "{{job.parameters.cyclegan_resume}}"
+        }
+      }
+    },
+    {
+      "task_key": "train_diffusion",
+      "depends_on": [{"task_key": "prepare_and_baselines"}],
+      "environment_key": "ai_v6",
+      "compute": {"hardware_accelerator": "GPU_1xH100"},
+      "timeout_seconds": 7000,
+      "max_retries": 0,
+      "notebook_task": {
+        "notebook_path": "/Workspace/k.wang@databricks.com/Fifa-Vision/StyleTransfer/notebooks/02_train_diffusion",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "environment": "databricks", "run_mode": "{{job.parameters.run_mode}}",
+          "allow_long_run": "{{job.parameters.allow_long_run}}",
+          "resume_checkpoint": "{{job.parameters.diffusion_resume}}"
+        }
+      }
+    }
+  ]
+}

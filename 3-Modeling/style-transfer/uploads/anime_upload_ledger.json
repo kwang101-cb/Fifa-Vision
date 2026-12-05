@@ -1,0 +1,3121 @@
+{
+  "counts": {
+    "uploaded": 141
+  },
+  "destination": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media",
+  "files": {
+    "aoashi__clip__5kjznUw5A04.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:34:04+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:32:54+00:00"
+        }
+      ],
+      "bytes": 29974687,
+      "channel": "CrunchyrollFR",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__5kjznUw5A04.mp4",
+      "mtime_ns": 1796506149408640384,
+      "remote_bytes": 29974687,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__5kjznUw5A04.mp4",
+      "series": "aoashi",
+      "sha256": "77fbc1d7f9857a2487dfb54a40f3827adcecbf8190906b169bc1e6eb47836ff2",
+      "source_id": "5kjznUw5A04",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__6YA80Czps5o.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:34:12+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:32:54+00:00"
+        }
+      ],
+      "bytes": 38578736,
+      "channel": "CrunchyrollES",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__6YA80Czps5o.mp4",
+      "mtime_ns": 1796506111521150112,
+      "remote_bytes": 38578736,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__6YA80Czps5o.mp4",
+      "series": "aoashi",
+      "sha256": "3eda85f4b3913e9fc7cc3132e02e51cc3519c0d632fe82d5605f4ab24f2e56a3",
+      "source_id": "6YA80Czps5o",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__Dr2L7T7J89E.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:34:11+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:32:54+00:00"
+        }
+      ],
+      "bytes": 31140157,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__Dr2L7T7J89E.mp4",
+      "mtime_ns": 1796506080117002010,
+      "remote_bytes": 31140157,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__Dr2L7T7J89E.mp4",
+      "series": "aoashi",
+      "sha256": "4cbfa3e38fbdeaa86cbdf8b6c8b31f1ea2518440bde89a3b13aea53d18b7a476",
+      "source_id": "Dr2L7T7J89E",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__F6TWyz8yP5I.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:33:17+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:32:54+00:00"
+        }
+      ],
+      "bytes": 13242048,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__F6TWyz8yP5I.mp4",
+      "mtime_ns": 1796506029880740165,
+      "remote_bytes": 13242048,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__F6TWyz8yP5I.mp4",
+      "series": "aoashi",
+      "sha256": "4f7843d38e92af2cf2972dd93b80b3f7d6cf35fe8ca159589d4e22dd1afb4fd1",
+      "source_id": "F6TWyz8yP5I",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__I3tGyAbyIxw.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:33:55+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:32:54+00:00"
+        }
+      ],
+      "bytes": 32251004,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__I3tGyAbyIxw.mp4",
+      "mtime_ns": 1796506017448813676,
+      "remote_bytes": 32251004,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__I3tGyAbyIxw.mp4",
+      "series": "aoashi",
+      "sha256": "39628159700a7974387e098fcd2ef9e74cc8621b6e3462aa8d214b7b8831a0ed",
+      "source_id": "I3tGyAbyIxw",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__I8egiTHN1CQ.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:33:50+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:32:54+00:00"
+        }
+      ],
+      "bytes": 20696920,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__I8egiTHN1CQ.mp4",
+      "mtime_ns": 1796506043941055297,
+      "remote_bytes": 20696920,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__I8egiTHN1CQ.mp4",
+      "series": "aoashi",
+      "sha256": "22de0265ce81f29544b01f16dc75fdfc859529b99f1afb1325a99e4b4a178b12",
+      "source_id": "I8egiTHN1CQ",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__Iu7W89eIVcY.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:33:05+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:32:54+00:00"
+        }
+      ],
+      "bytes": 12794529,
+      "channel": "CrunchyrollFR",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__Iu7W89eIVcY.mp4",
+      "mtime_ns": 1796506172164433956,
+      "remote_bytes": 12794529,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__Iu7W89eIVcY.mp4",
+      "series": "aoashi",
+      "sha256": "76b89bedf284de8fff8060ea7a23d7841db54bd12402eb366404f018fdd517ac",
+      "source_id": "Iu7W89eIVcY",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__K1-kCVqx-l0.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:34:03+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:32:54+00:00"
+        }
+      ],
+      "bytes": 37544396,
+      "channel": "CrunchyrollFR",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__K1-kCVqx-l0.mp4",
+      "mtime_ns": 1796506131619982242,
+      "remote_bytes": 37544396,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__K1-kCVqx-l0.mp4",
+      "series": "aoashi",
+      "sha256": "9b7c8e3fc413e743d1c0f62658c50408aed4b299be3c746e250b16ef9c75f537",
+      "source_id": "K1-kCVqx-l0",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__PWNHXUMFcZc.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:33:39+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:33:05+00:00"
+        }
+      ],
+      "bytes": 25239815,
+      "channel": "CrunchyrollES",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__PWNHXUMFcZc.mp4",
+      "mtime_ns": 1796506101242932081,
+      "remote_bytes": 25239815,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__PWNHXUMFcZc.mp4",
+      "series": "aoashi",
+      "sha256": "6b9d8def77c931f38a1f14ff20f343ac4b1bc95c25b26a528b4f3b2f65cf7b5a",
+      "source_id": "PWNHXUMFcZc",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__QjJR36DlbaI.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:33:52+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:33:17+00:00"
+        }
+      ],
+      "bytes": 27867645,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__QjJR36DlbaI.mp4",
+      "mtime_ns": 1796506024271719455,
+      "remote_bytes": 27867645,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__QjJR36DlbaI.mp4",
+      "series": "aoashi",
+      "sha256": "6f280b9bba4e4face4a8e8808b72b43c6f78cd85d2ab32a6bdb1f7ebb0058feb",
+      "source_id": "QjJR36DlbaI",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__VUQDkfAFS6I.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:34:06+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:33:39+00:00"
+        }
+      ],
+      "bytes": 15046537,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__VUQDkfAFS6I.mp4",
+      "mtime_ns": 1796506086408451557,
+      "remote_bytes": 15046537,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__VUQDkfAFS6I.mp4",
+      "series": "aoashi",
+      "sha256": "d0652e1938c3bebe23a16257eb32395d2f259da92c0f894199a3381f93dc9a5b",
+      "source_id": "VUQDkfAFS6I",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__XAaCuyHZpro.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:34:10+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:33:50+00:00"
+        }
+      ],
+      "bytes": 19689828,
+      "channel": "CrunchyrollES",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__XAaCuyHZpro.mp4",
+      "mtime_ns": 1796506094615806579,
+      "remote_bytes": 19689828,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__XAaCuyHZpro.mp4",
+      "series": "aoashi",
+      "sha256": "06ac6a5432461872b2591da34bc0ba13d2620263306c6b260560edf6dbae99b8",
+      "source_id": "XAaCuyHZpro",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__b6KMf5Ie7sc.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:44+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:33:52+00:00"
+        }
+      ],
+      "bytes": 43516559,
+      "channel": "CrunchyrollFR",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__b6KMf5Ie7sc.mp4",
+      "mtime_ns": 1796506184823659658,
+      "remote_bytes": 43516559,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__b6KMf5Ie7sc.mp4",
+      "series": "aoashi",
+      "sha256": "bbe1ee1610eafed7f5e92946b9e75e23737861be811f25c264174a4bdf559413",
+      "source_id": "b6KMf5Ie7sc",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__cxWyICb0kh0.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:34:25+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:33:55+00:00"
+        }
+      ],
+      "bytes": 24547713,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__cxWyICb0kh0.mp4",
+      "mtime_ns": 1796506036689193487,
+      "remote_bytes": 24547713,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__cxWyICb0kh0.mp4",
+      "series": "aoashi",
+      "sha256": "9e351f1a89cae00c818b3aad76af7b565a0d24eae83fcc1e7dfee61cb777b32f",
+      "source_id": "cxWyICb0kh0",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__f3V3jAsOA9c.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:34:35+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:34:03+00:00"
+        }
+      ],
+      "bytes": 25606232,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__f3V3jAsOA9c.mp4",
+      "mtime_ns": 1796505999520321369,
+      "remote_bytes": 25606232,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__f3V3jAsOA9c.mp4",
+      "series": "aoashi",
+      "sha256": "f6fc2aafd1a6b6adbf7bb34aaa70b97b75000126e49196ba580129fc89da8516",
+      "source_id": "f3V3jAsOA9c",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__m9tkabmRJe4.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:34:31+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:34:04+00:00"
+        }
+      ],
+      "bytes": 12413097,
+      "channel": "CrunchyrollFR",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__m9tkabmRJe4.mp4",
+      "mtime_ns": 1796506140815321922,
+      "remote_bytes": 12413097,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__m9tkabmRJe4.mp4",
+      "series": "aoashi",
+      "sha256": "1dd223fb2a8db75e2a1a610b02b50868787c0e6abad8473e17e5b1e98e1c4c4b",
+      "source_id": "m9tkabmRJe4",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__sOaG7Rm2cBQ.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:08+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:34:06+00:00"
+        }
+      ],
+      "bytes": 19536027,
+      "channel": "CrunchyrollFR",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__sOaG7Rm2cBQ.mp4",
+      "mtime_ns": 1796506157564990997,
+      "remote_bytes": 19536027,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__sOaG7Rm2cBQ.mp4",
+      "series": "aoashi",
+      "sha256": "01a87dc376f628c18d9d16a9849172a3e59b0a67f8dec4a6d2e25c73afe119fb",
+      "source_id": "sOaG7Rm2cBQ",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__sm0FjK8v0Ww.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:34:59+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:34:10+00:00"
+        }
+      ],
+      "bytes": 29808431,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__sm0FjK8v0Ww.mp4",
+      "mtime_ns": 1796506066284659147,
+      "remote_bytes": 29808431,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__sm0FjK8v0Ww.mp4",
+      "series": "aoashi",
+      "sha256": "af0fbd67231de66c94cd58f190eaa8ce611df6da34f93decbb84e3c2dacf7074",
+      "source_id": "sm0FjK8v0Ww",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__u2YqKqulvZM.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:11+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:34:11+00:00"
+        }
+      ],
+      "bytes": 30623673,
+      "channel": "CrunchyrollFR",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__u2YqKqulvZM.mp4",
+      "mtime_ns": 1796506167018623352,
+      "remote_bytes": 30623673,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__u2YqKqulvZM.mp4",
+      "series": "aoashi",
+      "sha256": "b51104318ca2779fd9de70d48c449fb705e0609cbedd3d3ad43d6f8c98040f49",
+      "source_id": "u2YqKqulvZM",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__clip__ymIqVmxfljU.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:34:36+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:34:12+00:00"
+        }
+      ],
+      "bytes": 16939074,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__clip__ymIqVmxfljU.mp4",
+      "mtime_ns": 1796506050427951574,
+      "remote_bytes": 16939074,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__clip__ymIqVmxfljU.mp4",
+      "series": "aoashi",
+      "sha256": "6b6a28ce30ec17f74322fce72654ad83c04fc26eacaf3d4a7ebd5dcb849645a3",
+      "source_id": "ymIqVmxfljU",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__episode_full__x8dljI4B4uw.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:39:52+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:34:25+00:00"
+        }
+      ],
+      "bytes": 215231603,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__episode_full__x8dljI4B4uw.mp4",
+      "mtime_ns": 1796505897701604127,
+      "remote_bytes": 215231603,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__episode_full__x8dljI4B4uw.mp4",
+      "series": "aoashi",
+      "sha256": "eecd99ff9da91aed15d63afbff64c030158b64fbaaa3a4a8e08f697d01cbf87d",
+      "source_id": "x8dljI4B4uw",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__-xFmBYku3Q4.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:34:59+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:34:31+00:00"
+        }
+      ],
+      "bytes": 11044941,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__-xFmBYku3Q4.mp4",
+      "mtime_ns": 1796505731506633043,
+      "remote_bytes": 11044941,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__-xFmBYku3Q4.mp4",
+      "series": "aoashi",
+      "sha256": "b2b6c6f0f5831e3e2bac6f71aece6089a5ce2577aab18ae865ce41177bec8d0f",
+      "source_id": "-xFmBYku3Q4",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__0gfoRpUnt0c.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:34:58+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:34:35+00:00"
+        }
+      ],
+      "bytes": 7812775,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__0gfoRpUnt0c.mp4",
+      "mtime_ns": 1796505753637700319,
+      "remote_bytes": 7812775,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__0gfoRpUnt0c.mp4",
+      "series": "aoashi",
+      "sha256": "156b4b07a4f5126e6717cd2329fdfaaf8abcd49d715b7ad24c44fdcfd589dcb3",
+      "source_id": "0gfoRpUnt0c",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__8KLBA8mDU1A.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:34:52+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:34:36+00:00"
+        }
+      ],
+      "bytes": 6391816,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__8KLBA8mDU1A.mp4",
+      "mtime_ns": 1796505742230710506,
+      "remote_bytes": 6391816,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__8KLBA8mDU1A.mp4",
+      "series": "aoashi",
+      "sha256": "838058f5d7272e366f394ed632cfafadb46bc3f24a480222cd9ce20f9bd8666f",
+      "source_id": "8KLBA8mDU1A",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__8zryrjwhcw8.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:12+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:34:52+00:00"
+        }
+      ],
+      "bytes": 9462182,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__8zryrjwhcw8.mp4",
+      "mtime_ns": 1796505796270802736,
+      "remote_bytes": 9462182,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__8zryrjwhcw8.mp4",
+      "series": "aoashi",
+      "sha256": "18d9497f469db88a15f10a9c0fc3f3d933ef4792b761b81c7d9a8117b1b72e96",
+      "source_id": "8zryrjwhcw8",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__EzWDEbNocZQ.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:14+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:34:58+00:00"
+        }
+      ],
+      "bytes": 12885262,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__EzWDEbNocZQ.mp4",
+      "mtime_ns": 1796505826333010673,
+      "remote_bytes": 12885262,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__EzWDEbNocZQ.mp4",
+      "series": "aoashi",
+      "sha256": "49fb41dbacacde57265852bf45162545d6e0be39f480fd8517592d3ed1b14c74",
+      "source_id": "EzWDEbNocZQ",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__GB0AQEwnET8.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:22+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:34:59+00:00"
+        }
+      ],
+      "bytes": 4662624,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__GB0AQEwnET8.mp4",
+      "mtime_ns": 1796505805029175281,
+      "remote_bytes": 4662624,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__GB0AQEwnET8.mp4",
+      "series": "aoashi",
+      "sha256": "bc997fbf46640a603c3aafe6a5970b8d4ab0e7bd69269e0a97545a3770737177",
+      "source_id": "GB0AQEwnET8",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__GO2G3CAnmPg.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:30+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:34:59+00:00"
+        }
+      ],
+      "bytes": 9383935,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__GO2G3CAnmPg.mp4",
+      "mtime_ns": 1796505819278808593,
+      "remote_bytes": 9383935,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__GO2G3CAnmPg.mp4",
+      "series": "aoashi",
+      "sha256": "50dd5470355ebee450b1419327c3ccf29f4eab305e079f2c8932e86b02e82d70",
+      "source_id": "GO2G3CAnmPg",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__I3vk3juwAhg.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:20+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:08+00:00"
+        }
+      ],
+      "bytes": 8151945,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__I3vk3juwAhg.mp4",
+      "mtime_ns": 1796505801000718116,
+      "remote_bytes": 8151945,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__I3vk3juwAhg.mp4",
+      "series": "aoashi",
+      "sha256": "5951100b32aea292a24db40c057279132c0692d9d5a81b3779b49aba963cae7a",
+      "source_id": "I3vk3juwAhg",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__Ko3qcYs1bS4.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:35+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:11+00:00"
+        }
+      ],
+      "bytes": 11597250,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__Ko3qcYs1bS4.mp4",
+      "mtime_ns": 1796505849118026018,
+      "remote_bytes": 11597250,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__Ko3qcYs1bS4.mp4",
+      "series": "aoashi",
+      "sha256": "64cb1d5949c109954f557c8835cbdb5324c2fd30c0ea6af8ef4cbd2fe17a1cea",
+      "source_id": "Ko3qcYs1bS4",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__LUw7PNDFiDM.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:37+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:12+00:00"
+        }
+      ],
+      "bytes": 4536005,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__LUw7PNDFiDM.mp4",
+      "mtime_ns": 1796505809456358671,
+      "remote_bytes": 4536005,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__LUw7PNDFiDM.mp4",
+      "series": "aoashi",
+      "sha256": "60d86ef316e29a4fa56a16b55940c3da990119e71238b4d367bbd3285c1564de",
+      "source_id": "LUw7PNDFiDM",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__Mk4DWYfBl3w.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:30+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:14+00:00"
+        }
+      ],
+      "bytes": 7627304,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__Mk4DWYfBl3w.mp4",
+      "mtime_ns": 1796505717167019605,
+      "remote_bytes": 7627304,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__Mk4DWYfBl3w.mp4",
+      "series": "aoashi",
+      "sha256": "6e16e1f0d628cb3558b3b60118f2db2bf3ecd41ba19103661c7dd29721b92e3c",
+      "source_id": "Mk4DWYfBl3w",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__PPBXQFAwg9A.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:42+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:20+00:00"
+        }
+      ],
+      "bytes": 13107355,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__PPBXQFAwg9A.mp4",
+      "mtime_ns": 1796505749154903411,
+      "remote_bytes": 13107355,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__PPBXQFAwg9A.mp4",
+      "series": "aoashi",
+      "sha256": "89d595f63ece32576b6328cca649c4d154933b450053d4b6e0b41749abdb7318",
+      "source_id": "PPBXQFAwg9A",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__QcsFOI8LywI.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:58+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:22+00:00"
+        }
+      ],
+      "bytes": 7656421,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__QcsFOI8LywI.mp4",
+      "mtime_ns": 1796505831688890457,
+      "remote_bytes": 7656421,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__QcsFOI8LywI.mp4",
+      "series": "aoashi",
+      "sha256": "16fc51f9598161fa147bf3f1d83d1ce78dfac5d79383a2b0995b49ed998d2c10",
+      "source_id": "QcsFOI8LywI",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__a4SdGneeio0.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:42+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:30+00:00"
+        }
+      ],
+      "bytes": 8061039,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__a4SdGneeio0.mp4",
+      "mtime_ns": 1796505775120931863,
+      "remote_bytes": 8061039,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__a4SdGneeio0.mp4",
+      "series": "aoashi",
+      "sha256": "aca5ce631a54598057c104015b97bf225eb243d2ce182db3e00a3e7a49ee9b28",
+      "source_id": "a4SdGneeio0",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__cKWXbHDd5xQ.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:45+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:30+00:00"
+        }
+      ],
+      "bytes": 9560742,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__cKWXbHDd5xQ.mp4",
+      "mtime_ns": 1796505842418022632,
+      "remote_bytes": 9560742,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__cKWXbHDd5xQ.mp4",
+      "series": "aoashi",
+      "sha256": "eb9ca44d534cfae760c039194020030dee41d81f40e9fe2e5b8c7635159a8f34",
+      "source_id": "cKWXbHDd5xQ",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__ivzQXw6ovGE.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:46+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:35+00:00"
+        }
+      ],
+      "bytes": 9550327,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__ivzQXw6ovGE.mp4",
+      "mtime_ns": 1796505780817137002,
+      "remote_bytes": 9550327,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__ivzQXw6ovGE.mp4",
+      "series": "aoashi",
+      "sha256": "38c228e9f2046ec145f9dbd6dc4d76560a1e607c80d37eb58242d6caae878a4f",
+      "source_id": "ivzQXw6ovGE",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__kgWbDzDENE8.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:47+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:37+00:00"
+        }
+      ],
+      "bytes": 6584313,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__kgWbDzDENE8.mp4",
+      "mtime_ns": 1796505736532897233,
+      "remote_bytes": 6584313,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__kgWbDzDENE8.mp4",
+      "series": "aoashi",
+      "sha256": "52ef14ecf3a6e2c1ca224614dee46e46b29f417a03bda15fdc78c6849fd51f5f",
+      "source_id": "kgWbDzDENE8",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__nVBRV_lyO_A.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:59+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:42+00:00"
+        }
+      ],
+      "bytes": 6420598,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__nVBRV_lyO_A.mp4",
+      "mtime_ns": 1796505853313937187,
+      "remote_bytes": 6420598,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__nVBRV_lyO_A.mp4",
+      "series": "aoashi",
+      "sha256": "72e6324dd952f063d41f69d44da3adfd2d84d27a5e7793183bcda264deb5c392",
+      "source_id": "nVBRV_lyO_A",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__u1VcYU0ZjgE.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:36:20+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:42+00:00"
+        }
+      ],
+      "bytes": 9737612,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__u1VcYU0ZjgE.mp4",
+      "mtime_ns": 1796505709917919397,
+      "remote_bytes": 9737612,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__u1VcYU0ZjgE.mp4",
+      "series": "aoashi",
+      "sha256": "b14dbf70271388d992ba6fe4da5cef4f1d2fb5afc91a23f4cccf01b83f02107e",
+      "source_id": "u1VcYU0ZjgE",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__vUo3XeXbckQ.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:59+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:44+00:00"
+        }
+      ],
+      "bytes": 6575471,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__vUo3XeXbckQ.mp4",
+      "mtime_ns": 1796505814458687782,
+      "remote_bytes": 6575471,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__vUo3XeXbckQ.mp4",
+      "series": "aoashi",
+      "sha256": "19bb22502cef888927158c2f78a4680ac4c27016949f6f6cb4d72a5cff99bc17",
+      "source_id": "vUo3XeXbckQ",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__wgTBY-Uqs6Y.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:58+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:45+00:00"
+        }
+      ],
+      "bytes": 6006634,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__wgTBY-Uqs6Y.mp4",
+      "mtime_ns": 1796505761691169977,
+      "remote_bytes": 6006634,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__wgTBY-Uqs6Y.mp4",
+      "series": "aoashi",
+      "sha256": "7808116bc77b854deb1fda4883d915a1c27d341688c7b44824b079938e8904de",
+      "source_id": "wgTBY-Uqs6Y",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__yErj-HQl5cE.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:36:15+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:46+00:00"
+        }
+      ],
+      "bytes": 11436535,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__yErj-HQl5cE.mp4",
+      "mtime_ns": 1796505858274949550,
+      "remote_bytes": 11436535,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__yErj-HQl5cE.mp4",
+      "series": "aoashi",
+      "sha256": "0500d574176e290654b42c088c2aef348288c08cceeea4df4e383e962a37ce25",
+      "source_id": "yErj-HQl5cE",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__next_ep_preview__zY7dnkBfglQ.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:35:59+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:47+00:00"
+        }
+      ],
+      "bytes": 5236654,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__next_ep_preview__zY7dnkBfglQ.mp4",
+      "mtime_ns": 1796505836311887025,
+      "remote_bytes": 5236654,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__next_ep_preview__zY7dnkBfglQ.mp4",
+      "series": "aoashi",
+      "sha256": "dec6af55257d6a7a452a48027c55eae38ce03e3d798dbe80d1f53969c92e3b5d",
+      "source_id": "zY7dnkBfglQ",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__pv__5hIIBK5H-Ug.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:37:19+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:58+00:00"
+        }
+      ],
+      "bytes": 32684935,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__pv__5hIIBK5H-Ug.mp4",
+      "mtime_ns": 1796505646200137376,
+      "remote_bytes": 32684935,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__pv__5hIIBK5H-Ug.mp4",
+      "series": "aoashi",
+      "sha256": "884aafad012deb0cf1772a89e273d3333fd4ff0a9f2cfbfe3456c7294ecf4ffd",
+      "source_id": "5hIIBK5H-Ug",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__pv__Eo3bKRWsfZQ.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:37:14+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:58+00:00"
+        }
+      ],
+      "bytes": 36362647,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__pv__Eo3bKRWsfZQ.mp4",
+      "mtime_ns": 1796505668143528938,
+      "remote_bytes": 36362647,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__pv__Eo3bKRWsfZQ.mp4",
+      "series": "aoashi",
+      "sha256": "e9beff6d7b80f6461774bf6c5abfd8e371654deecccd170d73898c462e861d0f",
+      "source_id": "Eo3bKRWsfZQ",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__pv__FwaN0d9U2gI.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "error": "Error: Put \"https://fevm-kwang-serverless-stable.cloud.databricks.com/api/2.0/fs/files/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__pv__FwaN0d9U2gI.mp4?overwrite=true\": unexpected EOF",
+          "finished_at": "2026-12-05T21:37:11+00:00",
+          "result": "failed",
+          "started_at": "2026-12-05T21:35:59+00:00"
+        },
+        {
+          "attempt": 2,
+          "finished_at": "2026-12-05T21:38:22+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:37:13+00:00"
+        }
+      ],
+      "bytes": 17531567,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__pv__FwaN0d9U2gI.mp4",
+      "mtime_ns": 1796505693108292341,
+      "remote_bytes": 17531567,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__pv__FwaN0d9U2gI.mp4",
+      "series": "aoashi",
+      "sha256": "10c196d9c0af6ccf4b1db1b45a551700a518adc6ebd8feb8fe1339bf2bf23050",
+      "source_id": "FwaN0d9U2gI",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__pv__PQbCVl_CDzI.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:36:57+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:59+00:00"
+        }
+      ],
+      "bytes": 22103124,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__pv__PQbCVl_CDzI.mp4",
+      "mtime_ns": 1796505638170308113,
+      "remote_bytes": 22103124,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__pv__PQbCVl_CDzI.mp4",
+      "series": "aoashi",
+      "sha256": "e0a290e487647f9012933746c8dae026873d62f987b0fc0173b9f25d1a739caa",
+      "source_id": "PQbCVl_CDzI",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__pv__fZvks1WSa6U.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:36:59+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:35:59+00:00"
+        }
+      ],
+      "bytes": 27789533,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__pv__fZvks1WSa6U.mp4",
+      "mtime_ns": 1796505654397380590,
+      "remote_bytes": 27789533,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__pv__fZvks1WSa6U.mp4",
+      "series": "aoashi",
+      "sha256": "8905da68adb50361c89af2e065d076d608ac3e95668d67dc4ebdea428f0ebc41",
+      "source_id": "fZvks1WSa6U",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__pv__phKPnPXm74c.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:36:53+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:36:15+00:00"
+        }
+      ],
+      "bytes": 14503256,
+      "channel": "ShoPro",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__pv__phKPnPXm74c.mp4",
+      "mtime_ns": 1796505678402209758,
+      "remote_bytes": 14503256,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__pv__phKPnPXm74c.mp4",
+      "series": "aoashi",
+      "sha256": "cc58ad254dec0531f0b33acdb724ffd69e76dd5d93ebc605e750c89bcf81f6ba",
+      "source_id": "phKPnPXm74c",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__recap__JyB6qnOJhHc.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:42:04+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:36:20+00:00"
+        }
+      ],
+      "bytes": 274039380,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__recap__JyB6qnOJhHc.mp4",
+      "mtime_ns": 1796505942778576850,
+      "remote_bytes": 274039380,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__recap__JyB6qnOJhHc.mp4",
+      "series": "aoashi",
+      "sha256": "d1a462556c38f86fb3e60c2e135e95e84975daa2c8c8439e00222be3c4b96506",
+      "source_id": "JyB6qnOJhHc",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__trailer__UdKoCImaUeQ.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:37:35+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:36:53+00:00"
+        }
+      ],
+      "bytes": 21908556,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__trailer__UdKoCImaUeQ.mp4",
+      "mtime_ns": 1796506273305852890,
+      "remote_bytes": 21908556,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__trailer__UdKoCImaUeQ.mp4",
+      "series": "aoashi",
+      "sha256": "65b8f3521aea884609eb23da857ebc3f0b3d603aaa75ca7f0654dab739e943db",
+      "source_id": "UdKoCImaUeQ",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "aoashi__trailer__ugS15qc4w5I.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:37:51+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:36:57+00:00"
+        }
+      ],
+      "bytes": 24469358,
+      "channel": "CrunchyrollFR",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/aoashi__trailer__ugS15qc4w5I.mp4",
+      "mtime_ns": 1796506117778153657,
+      "remote_bytes": 24469358,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/aoashi__trailer__ugS15qc4w5I.mp4",
+      "series": "aoashi",
+      "sha256": "485e958a20be2304ef751447cadb552acb6bde6faa9e7cdbf1d3379a4d9c8d4f",
+      "source_id": "ugS15qc4w5I",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__-qBNlY5Ifjk.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:38:10+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:36:59+00:00"
+        }
+      ],
+      "bytes": 22130753,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__-qBNlY5Ifjk.mp4",
+      "mtime_ns": 1796504295760152578,
+      "remote_bytes": 22130753,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__-qBNlY5Ifjk.mp4",
+      "series": "bluelock",
+      "sha256": "76bc4efc8db64d7cd62b73435a8b0c7d1fcd03495fec4ce5026dc65630978ab9",
+      "source_id": "-qBNlY5Ifjk",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__0a6RXxjPpts.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:38:35+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:37:14+00:00"
+        }
+      ],
+      "bytes": 38633406,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__0a6RXxjPpts.mp4",
+      "mtime_ns": 1796504929795325756,
+      "remote_bytes": 38633406,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__0a6RXxjPpts.mp4",
+      "series": "bluelock",
+      "sha256": "28dd67625f0c3fa5d7de59e4f87e6f29beae054f77486fb4ff13c631ee200fb0",
+      "source_id": "0a6RXxjPpts",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__151RcJhWUdE.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:38:26+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:37:19+00:00"
+        }
+      ],
+      "bytes": 34007311,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__151RcJhWUdE.mp4",
+      "mtime_ns": 1796504460223585844,
+      "remote_bytes": 34007311,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__151RcJhWUdE.mp4",
+      "series": "bluelock",
+      "sha256": "2b9474941ea0f02c009c0a8fe5c715c4828918f5141d7c11373492d2ae98c7a2",
+      "source_id": "151RcJhWUdE",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__1RLF7iR_yMc.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:38:58+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:37:35+00:00"
+        }
+      ],
+      "bytes": 41456216,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__1RLF7iR_yMc.mp4",
+      "mtime_ns": 1796504584303020954,
+      "remote_bytes": 41456216,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__1RLF7iR_yMc.mp4",
+      "series": "bluelock",
+      "sha256": "a15f1b723690b02f34148d90634059786a463218c6f47bb5aa1840e41e6b08ff",
+      "source_id": "1RLF7iR_yMc",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__2A3ni89OQ3E.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:38:32+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:37:51+00:00"
+        }
+      ],
+      "bytes": 11380423,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__2A3ni89OQ3E.mp4",
+      "mtime_ns": 1796504951389837026,
+      "remote_bytes": 11380423,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__2A3ni89OQ3E.mp4",
+      "series": "bluelock",
+      "sha256": "93686b5221082dc8bf631203abba26e25a70190eca83b5edf673db2199d2dd1f",
+      "source_id": "2A3ni89OQ3E",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__3BGRRJC7uUo.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:38:59+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:38:10+00:00"
+        }
+      ],
+      "bytes": 24931328,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__3BGRRJC7uUo.mp4",
+      "mtime_ns": 1796504249698950290,
+      "remote_bytes": 24931328,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__3BGRRJC7uUo.mp4",
+      "series": "bluelock",
+      "sha256": "00082461dc27290339fb621b29c331655103a427e22cc0bee0499eccb2858ca6",
+      "source_id": "3BGRRJC7uUo",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__3PHjyf4EF9o.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:39:13+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:38:23+00:00"
+        }
+      ],
+      "bytes": 40376126,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__3PHjyf4EF9o.mp4",
+      "mtime_ns": 1796504311190100908,
+      "remote_bytes": 40376126,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__3PHjyf4EF9o.mp4",
+      "series": "bluelock",
+      "sha256": "023d06cc1ec3497de94a37eeebe590d9fa5c2b05452c1ffd54e5d40092874a58",
+      "source_id": "3PHjyf4EF9o",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__3YH7fSaVptc.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:39:29+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:38:26+00:00"
+        }
+      ],
+      "bytes": 25957393,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__3YH7fSaVptc.mp4",
+      "mtime_ns": 1796504890496186971,
+      "remote_bytes": 25957393,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__3YH7fSaVptc.mp4",
+      "series": "bluelock",
+      "sha256": "4fd6b7e3dfa87118d01a9ae8a9554acb3fd7d59149d0ae4005bb1e20cfc1eef2",
+      "source_id": "3YH7fSaVptc",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__48Oz4fbj1gM.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:39:37+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:38:32+00:00"
+        }
+      ],
+      "bytes": 24385830,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__48Oz4fbj1gM.mp4",
+      "mtime_ns": 1796505058639697313,
+      "remote_bytes": 24385830,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__48Oz4fbj1gM.mp4",
+      "series": "bluelock",
+      "sha256": "0c148c73487adfabd41b24a8a2fca7e757612071fbe9a5d1bb9e46d449e97a21",
+      "source_id": "48Oz4fbj1gM",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__6GmwocGtH14.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:39:23+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:38:35+00:00"
+        }
+      ],
+      "bytes": 30167944,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__6GmwocGtH14.mp4",
+      "mtime_ns": 1796504605619507789,
+      "remote_bytes": 30167944,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__6GmwocGtH14.mp4",
+      "series": "bluelock",
+      "sha256": "37401cf8ee77d804cd05063a1b0d1a882ebf66d4ec6ecc63d0d36b2b04a9166a",
+      "source_id": "6GmwocGtH14",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__6_yFr2xYmBY.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:39:56+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:38:58+00:00"
+        }
+      ],
+      "bytes": 30016571,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__6_yFr2xYmBY.mp4",
+      "mtime_ns": 1796505375412668704,
+      "remote_bytes": 30016571,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__6_yFr2xYmBY.mp4",
+      "series": "bluelock",
+      "sha256": "a2186c03eea917c438b8100b0d9ac54de8da01ff35c92b3b9b4151cf46989745",
+      "source_id": "6_yFr2xYmBY",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__726Oqd5xelk.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:39:31+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:39:00+00:00"
+        }
+      ],
+      "bytes": 18161361,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__726Oqd5xelk.mp4",
+      "mtime_ns": 1796504335885563135,
+      "remote_bytes": 18161361,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__726Oqd5xelk.mp4",
+      "series": "bluelock",
+      "sha256": "24c9d0df1788047a0bd56afd11795dd84f3e99fd674f89c62008823bbbb1e38a",
+      "source_id": "726Oqd5xelk",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__A0y2MSToAAo.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:40:10+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:39:13+00:00"
+        }
+      ],
+      "bytes": 39758815,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__A0y2MSToAAo.mp4",
+      "mtime_ns": 1796505339859633922,
+      "remote_bytes": 39758815,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__A0y2MSToAAo.mp4",
+      "series": "bluelock",
+      "sha256": "3bcf753faacc0c1453955ceac7bfe4e1c8383d05b0be18e6090b542d8cc471cc",
+      "source_id": "A0y2MSToAAo",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__AW1jQQkZU9I.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:39:55+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:39:23+00:00"
+        }
+      ],
+      "bytes": 24021796,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__AW1jQQkZU9I.mp4",
+      "mtime_ns": 1796504562501598596,
+      "remote_bytes": 24021796,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__AW1jQQkZU9I.mp4",
+      "series": "bluelock",
+      "sha256": "dbff717d3d20af44d82bdedc8d8dafcbb3304d63e493e34e7410d0ffe070ea91",
+      "source_id": "AW1jQQkZU9I",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__BXrODX_gMhc.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:39:57+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:39:29+00:00"
+        }
+      ],
+      "bytes": 16629731,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__BXrODX_gMhc.mp4",
+      "mtime_ns": 1796504547084276199,
+      "remote_bytes": 16629731,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__BXrODX_gMhc.mp4",
+      "series": "bluelock",
+      "sha256": "9c91984ca05cad455835afed1af01fe0398cd8a96580b3882f6f4311fc549eba",
+      "source_id": "BXrODX_gMhc",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__BpXat6bRwpU.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:40:00+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:39:31+00:00"
+        }
+      ],
+      "bytes": 26626169,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__BpXat6bRwpU.mp4",
+      "mtime_ns": 1796504449371021986,
+      "remote_bytes": 26626169,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__BpXat6bRwpU.mp4",
+      "series": "bluelock",
+      "sha256": "672e0986be0cd182f586a62b8d88ef345e2c0b00549cd3321606628e293a4599",
+      "source_id": "BpXat6bRwpU",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__BxlrkIk9A64.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:40:58+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:39:37+00:00"
+        }
+      ],
+      "bytes": 46825937,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__BxlrkIk9A64.mp4",
+      "mtime_ns": 1796504723801355838,
+      "remote_bytes": 46825937,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__BxlrkIk9A64.mp4",
+      "series": "bluelock",
+      "sha256": "13607a3d268c42563999ff771d44e453b5c153fb42adec6be1491b8c05edbfd2",
+      "source_id": "BxlrkIk9A64",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__CSdIrdAwGrA.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:40:43+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:39:52+00:00"
+        }
+      ],
+      "bytes": 30062301,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__CSdIrdAwGrA.mp4",
+      "mtime_ns": 1796504268643883466,
+      "remote_bytes": 30062301,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__CSdIrdAwGrA.mp4",
+      "series": "bluelock",
+      "sha256": "4e8817826d8abd0e065bd6e6cf2e0de8754f3f614644b30ae8360a88b4f105bc",
+      "source_id": "CSdIrdAwGrA",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__Dy5P94SfObw.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:40:27+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:39:55+00:00"
+        }
+      ],
+      "bytes": 22278314,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__Dy5P94SfObw.mp4",
+      "mtime_ns": 1796504598726099014,
+      "remote_bytes": 22278314,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__Dy5P94SfObw.mp4",
+      "series": "bluelock",
+      "sha256": "1058df5d85b54420fa99efdbd90256d615acef7dba4af36eeb1506f9a878e0b9",
+      "source_id": "Dy5P94SfObw",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__Fj-J7MTG4Yk.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:40:57+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:39:56+00:00"
+        }
+      ],
+      "bytes": 34846332,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__Fj-J7MTG4Yk.mp4",
+      "mtime_ns": 1796505240024593353,
+      "remote_bytes": 34846332,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__Fj-J7MTG4Yk.mp4",
+      "series": "bluelock",
+      "sha256": "5bdfae026e1cec3f329663dab3e22b179452ef97b4ae73823fdb775ef4b01d38",
+      "source_id": "Fj-J7MTG4Yk",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__H3nn6KRV3ak.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:41:17+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:39:57+00:00"
+        }
+      ],
+      "bytes": 52283397,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__H3nn6KRV3ak.mp4",
+      "mtime_ns": 1796505472705771207,
+      "remote_bytes": 52283397,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__H3nn6KRV3ak.mp4",
+      "series": "bluelock",
+      "sha256": "2b6d062d0231b31d7f955211b7f92ea87e5d7a2cff4fc27faf5c33ae753e05e3",
+      "source_id": "H3nn6KRV3ak",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__HbQCpfSZwlg.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:40:51+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:40:01+00:00"
+        }
+      ],
+      "bytes": 40817003,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__HbQCpfSZwlg.mp4",
+      "mtime_ns": 1796505574214536190,
+      "remote_bytes": 40817003,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__HbQCpfSZwlg.mp4",
+      "series": "bluelock",
+      "sha256": "6ee9d2690976eb8cf705ba2990d23128c37772debe7f2999be0623a235acf02c",
+      "source_id": "HbQCpfSZwlg",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__I_O7FIkILVo.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:41:21+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:40:10+00:00"
+        }
+      ],
+      "bytes": 52401017,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__I_O7FIkILVo.mp4",
+      "mtime_ns": 1796504662015666246,
+      "remote_bytes": 52401017,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__I_O7FIkILVo.mp4",
+      "series": "bluelock",
+      "sha256": "252cd2ea189e0c76fc8ca648fb0a5963632fa09e5defa504109150f86be292a3",
+      "source_id": "I_O7FIkILVo",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__I_YsJjMLKxQ.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:40:57+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:40:27+00:00"
+        }
+      ],
+      "bytes": 24368886,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__I_YsJjMLKxQ.mp4",
+      "mtime_ns": 1796504852770112037,
+      "remote_bytes": 24368886,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__I_YsJjMLKxQ.mp4",
+      "series": "bluelock",
+      "sha256": "8e5d900d1478174d01ddf4fe01edb7be90af244f3ae7a7a0a7e1c83a3d3e2844",
+      "source_id": "I_YsJjMLKxQ",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__IrEg_ZZFl6g.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:41:29+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:40:43+00:00"
+        }
+      ],
+      "bytes": 26371727,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__IrEg_ZZFl6g.mp4",
+      "mtime_ns": 1796504627788957357,
+      "remote_bytes": 26371727,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__IrEg_ZZFl6g.mp4",
+      "series": "bluelock",
+      "sha256": "ed315f454fbb3b87c9f099db01eb168b48036831857e0f036a47b3f092cf653f",
+      "source_id": "IrEg_ZZFl6g",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__KxyG4znP3og.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:41:44+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:40:51+00:00"
+        }
+      ],
+      "bytes": 37033295,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__KxyG4znP3og.mp4",
+      "mtime_ns": 1796504985954001426,
+      "remote_bytes": 37033295,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__KxyG4znP3og.mp4",
+      "series": "bluelock",
+      "sha256": "ff64218ad597675b665b71bc3fd6fe303c4ce0da6000faa787ba7f438826e2f1",
+      "source_id": "KxyG4znP3og",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__LFcZzzj3m5E.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:42:15+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:40:57+00:00"
+        }
+      ],
+      "bytes": 62403415,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__LFcZzzj3m5E.mp4",
+      "mtime_ns": 1796505047554901123,
+      "remote_bytes": 62403415,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__LFcZzzj3m5E.mp4",
+      "series": "bluelock",
+      "sha256": "49faee3f476a015dc8517acd4b44722dc66a8ecbd00ace44e39ad7feec43834a",
+      "source_id": "LFcZzzj3m5E",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__LcUgl079dQo.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:41:27+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:40:57+00:00"
+        }
+      ],
+      "bytes": 12806178,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__LcUgl079dQo.mp4",
+      "mtime_ns": 1796504389324556827,
+      "remote_bytes": 12806178,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__LcUgl079dQo.mp4",
+      "series": "bluelock",
+      "sha256": "a2648475326d9f74c1b089d267eeba0ce983898390407665f643e746cdd6e01b",
+      "source_id": "LcUgl079dQo",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__M2_kM1ii2Co.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:41:20+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:40:58+00:00"
+        }
+      ],
+      "bytes": 9698930,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__M2_kM1ii2Co.mp4",
+      "mtime_ns": 1796504535195162534,
+      "remote_bytes": 9698930,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__M2_kM1ii2Co.mp4",
+      "series": "bluelock",
+      "sha256": "d2722f527951ea0385d6566c60164198e64c76aa0af1c437ad35f30c3c3492b7",
+      "source_id": "M2_kM1ii2Co",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__MBd5T_n0vPA.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:41:44+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:41:17+00:00"
+        }
+      ],
+      "bytes": 26543553,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__MBd5T_n0vPA.mp4",
+      "mtime_ns": 1796504974009799957,
+      "remote_bytes": 26543553,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__MBd5T_n0vPA.mp4",
+      "series": "bluelock",
+      "sha256": "efcd25c635c62fabd4c0e8f50069e6520d757bae388138df093155becc3eef87",
+      "source_id": "MBd5T_n0vPA",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__MXbpJytIuSQ.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:42:31+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:41:20+00:00"
+        }
+      ],
+      "bytes": 53742501,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__MXbpJytIuSQ.mp4",
+      "mtime_ns": 1796504825949504613,
+      "remote_bytes": 53742501,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__MXbpJytIuSQ.mp4",
+      "series": "bluelock",
+      "sha256": "04b84cf76bf77fcc893427f035f429f2037d6963e94ca61c320e94f6c3f5b824",
+      "source_id": "MXbpJytIuSQ",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__OX_ZSlYAGGA.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:41:32+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:41:21+00:00"
+        }
+      ],
+      "bytes": 10536940,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__OX_ZSlYAGGA.mp4",
+      "mtime_ns": 1796504593119546890,
+      "remote_bytes": 10536940,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__OX_ZSlYAGGA.mp4",
+      "series": "bluelock",
+      "sha256": "08bec0ea850c95c0b88438b27988854b273d0c9a3c1bbb7841fdf88f9d6f1f26",
+      "source_id": "OX_ZSlYAGGA",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__PSoJorhp3AI.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:42:03+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:41:27+00:00"
+        }
+      ],
+      "bytes": 24997023,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__PSoJorhp3AI.mp4",
+      "mtime_ns": 1796504711946097373,
+      "remote_bytes": 24997023,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__PSoJorhp3AI.mp4",
+      "series": "bluelock",
+      "sha256": "9984431ffbe3395e4244ab5d4ed723f547e54c68438efbea809f7997d8bfa451",
+      "source_id": "PSoJorhp3AI",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__PrDO7Xi9TIg.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:42:21+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:41:29+00:00"
+        }
+      ],
+      "bytes": 44784454,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__PrDO7Xi9TIg.mp4",
+      "mtime_ns": 1796504369910323619,
+      "remote_bytes": 44784454,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__PrDO7Xi9TIg.mp4",
+      "series": "bluelock",
+      "sha256": "e37af41f6ee7840c601e78bb16eb7325c37fbe41df5f63e3c798547397a63662",
+      "source_id": "PrDO7Xi9TIg",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__TgWO5WgfDPA.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:42:03+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:41:33+00:00"
+        }
+      ],
+      "bytes": 36679298,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__TgWO5WgfDPA.mp4",
+      "mtime_ns": 1796504517685381412,
+      "remote_bytes": 36679298,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__TgWO5WgfDPA.mp4",
+      "series": "bluelock",
+      "sha256": "39c2c9da5d10f806c22556b83647f151b651a661105e27f163913cb34cd29d8c",
+      "source_id": "TgWO5WgfDPA",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__UvMahNz23Ew.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:42:03+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:41:44+00:00"
+        }
+      ],
+      "bytes": 19239033,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__UvMahNz23Ew.mp4",
+      "mtime_ns": 1796506246150829315,
+      "remote_bytes": 19239033,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__UvMahNz23Ew.mp4",
+      "series": "bluelock",
+      "sha256": "282bf9e4143320711cd5362c82ae01db93a7fdc3a912e2be79fb37a2f2365363",
+      "source_id": "UvMahNz23Ew",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__VYTm6zv_3W8.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:42:28+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:41:45+00:00"
+        }
+      ],
+      "bytes": 27927951,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__VYTm6zv_3W8.mp4",
+      "mtime_ns": 1796505384287031650,
+      "remote_bytes": 27927951,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__VYTm6zv_3W8.mp4",
+      "series": "bluelock",
+      "sha256": "71ebc951f1ffc7a49108036318c3a6a002ca74676bd110b05815c9c36f96f982",
+      "source_id": "VYTm6zv_3W8",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__VhVG1KxQ_zQ.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:43:05+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:42:03+00:00"
+        }
+      ],
+      "bytes": 32686383,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__VhVG1KxQ_zQ.mp4",
+      "mtime_ns": 1796504699948261499,
+      "remote_bytes": 32686383,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__VhVG1KxQ_zQ.mp4",
+      "series": "bluelock",
+      "sha256": "8fed052c0ce5fd0719ee9de0f9e4cc4c8d594779b54f1f16df3421a7ca9427d9",
+      "source_id": "VhVG1KxQ_zQ",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__X5zv5mnvm0Q.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:42:39+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:42:03+00:00"
+        }
+      ],
+      "bytes": 36788595,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__X5zv5mnvm0Q.mp4",
+      "mtime_ns": 1796505266274904251,
+      "remote_bytes": 36788595,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__X5zv5mnvm0Q.mp4",
+      "series": "bluelock",
+      "sha256": "6ad9d62dfb44a11c06c1bac6517e26a1bddf513d6eb739315a2c335b4890cfa8",
+      "source_id": "X5zv5mnvm0Q",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__YHzY2BJUQqg.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:42:12+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:42:03+00:00"
+        }
+      ],
+      "bytes": 7205840,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__YHzY2BJUQqg.mp4",
+      "mtime_ns": 1796505174809382438,
+      "remote_bytes": 7205840,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__YHzY2BJUQqg.mp4",
+      "series": "bluelock",
+      "sha256": "095ac7bffeabca2eee50b4328683583a882d638a0f109ade13353b9c1998b784",
+      "source_id": "YHzY2BJUQqg",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__ZLVUIpbbpXc.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:42:26+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:42:04+00:00"
+        }
+      ],
+      "bytes": 18543918,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__ZLVUIpbbpXc.mp4",
+      "mtime_ns": 1796504419303186893,
+      "remote_bytes": 18543918,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__ZLVUIpbbpXc.mp4",
+      "series": "bluelock",
+      "sha256": "35ae3bcea79274f079246d2892c91003b0be19f00d07b3750601be14f1babc10",
+      "source_id": "ZLVUIpbbpXc",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__aHXvX2k6HmQ.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:43:17+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:42:12+00:00"
+        }
+      ],
+      "bytes": 39948942,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__aHXvX2k6HmQ.mp4",
+      "mtime_ns": 1796504637400739669,
+      "remote_bytes": 39948942,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__aHXvX2k6HmQ.mp4",
+      "series": "bluelock",
+      "sha256": "e1cacd6880d022541a049b4d71154ccb5538d3d1098eec6dea22dd384e13f0b7",
+      "source_id": "aHXvX2k6HmQ",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__arNBQ6sq-4c.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:42:53+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:42:16+00:00"
+        }
+      ],
+      "bytes": 19388710,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__arNBQ6sq-4c.mp4",
+      "mtime_ns": 1796504943334607362,
+      "remote_bytes": 19388710,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__arNBQ6sq-4c.mp4",
+      "series": "bluelock",
+      "sha256": "e532b651be8e08b9753592afeb4dee5b2c2797b5200faef72a841d3d6dceb8cd",
+      "source_id": "arNBQ6sq-4c",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__bAKMO0Q9DMg.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:42:58+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:42:21+00:00"
+        }
+      ],
+      "bytes": 21645329,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__bAKMO0Q9DMg.mp4",
+      "mtime_ns": 1796504541867631435,
+      "remote_bytes": 21645329,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__bAKMO0Q9DMg.mp4",
+      "series": "bluelock",
+      "sha256": "00b5f2b6010083d85a97e1c365898532babee56547d8dff607c0add804ae90cd",
+      "source_id": "bAKMO0Q9DMg",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__bJL7qTKuR_E.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:43:32+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:42:26+00:00"
+        }
+      ],
+      "bytes": 42304344,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__bJL7qTKuR_E.mp4",
+      "mtime_ns": 1796505586237234354,
+      "remote_bytes": 42304344,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__bJL7qTKuR_E.mp4",
+      "series": "bluelock",
+      "sha256": "88e4f2f5392d32619c76afa6fb803f0f81256b295f83574feb4f8f703c7d6372",
+      "source_id": "bJL7qTKuR_E",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__bSB2Iep0u2o.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:43:12+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:42:28+00:00"
+        }
+      ],
+      "bytes": 36627598,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__bSB2Iep0u2o.mp4",
+      "mtime_ns": 1796505324962992191,
+      "remote_bytes": 36627598,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__bSB2Iep0u2o.mp4",
+      "series": "bluelock",
+      "sha256": "e4bee62666734f4f4693c7f5a55d473cff1d9554ed333046874344569a0e95f1",
+      "source_id": "bSB2Iep0u2o",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__bnT8BAY-8CU.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:43:05+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:42:31+00:00"
+        }
+      ],
+      "bytes": 19437019,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__bnT8BAY-8CU.mp4",
+      "mtime_ns": 1796504322329548358,
+      "remote_bytes": 19437019,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__bnT8BAY-8CU.mp4",
+      "series": "bluelock",
+      "sha256": "bf6265ffdc76fb53720dd5e376cc03f3c1a2f37d00a495af20ead8bc272a1a8e",
+      "source_id": "bnT8BAY-8CU",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__cQ6P2O2_BN8.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:43:23+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:42:39+00:00"
+        }
+      ],
+      "bytes": 41349273,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__cQ6P2O2_BN8.mp4",
+      "mtime_ns": 1796505156429351568,
+      "remote_bytes": 41349273,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__cQ6P2O2_BN8.mp4",
+      "series": "bluelock",
+      "sha256": "ccc333df76ea1753344344c9ad34d7ab1b22857d8bb73163b443bc4e2c989509",
+      "source_id": "cQ6P2O2_BN8",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__ckEUVyKanhw.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:44:32+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:42:53+00:00"
+        }
+      ],
+      "bytes": 48146525,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__ckEUVyKanhw.mp4",
+      "mtime_ns": 1796504485533038616,
+      "remote_bytes": 48146525,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__ckEUVyKanhw.mp4",
+      "series": "bluelock",
+      "sha256": "37571c87207a20d4b937c594f351b11bdf6b66efc63b14f87d6f6cee13c1bbf0",
+      "source_id": "ckEUVyKanhw",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__eE7-rmxiMC4.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:43:21+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:42:58+00:00"
+        }
+      ],
+      "bytes": 26091097,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__eE7-rmxiMC4.mp4",
+      "mtime_ns": 1796504408175621986,
+      "remote_bytes": 26091097,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__eE7-rmxiMC4.mp4",
+      "series": "bluelock",
+      "sha256": "5d7e089cd3cb20a175a8014f1c716a7a575c729f244e7bd830499f92094b54d3",
+      "source_id": "eE7-rmxiMC4",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__eL-NUQIdG9A.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:44:12+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:43:05+00:00"
+        }
+      ],
+      "bytes": 36421699,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__eL-NUQIdG9A.mp4",
+      "mtime_ns": 1796504842122349500,
+      "remote_bytes": 36421699,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__eL-NUQIdG9A.mp4",
+      "series": "bluelock",
+      "sha256": "0c4b37b4315849f9e09ef905a8c0e6ecbbe5f3f1c4df72af8996ef0976708bb1",
+      "source_id": "eL-NUQIdG9A",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__eYEtwsZ_CMA.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:44:16+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:43:05+00:00"
+        }
+      ],
+      "bytes": 35730788,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__eYEtwsZ_CMA.mp4",
+      "mtime_ns": 1796504348020591259,
+      "remote_bytes": 35730788,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__eYEtwsZ_CMA.mp4",
+      "series": "bluelock",
+      "sha256": "0f4aced13f16aec19f0baea1d77c1d8fe9bf19f864081df9d21cbe4cdd9d5a64",
+      "source_id": "eYEtwsZ_CMA",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__fmnbFofdICU.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:44:13+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:43:12+00:00"
+        }
+      ],
+      "bytes": 40440875,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__fmnbFofdICU.mp4",
+      "mtime_ns": 1796504575137793064,
+      "remote_bytes": 40440875,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__fmnbFofdICU.mp4",
+      "series": "bluelock",
+      "sha256": "d09268c0f14683fc2331ae59ab6d7b2d916f317a5416d64718595641faa74581",
+      "source_id": "fmnbFofdICU",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__hrVLe129-Ms.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:43:51+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:43:17+00:00"
+        }
+      ],
+      "bytes": 39224630,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__hrVLe129-Ms.mp4",
+      "mtime_ns": 1796504432544615030,
+      "remote_bytes": 39224630,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__hrVLe129-Ms.mp4",
+      "series": "bluelock",
+      "sha256": "e7d8f98e83ebf9f9923f78e94b4ef29c45ff444a850afa215d3897cc55cb00bc",
+      "source_id": "hrVLe129-Ms",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__ipZ1v5ZeGOM.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:43:51+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:43:21+00:00"
+        }
+      ],
+      "bytes": 30794665,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__ipZ1v5ZeGOM.mp4",
+      "mtime_ns": 1796504962725266695,
+      "remote_bytes": 30794665,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__ipZ1v5ZeGOM.mp4",
+      "series": "bluelock",
+      "sha256": "d18db45370d1a6a7c935c0d776f33c232ef3e4cad4b36a859fb517478a3c3eee",
+      "source_id": "ipZ1v5ZeGOM",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__j2mlIS2O4ME.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:43:56+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:43:23+00:00"
+        }
+      ],
+      "bytes": 17112919,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__j2mlIS2O4ME.mp4",
+      "mtime_ns": 1796504754441721916,
+      "remote_bytes": 17112919,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__j2mlIS2O4ME.mp4",
+      "series": "bluelock",
+      "sha256": "717bfa8e2ab4c556d58e3b027495ddba879021aa9ed18e25933b53f3f97cca54",
+      "source_id": "j2mlIS2O4ME",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__j_8Xwaalm48.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:44:17+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:43:32+00:00"
+        }
+      ],
+      "bytes": 23684361,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__j_8Xwaalm48.mp4",
+      "mtime_ns": 1796505562805376291,
+      "remote_bytes": 23684361,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__j_8Xwaalm48.mp4",
+      "series": "bluelock",
+      "sha256": "2c695539579470587b27566102ab719f105ee226ba0f01978a185571799ea8c3",
+      "source_id": "j_8Xwaalm48",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__kCzvADQwa-g.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:44:27+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:43:51+00:00"
+        }
+      ],
+      "bytes": 30968544,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__kCzvADQwa-g.mp4",
+      "mtime_ns": 1796504473378550529,
+      "remote_bytes": 30968544,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__kCzvADQwa-g.mp4",
+      "series": "bluelock",
+      "sha256": "26faa4304b714fb23b2ffa77a2ac00175de796bda38072f265973d74193fbccb",
+      "source_id": "kCzvADQwa-g",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__kDkACdnmWOs.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:44:55+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:43:51+00:00"
+        }
+      ],
+      "bytes": 47167112,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__kDkACdnmWOs.mp4",
+      "mtime_ns": 1796504289415056228,
+      "remote_bytes": 47167112,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__kDkACdnmWOs.mp4",
+      "series": "bluelock",
+      "sha256": "3b320ad9a4d4b7d9449f1e5bac6cf466fed76b22d6a27cfcadedc3fad3003c6b",
+      "source_id": "kDkACdnmWOs",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__lo7ciECz6R4.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:44:27+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:43:56+00:00"
+        }
+      ],
+      "bytes": 27960956,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__lo7ciECz6R4.mp4",
+      "mtime_ns": 1796504670484814405,
+      "remote_bytes": 27960956,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__lo7ciECz6R4.mp4",
+      "series": "bluelock",
+      "sha256": "8cecd630a6fc3b7417770ac224dd2c2d2cdfb504c621e4da843ddaac6ce5de6a",
+      "source_id": "lo7ciECz6R4",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__n-xU1fillMo.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:45:04+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:44:12+00:00"
+        }
+      ],
+      "bytes": 32449356,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__n-xU1fillMo.mp4",
+      "mtime_ns": 1796505298523046016,
+      "remote_bytes": 32449356,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__n-xU1fillMo.mp4",
+      "series": "bluelock",
+      "sha256": "10f220b590bcadeb91c28061afc28a42f43e4c9a8715b304cad3d4849f37aa27",
+      "source_id": "n-xU1fillMo",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__qTsjNWglgNk.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:44:31+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:44:13+00:00"
+        }
+      ],
+      "bytes": 34216142,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__qTsjNWglgNk.mp4",
+      "mtime_ns": 1796504554608001232,
+      "remote_bytes": 34216142,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__qTsjNWglgNk.mp4",
+      "series": "bluelock",
+      "sha256": "8242707d5cdee56fe3612186e6d5b907fe42d6669748a00553b30f74bfc6189b",
+      "source_id": "qTsjNWglgNk",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__tEWWsoDHJYs.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:44:32+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:44:16+00:00"
+        }
+      ],
+      "bytes": 12478882,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__tEWWsoDHJYs.mp4",
+      "mtime_ns": 1796504380230008602,
+      "remote_bytes": 12478882,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__tEWWsoDHJYs.mp4",
+      "series": "bluelock",
+      "sha256": "a264304b78d6f7c801e8c9c6282f671cda73ebf97f2735665252086fb6f3fcb9",
+      "source_id": "tEWWsoDHJYs",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__tncqe1QQts8.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:44:41+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:44:17+00:00"
+        }
+      ],
+      "bytes": 31812838,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__tncqe1QQts8.mp4",
+      "mtime_ns": 1796504876194575548,
+      "remote_bytes": 31812838,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__tncqe1QQts8.mp4",
+      "series": "bluelock",
+      "sha256": "6b3ca61d68385108144b8e6536e3f67f9161476075b5f8f7bccfba3f981746a5",
+      "source_id": "tncqe1QQts8",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__wGDAX9Qty4E.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:45:32+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:44:27+00:00"
+        }
+      ],
+      "bytes": 37426425,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__wGDAX9Qty4E.mp4",
+      "mtime_ns": 1796504259098253011,
+      "remote_bytes": 37426425,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__wGDAX9Qty4E.mp4",
+      "series": "bluelock",
+      "sha256": "55e7bdb052d0167a4d0e8e66ef52b7f8d3c2566a56da96736aecf2d942f28425",
+      "source_id": "wGDAX9Qty4E",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__xfr2vvCDL2A.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:45:32+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:44:27+00:00"
+        }
+      ],
+      "bytes": 38789872,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__xfr2vvCDL2A.mp4",
+      "mtime_ns": 1796504741793100118,
+      "remote_bytes": 38789872,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__xfr2vvCDL2A.mp4",
+      "series": "bluelock",
+      "sha256": "d6c0fc1ee0177fa1e5e6e30032226dd92975949f3dc155bf596e9dfe50da693a",
+      "source_id": "xfr2vvCDL2A",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__yn2nTk2daVo.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:45:33+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:44:31+00:00"
+        }
+      ],
+      "bytes": 49127032,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__yn2nTk2daVo.mp4",
+      "mtime_ns": 1796504504174343347,
+      "remote_bytes": 49127032,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__yn2nTk2daVo.mp4",
+      "series": "bluelock",
+      "sha256": "7cd21e136697f32e0e692be8652228554a4c633e4b9f2423bcc669e9214204c9",
+      "source_id": "yn2nTk2daVo",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__ywUVhEy4tI4.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:45:23+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:44:32+00:00"
+        }
+      ],
+      "bytes": 40608336,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__ywUVhEy4tI4.mp4",
+      "mtime_ns": 1796504530288788557,
+      "remote_bytes": 40608336,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__ywUVhEy4tI4.mp4",
+      "series": "bluelock",
+      "sha256": "f79474d09a577124d714ada03465114fcae735bfa4405bb69f14f8152e7de796",
+      "source_id": "ywUVhEy4tI4",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__z_ruKp_FOVc.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:45:24+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:44:32+00:00"
+        }
+      ],
+      "bytes": 22453621,
+      "channel": "CrunchyrollDubs",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__z_ruKp_FOVc.mp4",
+      "mtime_ns": 1796505400691871643,
+      "remote_bytes": 22453621,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__z_ruKp_FOVc.mp4",
+      "series": "bluelock",
+      "sha256": "31f4a433fcafdab615ee77c491e7686f1a38ace1075b9ac103bab9af7be32b3e",
+      "source_id": "z_ruKp_FOVc",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__zqBRjMJ5k5M.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:47:00+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:44:41+00:00"
+        }
+      ],
+      "bytes": 45810818,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__zqBRjMJ5k5M.mp4",
+      "mtime_ns": 1796504689293214082,
+      "remote_bytes": 45810818,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__zqBRjMJ5k5M.mp4",
+      "series": "bluelock",
+      "sha256": "d5518adf1d377ed2bd123ea4f879f1823d685a3c28665ec1291fc2d2c39f8e6a",
+      "source_id": "zqBRjMJ5k5M",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__clip__ztwJGeOpeNk.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:46:14+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:44:55+00:00"
+        }
+      ],
+      "bytes": 21363532,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__clip__ztwJGeOpeNk.mp4",
+      "mtime_ns": 1796504783507028579,
+      "remote_bytes": 21363532,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__clip__ztwJGeOpeNk.mp4",
+      "series": "bluelock",
+      "sha256": "9ca27f893d4e186c6f82bf7f5ce3c1cd9ea027d7b3995d58967ad5efffc2b52e",
+      "source_id": "ztwJGeOpeNk",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__compilation__MZZ9MromhYE.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:48:45+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:45:05+00:00"
+        }
+      ],
+      "bytes": 185294617,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__compilation__MZZ9MromhYE.mp4",
+      "mtime_ns": 1796504199841994762,
+      "remote_bytes": 185294617,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__compilation__MZZ9MromhYE.mp4",
+      "series": "bluelock",
+      "sha256": "8f1fb9afadb647d2e4134af0fc6f7b1e55ab4a8f5f5b5ca339193fb5390415b7",
+      "source_id": "MZZ9MromhYE",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__digest__D_nkZ1adqY4.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:47:06+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:45:24+00:00"
+        }
+      ],
+      "bytes": 75674691,
+      "channel": "BandaiNamcoFilmworks",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__digest__D_nkZ1adqY4.mp4",
+      "mtime_ns": 1796503779369037151,
+      "remote_bytes": 75674691,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__digest__D_nkZ1adqY4.mp4",
+      "series": "bluelock",
+      "sha256": "58af425582ff180fab83445bff654bb6d26d0ffa29468262872ce4ee9076655b",
+      "source_id": "D_nkZ1adqY4",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__episode_full__l4NiLn3LIoM.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:50:51+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:45:25+00:00"
+        }
+      ],
+      "bytes": 291145107,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__episode_full__l4NiLn3LIoM.mp4",
+      "mtime_ns": 1796504155404067277,
+      "remote_bytes": 291145107,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__episode_full__l4NiLn3LIoM.mp4",
+      "series": "bluelock",
+      "sha256": "efdd1a85a0d8244c2ce29c14ee2333a517c0ecee82b27459881a601e6c51d33e",
+      "source_id": "l4NiLn3LIoM",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__pv__XvurJZKbMwA.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:46:12+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:45:32+00:00"
+        }
+      ],
+      "bytes": 17102307,
+      "channel": "BandaiNamcoFilmworks",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__pv__XvurJZKbMwA.mp4",
+      "mtime_ns": 1796503956759733915,
+      "remote_bytes": 17102307,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__pv__XvurJZKbMwA.mp4",
+      "series": "bluelock",
+      "sha256": "377205108b5da2a729d3307aff045dce8fd08ea2931af83d1ee20bae382c5701",
+      "source_id": "XvurJZKbMwA",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__pv__g8iNMKef5MQ.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:46:20+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:45:32+00:00"
+        }
+      ],
+      "bytes": 23015135,
+      "channel": "BandaiNamcoFilmworks",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__pv__g8iNMKef5MQ.mp4",
+      "mtime_ns": 1796503935858286857,
+      "remote_bytes": 23015135,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__pv__g8iNMKef5MQ.mp4",
+      "series": "bluelock",
+      "sha256": "c480bcf3bb197659182fe0edba00664b4766dc9036180de6d3b025ec8df5f516",
+      "source_id": "g8iNMKef5MQ",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__pv__g9gB5OCtIT4.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:46:20+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:45:33+00:00"
+        }
+      ],
+      "bytes": 29847687,
+      "channel": "BandaiNamcoFilmworks",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__pv__g9gB5OCtIT4.mp4",
+      "mtime_ns": 1796503984683969974,
+      "remote_bytes": 29847687,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__pv__g9gB5OCtIT4.mp4",
+      "series": "bluelock",
+      "sha256": "f187784c61211b17b5065ae4c78f06b4ef8ee25791dc4dc85c050f2e1696cd94",
+      "source_id": "g9gB5OCtIT4",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__pv__scNHgkRlJn4.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:47:10+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:46:12+00:00"
+        }
+      ],
+      "bytes": 39137996,
+      "channel": "BandaiNamcoFilmworks",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__pv__scNHgkRlJn4.mp4",
+      "mtime_ns": 1796503905248363733,
+      "remote_bytes": 39137996,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__pv__scNHgkRlJn4.mp4",
+      "series": "bluelock",
+      "sha256": "22f806f476598f76c48d8725f2cc04e4fff0d5569087688d033cae747c4ad981",
+      "source_id": "scNHgkRlJn4",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__pv__w4V_e3iRxds.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:47:10+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:46:14+00:00"
+        }
+      ],
+      "bytes": 25450143,
+      "channel": "BandaiNamcoFilmworks",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__pv__w4V_e3iRxds.mp4",
+      "mtime_ns": 1796503883129661798,
+      "remote_bytes": 25450143,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__pv__w4V_e3iRxds.mp4",
+      "series": "bluelock",
+      "sha256": "fab29743438477098a88802ecdd66969aec4681a11a06e7f4b9d898be17b95d2",
+      "source_id": "w4V_e3iRxds",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__pv_film__NAlKBPMJ3Qs.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:47:10+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:46:20+00:00"
+        }
+      ],
+      "bytes": 23904038,
+      "channel": "BandaiNamcoFilmworks",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__pv_film__NAlKBPMJ3Qs.mp4",
+      "mtime_ns": 1796504012283732414,
+      "remote_bytes": 23904038,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__pv_film__NAlKBPMJ3Qs.mp4",
+      "series": "bluelock",
+      "sha256": "b36a6178a32d4fceaa140db108717998f42b169dbb0d7b11266f25ecb28e6240",
+      "source_id": "NAlKBPMJ3Qs",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__pv_film__zX29Y0h63dw.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:47:28+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:46:20+00:00"
+        }
+      ],
+      "bytes": 8748579,
+      "channel": "BandaiNamcoFilmworks",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__pv_film__zX29Y0h63dw.mp4",
+      "mtime_ns": 1796504018950220108,
+      "remote_bytes": 8748579,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__pv_film__zX29Y0h63dw.mp4",
+      "series": "bluelock",
+      "sha256": "4c1fc77e12a4d5dc1a9356bc5ee0caffa88698e68e2fc5d0b6836628e34f22ad",
+      "source_id": "zX29Y0h63dw",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__recut_s1_part1___L1gwS-YAFs.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:51:50+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:47:00+00:00"
+        }
+      ],
+      "bytes": 336296575,
+      "channel": "BandaiNamcoFilmworks",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__recut_s1_part1___L1gwS-YAFs.mp4",
+      "mtime_ns": 1796503530903473138,
+      "remote_bytes": 336296575,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__recut_s1_part1___L1gwS-YAFs.mp4",
+      "series": "bluelock",
+      "sha256": "0ce6d9509c88c1d0231eb94de7dc45ee21cc2754a9b7c5336d2004949d242651",
+      "source_id": "_L1gwS-YAFs",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__recut_s1_part2__ifCufe7gYPs.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:51:24+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:47:07+00:00"
+        }
+      ],
+      "bytes": 283676675,
+      "channel": "BandaiNamcoFilmworks",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__recut_s1_part2__ifCufe7gYPs.mp4",
+      "mtime_ns": 1796503662476723194,
+      "remote_bytes": 283676675,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__recut_s1_part2__ifCufe7gYPs.mp4",
+      "series": "bluelock",
+      "sha256": "500b6ee43b128de301cac4f855c8eb1828f41f5fae1858fab79ffcdb746ec5cb",
+      "source_id": "ifCufe7gYPs",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__recut_s1_part3__uMB7TCMKPtc.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:52:10+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:47:10+00:00"
+        }
+      ],
+      "bytes": 396570357,
+      "channel": "BandaiNamcoFilmworks",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__recut_s1_part3__uMB7TCMKPtc.mp4",
+      "mtime_ns": 1796503751045457363,
+      "remote_bytes": 396570357,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__recut_s1_part3__uMB7TCMKPtc.mp4",
+      "series": "bluelock",
+      "sha256": "ab080cd6f7b7066223dad7daf77ff871efb511354f3e5cba2a75426ad3ebca89",
+      "source_id": "uMB7TCMKPtc",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__trailer__IVsII3dLbWc.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:48:21+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:47:10+00:00"
+        }
+      ],
+      "bytes": 36087355,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__trailer__IVsII3dLbWc.mp4",
+      "mtime_ns": 1796504220018469572,
+      "remote_bytes": 36087355,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__trailer__IVsII3dLbWc.mp4",
+      "series": "bluelock",
+      "sha256": "35d923fe55ac33bfee585511cfdf8df3d25789d7d6fdf2b2c8a6b0e2a9b02fb5",
+      "source_id": "IVsII3dLbWc",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__trailer__IYeipQNZFxE.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:47:57+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:47:10+00:00"
+        }
+      ],
+      "bytes": 31848364,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__trailer__IYeipQNZFxE.mp4",
+      "mtime_ns": 1796504210435544013,
+      "remote_bytes": 31848364,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__trailer__IYeipQNZFxE.mp4",
+      "series": "bluelock",
+      "sha256": "b6dab4f985c5f39f47d0802870d42c0368d0953b4d3bb5eec9d7b2f515f3fadc",
+      "source_id": "IYeipQNZFxE",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__trailer__hTfnf4y-sgQ.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:48:21+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:47:28+00:00"
+        }
+      ],
+      "bytes": 30606632,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__trailer__hTfnf4y-sgQ.mp4",
+      "mtime_ns": 1796504231441836357,
+      "remote_bytes": 30606632,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__trailer__hTfnf4y-sgQ.mp4",
+      "series": "bluelock",
+      "sha256": "a2f18cac2a6cb5489e7cc8c23721fced1603dfe77e961f2b0ad11fccae06eb9a",
+      "source_id": "hTfnf4y-sgQ",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    },
+    "bluelock__trailer_film__6NCsj0anAt8.mp4": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "finished_at": "2026-12-05T21:48:29+00:00",
+          "result": "uploaded",
+          "started_at": "2026-12-05T21:47:57+00:00"
+        }
+      ],
+      "bytes": 15804746,
+      "channel": "Crunchyroll",
+      "listed_source": true,
+      "local_path": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime/bluelock__trailer_film__6NCsj0anAt8.mp4",
+      "mtime_ns": 1796504237955332279,
+      "remote_bytes": 15804746,
+      "remote_path": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/anime_raw_media/bluelock__trailer_film__6NCsj0anAt8.mp4",
+      "series": "bluelock",
+      "sha256": "e3bde2709f124cf63d3fc8ebcab269c051203aca9f11f2447775838e68fae84b",
+      "source_id": "6NCsj0anAt8",
+      "status": "uploaded",
+      "verified_at": "2026-12-05T21:52:42+00:00"
+    }
+  },
+  "incomplete_files": [],
+  "profile": "KWANG_FEVM",
+  "source": "/Users/k.wang/chicago_booth/fifa-vision/Raw_Data/anime",
+  "updated_at": "2026-12-05T21:52:42+00:00"
+}

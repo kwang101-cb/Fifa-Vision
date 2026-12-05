@@ -1,0 +1,22 @@
+# Local development. Databricks notebooks use the PyTorch supplied by AI environment v6.
+torch
+torchvision
+pandas
+numpy
+scipy
+Pillow
+PyYAML==6.0.2
+mlflow>=3.1,<4
+diffusers==0.35.2
+transformers==4.56.2
+accelerate==1.10.1
+peft==0.17.1
+safetensors==0.6.2
+scenedetect==0.6.6
+opencv-python-headless==4.11.0.86
+imagehash==4.3.2
+easyocr==1.7.2
+open_clip_torch==2.32.0
+clean-fid==0.1.35
+ultralytics==8.3.220
+lpips==0.1.4

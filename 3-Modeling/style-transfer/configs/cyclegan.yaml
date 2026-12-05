@@ -1,0 +1,35 @@
+track: cyclegan
+seed: 3407
+vendor_ref: master  # Resolved to a commit once and saved in vendor/cyclegan_lock.json.
+benchmark_steps: 500
+checkpoint_every: 500
+log_every: 10
+max_run_seconds: 6000
+allow_long_run: false
+image_baseline:
+  working_resolution: [960, 540]
+  load_size: 960
+  crop_size: 360
+  model: cycle_gan
+  netG: resnet_9blocks
+  netD: basic
+  gan_mode: lsgan
+  lambda_A: 10.0
+  lambda_B: 10.0
+  lambda_identity: 0.5
+  pool_size: 50
+  batch_size: 1
+  n_epochs: 100
+  n_epochs_decay: 100
+temporal:
+  frames: 5
+  temporal_fps: 12
+  crop_size: 256
+  attention_after_residual_blocks: [3, 6, 9]
+  attention_heads: 8
+  lambda_temporal_gan: 0.5
+  lambda_cycle: 10.0
+  lambda_identity: 5.0
+  lambda_flow: 5.0
+  flow_sweep: [2.0, 5.0, 10.0]
+  warmup_iterations: 5000
