@@ -1,0 +1,52 @@
+# Single source of truth for Problem 1 (shot goal prediction from video).
+# Every notebook and script reads these values through shots.config.load_config().
+
+data:
+  # Searched in this order unless the SHOTS_DATA_DIR environment variable is set.
+  # Paths are relative to the project folder (the folder that contains this configs/ directory).
+  candidates:
+    - "../1. Data/preliminary_training"
+    - "../Raw_Data/preliminary_training"
+    - "../../Raw_Data/preliminary_training"
+    - "../../1-Data/preliminary_training"
+
+features:
+  backbone: efficientnet_b0
+  n_frames: 16
+  t_start_s: 4.0            # first sampled frame (seconds into the clip)
+  leak_cutoff_s: 1.5        # last sampled frame = shot time - 1.5 s = 8.5 s; no later frame is ever decoded
+  image_size: 224
+
+cv:
+  seed: 42
+  n_folds: 5                # GroupKFold, groups = match_id
+  inner_folds: 3            # inner grouped CV used only to pick regularisation inside each training fold
+
+video_models:
+  challenger_c_grid: [0.0001, 0.001, 0.01, 0.1]
+  lstm:
+    epochs: 30
+    lr: 0.001
+    weight_decay: 0.01
+    batch_size: 32
+    seeds: [0, 1, 2]
+
+hybrid_models:
+  geometry_c_grid: [0.01, 0.1, 1.0, 10.0]
+  hybrid_c_grid: [0.0001, 0.001, 0.01, 0.1]
+  geometry_scale_grid: [1.0, 3.0, 10.0]
+  mlp:
+    epochs: 40
+    lr: 0.001
+    weight_decay: 0.01
+    batch_size: 32
+    seeds: [0, 1, 2]
+
+geometry_inputs:            # pre-shot columns only; outcome-related columns are asserted absent
+  numeric: [distance, angle_deg]
+  boolean: [under_pressure, first_time]
+  categorical: [shot_type, body_part, technique, play_pattern]
+
+evaluation:
+  part1_bootstrap_resamples: 1000
+  part2_bootstrap_resamples: 2000

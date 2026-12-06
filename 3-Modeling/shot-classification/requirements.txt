@@ -1,0 +1,13 @@
+# Problem 1 (shot goal prediction). CPU is enough; features are cached.
+numpy
+pandas
+scikit-learn>=1.4
+torch
+torchvision
+opencv-python          # only needed by notebooks/00_extract_features.py
+matplotlib
+seaborn
+pyyaml
+jupyter                # notebooks 01-03
+nbconvert
+ipykernel
