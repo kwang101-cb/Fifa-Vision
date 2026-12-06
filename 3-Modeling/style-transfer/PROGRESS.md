@@ -8,6 +8,41 @@ version 6 is the requested runtime. GPU training results will be recorded after 
 
 **Last updated:** 2026-12-05
 
+## Preparation performance revision
+
+The original pilot spent nearly an hour in serial soccer extraction. Artifact listings advanced
+through 359/505 soccer clips during investigation; sampled GPU utilization was 0%. The owner
+authorized replacing that run with a more efficient preparation pipeline. Cancellation was
+confirmed for parent run `319396854557227` before deployment of the replacement.
+
+- Added eight bounded video workers, local source/PNG staging, sequential frame reads, reduced
+  scene-detection resolution, and eight concurrent publishing threads. CLIP labels are computed
+  from local frames and saved in per-source completion markers.
+- Added batched GPU OCR, exact indexed Hamming-radius deduplication, candidate caps during
+  extraction, and early reference-quota stopping. Source order remains deterministic so global
+  deduplication and retries agree.
+- Reuse committed sources on retries. Fully written, leakage-safe soccer scenes from the first
+  pilot can be adopted after validating split, timestamps, frame presence, and final coverage.
+- Emit progress at 25%, 50%, 75%, and 100% of videos in each domain. MLflow receives frame/reuse
+  counts, elapsed time, throughput, ETA, and timing percentiles. Detailed per-video JSONL and
+  quartile JSON snapshots are saved in each preparation run's `progress/` directory.
+- Split baseline scoring into `00b_evaluate_baselines`; cached metrics are reused for matching
+  prepared snapshots. Baseline models are loaded once and per-pair flow results are reused
+  between overall and shot-type summaries.
+- The job graph is now `prepare_data -> evaluate_baselines -> {train_cyclegan, train_diffusion}`.
+  Each training track retains its own H100 and 500-step benchmark limit. Runtime remains v6.
+
+Validation: synthetic-video tests cover frame caps, source commit reuse/invalidation, and legacy
+adoption. Additional tests cover bounded concurrency, deterministic ordering, quartile counts,
+durable logs, and exact hash-distance behavior. Actual speedup is pending the replacement run.
+
+All 11 regression tests passed, and all 31 Python sources, YAML configurations, and the job
+graph parsed successfully. Deployed 39 project files using `KWANG_FEVM` and started replacement
+parent run `335793388806823` on saved job `449476492070857`. `prepare_data` task run
+`931742335736606` is confirmed `RUNNING`; baseline scoring and the training benchmarks await
+their dependencies. The workspace again selected Standard environment v6 after rejecting the
+built-in AI base environment. Measured preparation speedup and quartile timings are pending.
+
 ## Completed setup
 
 - Created two independent notebook sources: CycleGAN and Diffusers/AnimateDiff.

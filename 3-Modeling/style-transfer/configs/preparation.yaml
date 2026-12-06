@@ -6,7 +6,18 @@ eval_matches: 4
 eval_match_ids: []
 eval_clips: 20
 anime_reference_frames: 1000
-clip_batch_size: 16
+clip_batch_size: 32
+video_workers: 8
+io_workers: 8
+ocr_batch_size: 16
+# Empty uses the local temporary directory, never a Unity Catalog volume.
+scratch_root: ""
+# Scene detection scans reduced frames; still extraction remains full-resolution, 1 fps.
+scene_downscale: 4
+scene_frame_skip: 2
+anime_max_frames_per_video: 256
+anime_reference_max_frames_per_video: 1500
+anime_max_seconds: 180
 frames_per_eval_clip: 4
 force: false
 shot_mix:

@@ -3,89 +3,123 @@
 from __future__ import annotations
 
 import json
+from concurrent.futures import ThreadPoolExecutor
+import os
 from pathlib import Path
 import random
+import tempfile
+import time
 
 import cv2
-import numpy as np
 import pandas as pd
 from PIL import Image
-from scenedetect import ContentDetector, FrameTimecode, SceneManager, open_video
-
 from data_prep.anime import AnimeFilter, training_source
 from data_prep.balance import ShotClassifier, balance_domains
-from data_prep.overlays import overlay_mask, remove_overlay
+from data_prep.extraction import extract_video, publish_video
+from data_prep.progress import VideoProgress, ordered_parallel
 from eval.contact_sheet import contact_sheet
 from s2a.runtime import ProjectData, atomic_json, config_hash, seed_everything, tracked_run
 
 
-def scene_ranges(path: str, end_seconds: float | None) -> tuple[list, float]:
-    video = open_video(path)
-    fps = video.frame_rate
-    manager = SceneManager()
-    manager.add_detector(ContentDetector(threshold=27.0))
-    end = FrameTimecode(end_seconds, fps=fps) if end_seconds is not None else None
-    manager.detect_scenes(video=video, end_time=end, show_progress=False)
-    scenes = [(start.get_seconds(), stop.get_seconds()) for start, stop in manager.get_scene_list()]
-    duration = video.duration.get_seconds()
-    if end_seconds is not None:
-        duration = min(duration, end_seconds)
-    del video
-    return scenes or [(0.0, duration)], fps
+def extract_domains(data, root, config, device, held_matches, mlflow, output):
+    """Overlap CPU/I/O workers with one ordered GPU consumer for OCR and CLIP."""
+    cv2.setNumThreads(1)
+    workers = max(1, min(int(config.get("video_workers", 8)), os.cpu_count() or 1))
+    classifier, anime_filter = None, None
+    results = {"real": [], "anime": []}
+    real_items = [(row, "real", "eval_pool" if str(row["match_id"]) in held_matches else "train")
+                  for row in data.real.to_dict("records")]
+    references = data.anime.loc[data.anime.kind == "episode_full"].sort_values("clip_id")
+    training = data.anime.loc[data.anime.kind.map(training_source)].sort_values("clip_id")
+    anime_items = [(row, "anime", split) for frame, split in ((references, "reference"), (training, "train"))
+                   for row in frame.to_dict("records")]
+    scratch_parent = config.get("scratch_root") or tempfile.gettempdir()
+    Path(scratch_parent).mkdir(parents=True, exist_ok=True)
+    reference_count = 0
+    with tempfile.TemporaryDirectory(prefix="s2a-preparation-", dir=scratch_parent) as temporary, \
+            ThreadPoolExecutor(max_workers=config.get("io_workers", 8), thread_name_prefix="s2a-publish") as io_pool:
+        scratch = Path(temporary)
+        for domain, items in (("real", real_items), ("anime", anime_items)):
+            progress = VideoProgress(domain, len(items), scratch / "logs", output / "progress", mlflow, workers)
+            # The worker checks this shared flag before staging another reference episode.
+            reference_quota = {"full": False}
 
+            def work(item):
+                row, item_domain, split = item
+                if split == "reference" and reference_quota["full"]:
+                    return {"quota_skipped": True, "row": row, "records": [], "timing": {}}
+                return extract_video(item, root, scratch, config)
 
-def extract_source(row: dict, domain: str, split: str, root: Path, config: dict,
-                   anime_filter: AnimeFilter | None) -> list[dict]:
-    end = min(float(row["shot_t_in_clip_s"]) - 2.0, config["real_end_seconds"]) if domain == "real" else None
-    scenes, fps = scene_ranges(row["clip_path"], end)
-    capture = cv2.VideoCapture(row["clip_path"])
-    if not capture.isOpened():
-        raise RuntimeError(f"Could not decode {row['clip_path']}")
-    records = []
-    try:
-        for scene_index, (start, stop) in enumerate(scenes):
-            if stop - start < config["minimum_scene_seconds"]:
-                continue
-            directory = root / "frames" / domain / row["clip_id"] / f"scene_{scene_index:03d}"
-            directory.mkdir(parents=True, exist_ok=True)
-            images, times = [], []
-            for seconds in np.arange(start, stop - 1e-5, 1 / config["still_fps"]):
-                capture.set(cv2.CAP_PROP_POS_MSEC, float(seconds) * 1000)
-                ok, frame = capture.read()
-                if not ok:
-                    continue
-                image = cv2.cvtColor(cv2.resize(frame, (960, 540)), cv2.COLOR_BGR2RGB)
-                images.append(image)
-                times.append(float(seconds))
-            if not images:
-                continue
-            mask = overlay_mask(images) if domain == "real" else np.zeros((540, 960), dtype=np.uint8)
-            Image.fromarray(mask).save(directory / "overlay_mask.png")
-            scene_records = []
-            for seconds, pixels in zip(times, images):
-                image = Image.fromarray(remove_overlay(pixels, mask))
-                if anime_filter is not None and not anime_filter.accept(image):
-                    continue
-                path = directory / f"frame_{round(seconds * 1000):07d}.png"
-                image.save(path)
-                record = {
-                    "image_path": str(path), "clip_id": row["clip_id"], "scene_index": scene_index,
-                    "timestamp_s": seconds, "source_fps": fps, "domain": domain, "split": split,
-                    "match_id": row.get("match_id", ""), "series": row.get("series", ""),
-                    "source_group": row.get("source_group", str(row.get("match_id", ""))),
-                    "source_path": row["clip_path"], "overlay_mask": str(directory / "overlay_mask.png"),
-                }
-                scene_records.append(record)
-            atomic_json(directory / "manifest.json", {"source": row["clip_path"], "source_fps": fps,
-                        "scene_index": scene_index, "start_s": start, "end_s": stop,
-                        "frames": scene_records})
-            records.extend(scene_records)
-    finally:
-        capture.release()
-    return records
+            try:
+                for payload in ordered_parallel(work, items, workers):
+                    row = payload["row"]
+                    video_started = time.perf_counter()
+                    if payload.get("quota_skipped"):
+                        progress.record({"clip_id": row["clip_id"], "frames": 0, "quota_skipped": True})
+                        continue
+                    records = payload["records"]
+                    if domain == "anime":
+                        if anime_filter is None:
+                            anime_filter = AnimeFilter(str(device))
+                        if payload["split"] == "reference":
+                            remaining = max(0, config["anime_reference_frames"] - reference_count)
+                        else:
+                            remaining = None
+                        if remaining == 0:
+                            records = []
+                        elif payload["cached"]:
+                            records = records if remaining is None else records[:remaining]
+                            anime_filter.restore_hashes(records)
+                        else:
+                            before = time.perf_counter()
+                            accepted = []
+                            batch_size = config.get("ocr_batch_size", 16)
+                            for start in range(0, len(records), batch_size):
+                                if remaining is not None and len(accepted) >= remaining:
+                                    break  # Stop OCR as soon as the accepted reference quota is met.
+                                batch = records[start:start + batch_size]
+                                images = [Image.open(record["_local_path"]).convert("RGB") for record in batch]
+                                decisions = anime_filter.accept_batch(images, batch_size=batch_size,
+                                    limit=None if remaining is None else remaining - len(accepted))
+                                for record, (keep, digest) in zip(batch, decisions):
+                                    if keep and (remaining is None or len(accepted) < remaining):
+                                        accepted.append({**record, "perceptual_hash": digest})
+                                for image in images:
+                                    image.close()
+                            records = accepted
+                            payload["timing"]["filter_seconds"] = time.perf_counter() - before
+                        if payload["split"] == "reference":
+                            reference_count += len(records)
+                            reference_quota["full"] = reference_count >= config["anime_reference_frames"]
+                    if records and not payload["cached"]:
+                        before = time.perf_counter()
+                        if classifier is None:
+                            classifier = ShotClassifier(device)
+                        labels = classifier.label([record["_local_path"] for record in records], config["clip_batch_size"])
+                        for record, (label, score) in zip(records, labels):
+                            record["shot_type"], record["shot_score"] = label, score
+                        payload["timing"]["classify_seconds"] = time.perf_counter() - before
+                    # Do not overwrite a previously populated reference cache with a quota skip.
+                    if domain == "anime" and payload["split"] == "reference" and not records and remaining == 0:
+                        if payload["local_root"]:
+                            import shutil
+                            shutil.rmtree(payload["local_root"])
+                        progress.record({"clip_id": row["clip_id"], "frames": 0, "quota_skipped": True,
+                                         **payload["timing"]})
+                        continue
+                    records = publish_video(payload, records, io_pool)
+                    results[domain].extend(records)
+                    progress.record({"clip_id": row["clip_id"], "split": payload["split"], "frames": len(records),
+                                     "cached": payload["cached"], "legacy_reused": payload["legacy_reused"],
+                                     **payload["timing"], "consumer_seconds": time.perf_counter() - video_started})
+            finally:
+                progress.persist()
+            mlflow.log_artifact(str(output / "progress" / f"{domain}_quartiles.json"), "progress")
+    return results["real"], results["anime"]
 
 
 def prepare_data(data: ProjectData, config: dict, device) -> dict:
+    preparation_started = time.perf_counter()
     seed = config.get("seed", 3407)
     seed_everything(seed)
     root = data.prepared
@@ -109,37 +143,10 @@ def prepare_data(data: ProjectData, config: dict, device) -> dict:
         atomic_json(root / "splits.json", {"seed": seed, "held_out_match_ids": list(held_matches),
                     "anime_holdout": "episode_full sources", "split_unit": "match/source-video",
                     "dataset_release": "pilot; episode provenance requires review"})
-        anime_filter = AnimeFilter(str(device))
-        real_records, anime_records = [], []
-        for row in data.real.to_dict("records"):
-            split = "eval_pool" if str(row["match_id"]) in held_matches else "train"
-            real_records.extend(extract_source(row, "real", split, root, config, None))
-        # Extract held-out full episodes first. Their hashes also reject duplicate training stills.
-        anime_sources = data.anime.sort_values("kind", key=lambda kinds: kinds != "episode_full")
-        reference_count = 0
-        for row in anime_sources.to_dict("records"):
-            if row["kind"] == "episode_full":
-                if reference_count >= config["anime_reference_frames"]:
-                    continue
-                split = "reference"
-            elif training_source(row["kind"]):
-                split = "train"
-            else:
-                continue
-            records = extract_source(row, "anime", split, root, config, anime_filter)
-            if split == "reference":
-                remaining = config["anime_reference_frames"] - reference_count
-                records = records[:remaining]
-                reference_count += len(records)
-            anime_records.extend(records)
+        real_records, anime_records = extract_domains(data, root, config, device, held_matches, mlflow, output)
         if not real_records or not anime_records:
             raise ValueError("Frame preparation produced an empty domain. Inspect source filters.")
         real, anime = pd.DataFrame(real_records), pd.DataFrame(anime_records)
-        classifier = ShotClassifier(device)
-        for frame in (real, anime):
-            labels = classifier.label(frame.image_path.tolist(), config["clip_batch_size"])
-            frame["shot_type"] = [label for label, _ in labels]
-            frame["shot_score"] = [score for _, score in labels]
         real.to_csv(root / "all_real_frames.csv", index=False)
         anime.to_csv(root / "all_anime_frames.csv", index=False)
         histograms = {"real": real.groupby(["split", "shot_type"]).size().to_dict(),
@@ -197,7 +204,11 @@ def prepare_data(data: ProjectData, config: dict, device) -> dict:
         result = {"fingerprint": fingerprint, "dataset_release": "pilot", "eval_clip_ids": eval_ids,
                   "frame_counts": {name: len(frame) for name, frame in datasets.items()},
                   "anime_reference_target": config["anime_reference_frames"],
-                  "anime_reference_actual": len(test_b), "prepared": str(root)}
+                  "anime_reference_actual": len(test_b), "prepared": str(root),
+                  "progress_directory": str(output / "progress"),
+                  "preparation_seconds": time.perf_counter() - preparation_started}
+        mlflow.log_metric("preparation_seconds", result["preparation_seconds"])
+        mlflow.set_tag("preparation_stage", "ready")
         atomic_json(ready, result)
         mlflow.log_artifact(str(ready))
         mlflow.log_artifact(str(root / "splits.json"))

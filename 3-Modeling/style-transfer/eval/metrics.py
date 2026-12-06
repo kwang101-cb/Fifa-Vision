@@ -130,9 +130,10 @@ class EvaluationModels:
         return error(first, second), error(tensor(output_a), tensor(output_b))
 
 
-def evaluate_frames(outputs: pd.DataFrame, reference: pd.DataFrame, device, destination: Path) -> dict:
+def evaluate_frames(outputs: pd.DataFrame, reference: pd.DataFrame, device, destination: Path,
+                    models=None) -> dict:
     from cleanfid import fid
-    models = EvaluationModels(device)
+    models = models if models is not None else EvaluationModels(device)
     outputs = outputs.reset_index(drop=True).copy()
     output_features = models.clip_features(outputs.image_path.tolist())
     reference_features = models.clip_features(reference.image_path.tolist())
@@ -146,6 +147,7 @@ def evaluate_frames(outputs: pd.DataFrame, reference: pd.DataFrame, device, dest
     result = {}
     groups = {"overall": outputs.index.tolist()}
     groups.update({str(label): group.index.tolist() for label, group in outputs.groupby("shot_type")})
+    pair_errors = {}
     for name, indices in groups.items():
         selected = outputs.loc[indices]
         count = int(selected.pose_count.sum())
@@ -169,9 +171,12 @@ def evaluate_frames(outputs: pd.DataFrame, reference: pd.DataFrame, device, dest
         for _, clip in selected.groupby(["clip_id", "scene_index"]):
             records = clip.sort_values("timestamp_s").to_dict("records")
             for previous, following in zip(records, records[1:]):
-                a, b = models.warping_errors(models.image(previous["input_path"]),
-                    models.image(following["input_path"]), models.image(previous["image_path"]),
-                    models.image(following["image_path"]))
+                key = (previous["image_path"], following["image_path"])
+                if key not in pair_errors:
+                    pair_errors[key] = models.warping_errors(models.image(previous["input_path"]),
+                        models.image(following["input_path"]), models.image(previous["image_path"]),
+                        models.image(following["image_path"]))
+                a, b = pair_errors[key]
                 source_errors.append(a); flow_errors.append(b)
         entry["input_warping_error"] = float(np.mean(source_errors)) if source_errors else None
         entry["output_warping_error"] = float(np.mean(flow_errors)) if flow_errors else None
@@ -182,14 +187,24 @@ def evaluate_frames(outputs: pd.DataFrame, reference: pd.DataFrame, device, dest
 
 
 def baseline_evaluation(data, config: dict, device) -> dict:
-    from s2a.runtime import atomic_json, manifest, tracked_run
+    from s2a.runtime import atomic_json, config_hash, manifest, tracked_run
+    ready = json.loads((data.prepared / "READY.json").read_text())
+    signature = config_hash({"revision": 2, "dataset": ready["fingerprint"],
+                             "frames_per_eval_clip": config.get("frames_per_eval_clip", 4)})
+    cached = data.prepared / "BASELINES_META.json"
+    if cached.is_file() and (data.prepared / "BASELINES.json").is_file():
+        if json.loads(cached.read_text()).get("signature") == signature:
+            print("Reusing baseline metrics for the matching prepared dataset.", flush=True)
+            return json.loads((data.prepared / "BASELINES.json").read_text())
     source = manifest(data.prepared, "testA")
     reference = manifest(data.prepared, "testB")
     # Each baseline uses the identical fixed sample from every held-out clip.
     source = source.groupby("clip_id", group_keys=False).head(config.get("frames_per_eval_clip", 4))
     results = {}
     with tracked_run(data, "evaluation", config, "identity-and-cartoon-baselines") as (mlflow, output):
+        models = EvaluationModels(device)
         for method in ("identity", "cartoon"):
+            print(json.dumps({"event": "baseline_started", "method": method, "frames": len(source)}), flush=True)
             rows = []
             directory = output / method
             directory.mkdir()
@@ -204,10 +219,11 @@ def baseline_evaluation(data, config: dict, device) -> dict:
                 path = directory / f"{index:06d}.png"
                 Image.fromarray(pixels).save(path)
                 rows.append({**row, "input_path": row["image_path"], "image_path": str(path)})
-            result = evaluate_frames(pd.DataFrame(rows), reference, device, directory / "metrics.json")
+            result = evaluate_frames(pd.DataFrame(rows), reference, device, directory / "metrics.json", models=models)
             results[method] = result
             mlflow.log_artifact(str(directory / "metrics.json"), method)
             mlflow.log_metrics({f"{method}_{key}": value for key, value in result["overall"].items()
                                 if isinstance(value, (int, float))})
         atomic_json(data.prepared / "BASELINES.json", results)
+        atomic_json(cached, {"signature": signature})
     return results

@@ -14,7 +14,7 @@
   ],
   "tasks": [
     {
-      "task_key": "prepare_and_baselines",
+      "task_key": "prepare_data",
       "environment_key": "ai_v6",
       "compute": {"hardware_accelerator": "GPU_1xH100"},
       "timeout_seconds": 7000,
@@ -22,12 +22,25 @@
       "notebook_task": {
         "notebook_path": "/Workspace/k.wang@databricks.com/Fifa-Vision/StyleTransfer/notebooks/00_prepare_data",
         "source": "WORKSPACE",
-        "base_parameters": {"environment": "databricks", "run_evaluation": "true"}
+        "base_parameters": {"environment": "databricks", "run_evaluation": "false"}
+      }
+    },
+    {
+      "task_key": "evaluate_baselines",
+      "depends_on": [{"task_key": "prepare_data"}],
+      "environment_key": "ai_v6",
+      "compute": {"hardware_accelerator": "GPU_1xH100"},
+      "timeout_seconds": 7000,
+      "max_retries": 0,
+      "notebook_task": {
+        "notebook_path": "/Workspace/k.wang@databricks.com/Fifa-Vision/StyleTransfer/notebooks/00b_evaluate_baselines",
+        "source": "WORKSPACE",
+        "base_parameters": {"environment": "databricks"}
       }
     },
     {
       "task_key": "train_cyclegan",
-      "depends_on": [{"task_key": "prepare_and_baselines"}],
+      "depends_on": [{"task_key": "evaluate_baselines"}],
       "environment_key": "ai_v6",
       "compute": {"hardware_accelerator": "GPU_1xH100"},
       "timeout_seconds": 7000,
@@ -44,7 +57,7 @@
     },
     {
       "task_key": "train_diffusion",
-      "depends_on": [{"task_key": "prepare_and_baselines"}],
+      "depends_on": [{"task_key": "evaluate_baselines"}],
       "environment_key": "ai_v6",
       "compute": {"hardware_accelerator": "GPU_1xH100"},
       "timeout_seconds": 7000,

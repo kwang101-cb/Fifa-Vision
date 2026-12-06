@@ -5,7 +5,7 @@ and SD1.5 style LoRA training for the [project specification](../AGENTS.md). The
 the pipeline to assume satisfactory environments and use Databricks AI environment version 6.
 
 Track A uses one H100 80 GB. Track B uses a second H100 80 GB. Preparation and baseline evaluation
-run first on one H100, then the two training tasks run concurrently in separate runtimes.
+are separate tasks on one H100, then the two training tasks run concurrently in separate runtimes.
 
 ## Run in Databricks
 
@@ -40,7 +40,8 @@ base-environment selection. The saved job ID is `449476492070857`.
 
 | Notebook | Execution |
 |---|---|
-| `notebooks/00_prepare_data.py` | Frame manifests, overlay masks, anime filtering, CLIP balancing, fixed splits, baseline metrics |
+| `notebooks/00_prepare_data.py` | Parallel frame preparation, overlay masks, anime filtering, CLIP balancing, fixed splits |
+| `notebooks/00b_evaluate_baselines.py` | Identity/cartoon baseline metrics, reused for a matching prepared dataset |
 | `notebooks/01_train_cyclegan.py` | ResNet-9 generators, PatchGAN discriminators, cycle/identity losses, image pools, checkpoint resume |
 | `notebooks/02_train_diffusion.py` | SD1.5 UNet LoRA, content captions, aspect buckets, gradient accumulation, checkpoint resume |
 
@@ -89,6 +90,30 @@ Prepared artifacts live at `style_transfer_artifacts/prepared/v1`. The preparati
 `trainA.csv`, `trainB.csv`, `testA.csv`, `testB.csv`, scene manifests, masks, histograms, and a
 `READY.json` fingerprint. Matching snapshots are reused on retries. Use a new prepared version
 or explicit `force=true` when changing the source set or preparation configuration.
+
+Preparation uses eight bounded video workers and eight publishing threads. Each source is copied
+once to local temporary storage; scene detection scans reduced frames, and still extraction reads
+sequentially at 1 fps. PNGs and CLIP inputs stay local until accepted frames are published. Anime
+OCR runs in batches of 16, and an exact Hamming-distance index replaces linear perceptual-hash
+searches. Training anime is capped at 256 candidate frames / 180 seconds per video; references
+at 1,500 candidate frames per video, with OCR stopping once 1,000 references have been accepted.
+These limits and worker counts are configurable in `configs/preparation.yaml`.
+
+For each domain, the notebook prints JSON progress at **25%, 50%, 75%, and 100% of videos**.
+Counts round up when the number of videos is not divisible by four. Each event includes elapsed
+time, throughput, ETA, frame/reuse counts, and p25/p50/p75/p95 video timing statistics for staging,
+scene detection, decoding, image processing, filtering, classification, and publishing. Detailed
+per-video JSONL and quartile JSON snapshots are saved under
+`style_transfer_artifacts/runs/preparation/<mlflow_run_id>/progress/` and logged to MLflow at each
+milestone. Timing stages overlap across workers; their sums are not wall-clock duration.
+
+`prepared/v1/source_cache/{real,anime}/<clip_id>.json` is written only after accepted frames and
+masks have been published. Retries reuse those source commits, including shot labels and anime
+hashes, in deterministic source order. Missing files invalidate the affected source. Completed
+soccer scenes from the original pilot can also be adopted after checking their split, timestamps,
+file presence, and final scene coverage. Partially written videos are regenerated. Baseline
+evaluation has its own task and snapshot cache; overall/per-shot-type metrics reuse pairwise
+flow results, and both baseline methods share loaded evaluation models.
 
 Pilot anime references come from full-episode sources. Training uses clip and trailer/PV sources,
 with OCR, perceptual deduplication, and CLIP effect-shot filtering. Source-video groups require
