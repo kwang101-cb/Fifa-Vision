@@ -13,6 +13,10 @@ sources and preparation problems, and gives instructions for testing your own im
 [ACTION_SHOTS.md](ACTION_SHOTS.md) documents the owner-selected Part 1 clips, verified local/
 Volume transfer, and continuous evaluation across the complete requested timestamp windows.
 
+[PresentationNotes.md](PresentationNotes.md) supplies a slide-generation agent with verified
+data, preparation/EDA, architectures, training, baseline comparisons, results, and limitations.
+It defers to that agent's assigned presentation style; the owner supplies sample clips separately.
+
 Track A uses one H100 80 GB. Track B uses a second H100 80 GB. Preparation and baseline evaluation
 are separate tasks on one H100, then the two training tasks run concurrently in separate runtimes.
 

@@ -14,6 +14,18 @@ implemented. Data-quality failures were found in the pilot's anime selection; se
 
 **Last updated:** 2026-12-06
 
+## Presentation handoff and deferred temporal work
+
+Created [PresentationNotes.md](PresentationNotes.md) as a factual slide-generation handoff:
+source/prepared data counts, transformations and EDA findings, baseline architectures, training
+techniques/budgets, initial identity/cartoon evaluation, matched-input model results, and the
+additional action diagnostic. It preserves the deck agent's own style instructions and leaves
+sample clips to the presenter. Prepared counts were checked against the actual saved CSVs and
+balanced histograms. README and deployment include the handoff.
+
+The owner explicitly deferred temporal model development. Current video diagnostics apply the
+saved image checkpoints frame by frame; no temporal training or new model experiment was launched.
+
 ## Part 1 action-shot diagnostic — executing
 
 Downloaded all 35 owner-selected windows from three official FIFA/FOX sources in
