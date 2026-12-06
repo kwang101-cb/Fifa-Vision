@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from contextlib import nullcontext
 from pathlib import Path
-import re
 import time
 
 import numpy as np
@@ -16,6 +15,7 @@ from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms
 
 from eval.contact_sheet import contact_sheet
+from track_b_diffusers.base_model import load_base_pipeline, resolve_base_model
 from s2a.runtime import (atomic_json, benchmark_result, capture_rng_state, restore_rng_state,
                          save_checkpoint, seed_everything, tracked_run)
 
@@ -60,7 +60,6 @@ def train_lora(data, config: dict, device, mode: str = "benchmark", resume: str 
     from diffusers import DDPMScheduler, StableDiffusionPipeline
     from diffusers.optimization import get_scheduler
     from diffusers.utils import convert_state_dict_to_diffusers
-    from huggingface_hub import model_info
     from peft import LoraConfig, get_peft_model_state_dict, set_peft_model_state_dict
 
     if mode not in {"benchmark", "train"}:
@@ -72,16 +71,15 @@ def train_lora(data, config: dict, device, mode: str = "benchmark", resume: str 
         shot_types=options.get("training_shot_types"))
     state = torch.load(resume, map_location="cpu", weights_only=False) if resume else None
     with tracked_run(data, "diffusion", config, f"style-lora-{mode}") as (mlflow, output):
-        revision = config["base_model_revision"]
-        if state is not None:
-            if re.fullmatch(r"[0-9a-f]{40}", revision) and revision != state["base_model_revision"]:
-                raise ValueError("Checkpoint base-model revision differs from the selected model")
-            revision = state["base_model_revision"]
-        elif not re.fullmatch(r"[0-9a-f]{40}", revision):
-            info = model_info(config["base_model"], revision=revision, token=hf_token)
-            revision = info.sha
-            mlflow.set_tag("base_model_license", (info.card_data or {}).get("license", "see model card"))
+        source = resolve_base_model(config, hf_token, previous=state)
+        revision = source["revision"]
+        atomic_json(output / "base_model.json", source)
+        mlflow.log_artifact(str(output / "base_model.json"))
+        mlflow.set_tag("base_model_license", source["license"])
         mlflow.log_params({"base_model": config["base_model"], "base_model_revision": revision,
+                           "base_model_format": source["format"],
+                           "base_model_filename": source.get("filename", "diffusers directory"),
+                           "base_config_revision": source.get("config_revision", revision),
                            "rank": options["rank"], "reviewed_data": dataset.reviewed,
                            "training_images": len(dataset),
                            "training_shot_types": ",".join(dataset.shot_filter) or "all",
@@ -90,8 +88,12 @@ def train_lora(data, config: dict, device, mode: str = "benchmark", resume: str 
                            **{f"training_images_{label}": count for label, count in dataset.shot_counts.items()}})
         dataset.rows.to_csv(output / "training_manifest.csv", index=False)
         mlflow.log_artifact(str(output / "training_manifest.csv"))
-        pipe = StableDiffusionPipeline.from_pretrained(config["base_model"], revision=revision,
-            token=hf_token, torch_dtype=torch.float32, safety_checker=None, requires_safety_checker=False)
+        print(f"Loading {source['repo_id']} as {source['format']}: {source.get('filename', 'Diffusers directory')}",
+              flush=True)
+        load_started = time.perf_counter()
+        pipe = load_base_pipeline(source, torch.float32, hf_token)
+        mlflow.log_metric("base_model_load_seconds", time.perf_counter() - load_started)
+        print("Base model loaded; initializing LoRA training.", flush=True)
         pipe.vae.requires_grad_(False)
         pipe.text_encoder.requires_grad_(False)
         pipe.unet.requires_grad_(False)
@@ -127,11 +129,11 @@ def train_lora(data, config: dict, device, mode: str = "benchmark", resume: str 
             save_checkpoint(checkpoint, {"lora": lora, "optimizer": optimizer.state_dict(),
                 "lr_scheduler": lr_scheduler.state_dict(), "step": step, "epoch": epoch,
                 "next_batch": next_batch, "rng": capture_rng_state(),
-                "base_model_revision": revision, "config": config})
+                "base_model_revision": revision, "base_model_source": source, "config": config})
             lora_path = output / "checkpoints" / f"step_{step:06d}"
             StableDiffusionPipeline.save_lora_weights(str(lora_path),
                 unet_lora_layers=convert_state_dict_to_diffusers(lora), safe_serialization=True)
-            atomic_json(lora_path / "base_model.json", {"repo_id": config["base_model"], "revision": revision})
+            atomic_json(lora_path / "base_model.json", source)
             mlflow.set_tags({"checkpoint_path": str(checkpoint), "lora_path": str(lora_path)})
             return lora_path
 

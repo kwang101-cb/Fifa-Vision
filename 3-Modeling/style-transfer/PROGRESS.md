@@ -13,7 +13,35 @@ version 6 is the requested runtime. GPU training results will be recorded after 
 
 **Last updated:** 2026-12-05
 
-## Training startup updates
+## Diffusion checkpoint-format repair
+
+Diffusion task `1090019407813892` failed before optimization because the selected Counterfeit
+repository has no `model_index.json`. The trainer incorrectly treated single-file weights as a
+Diffusers directory. Verified the actual repository file list and corrected that loading path.
+
+- Pin `Counterfeit-V3.0_fp32.safetensors` at `d8ce63b3eb8e9102e54b3fcc07f9cb7a28ef30fc`.
+- Use `from_single_file()` with local architecture/tokenizer/scheduler configs from the separately
+  pinned SD1.5 configuration repository. Counterfeit remains the weight source.
+- Share format-aware loading between training and the image/AnimateDiff helpers. Save the format,
+  weight filename, and both exact repository revisions in export/resume metadata and MLflow.
+- All 26 regression tests passed, covering format routing, separate revision pins, missing layout,
+  resume selection, and inference-helper reuse. Pinned filenames/config files were checked against
+  public repository metadata.
+- Deployed the fix and submitted repair `657545613710090`, rerunning only `train_diffusion`.
+  Preparation, baseline evaluation, and CycleGAN remain successful.
+- Verified real GPU execution in repaired task `1101254160101873`, MLflow run
+  `779763ce0dda4312aa7100404c658b21`: the base loaded in 13.573 seconds and reached optimizer
+  step 86 with loss 0.038883 at the observation point. The recorded format is `single_file`,
+  the filename is `Counterfeit-V3.0_fp32.safetensors`, and the SD1.5 config commit is pinned as
+  above. The 500-step benchmark remains running; these observations establish that loading
+  and optimization work, not final model quality.
+
+CycleGAN task `755456773060014` completed 500 steps at 2.0756 iterations/second, projecting
+81,711.7 seconds (22.7 hours) for its configured full schedule. MLflow run:
+`c25df84059964e70bb8d14bdeee4ec0d`. Its checkpoint and fixed samples are saved under that run's
+artifact directory. Full training remains subject to the existing long-run approval gate.
+
+## Training startup update history
 
 Baseline task `499291511397336` completed successfully after the KID fix. The two training
 branches then failed at startup: CycleGAN's runtime Git clone returned exit status 128, and the

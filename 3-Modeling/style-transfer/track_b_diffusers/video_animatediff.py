@@ -5,6 +5,7 @@ from pathlib import Path
 
 from diffusers import AnimateDiffVideoToVideoControlNetPipeline, ControlNetModel, MotionAdapter
 import torch
+from track_b_diffusers.base_model import load_base_pipeline
 
 
 def build_pipeline(config: dict, lora_path: str, device, hf_token=False):
@@ -14,8 +15,9 @@ def build_pipeline(config: dict, lora_path: str, device, hf_token=False):
                 for entry in config["image_pipeline"]["controls"].values()]
     adapter = MotionAdapter.from_pretrained("guoyww/animatediff-motion-adapter-v1-5-3",
                                             torch_dtype=dtype, token=hf_token)
-    pipe = AnimateDiffVideoToVideoControlNetPipeline.from_pretrained(pin["repo_id"], revision=pin["revision"],
-        motion_adapter=adapter, controlnet=controls, torch_dtype=dtype, token=hf_token).to(device)
+    base = load_base_pipeline(pin, dtype, hf_token)
+    pipe = AnimateDiffVideoToVideoControlNetPipeline.from_pipe(
+        base, motion_adapter=adapter, controlnet=controls).to(device)
     pipe.load_lora_weights(lora_path)
     pipe.enable_vae_slicing()
     pipe.enable_free_noise(context_length=config["animatediff"]["frames"],

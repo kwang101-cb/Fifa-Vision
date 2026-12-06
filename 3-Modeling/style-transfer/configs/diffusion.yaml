@@ -2,7 +2,12 @@ track: diffusion
 seed: 3407
 base_family: sd15_anime
 base_model: gsdf/Counterfeit-V3.0
-base_model_revision: main  # Resolved and logged as an exact commit when training starts.
+base_model_revision: d8ce63b3eb8e9102e54b3fcc07f9cb7a28ef30fc
+base_model_format: single_file
+base_model_filename: Counterfeit-V3.0_fp32.safetensors
+# Architecture/tokenizer/scheduler files only; weights remain the Counterfeit checkpoint.
+base_model_config_repo: stable-diffusion-v1-5/stable-diffusion-v1-5
+base_model_config_revision: 451f4fe16113bff5a5d2269ed5ad43b0592e9a14
 benchmark_steps: 500
 max_run_seconds: 6000
 allow_long_run: false

@@ -169,6 +169,13 @@ placeholder as diffusion. Private project weights are not uploaded to any public
 
 LoRA resolves its base-model revision to a commit and records the model license metadata. The
 initial anime checkpoint is `gsdf/Counterfeit-V3.0`, configurable in `configs/diffusion.yaml`.
+That repository distributes single checkpoint files rather than a Diffusers directory. The
+loader uses the pinned `Counterfeit-V3.0_fp32.safetensors` with `from_single_file()`, and fetches
+only architecture/tokenizer/scheduler configuration files from a separately pinned SD1.5
+repository. Those configuration files do not replace the Counterfeit weights. Format, filename,
+both repository revisions, and license metadata are saved in `base_model.json` beside the LoRA
+export and in resume checkpoints. The image/AnimateDiff helpers use that same format-aware
+loader. Standard Diffusers directory models remain supported through `from_pretrained()`.
 
 `eval/metrics.py` implements KID, CLIP-feature KID, DINOv2 patch similarity, pose PCK@0.1, and
 input/output warping errors. Metrics use 960×540 frames and are reported overall and by shot type.

@@ -6,6 +6,7 @@ from pathlib import Path
 from diffusers import ControlNetModel, StableDiffusionControlNetImg2ImgPipeline
 from PIL import Image
 import torch
+from track_b_diffusers.base_model import load_base_pipeline
 
 
 def build_pipeline(config: dict, lora_path: str, device, hf_token=False):
@@ -13,9 +14,8 @@ def build_pipeline(config: dict, lora_path: str, device, hf_token=False):
     pin = json.loads((Path(lora_path) / "base_model.json").read_text())
     controls = [ControlNetModel.from_pretrained(entry["model"], torch_dtype=dtype, token=hf_token)
                 for entry in config["image_pipeline"]["controls"].values()]
-    pipe = StableDiffusionControlNetImg2ImgPipeline.from_pretrained(pin["repo_id"],
-        revision=pin["revision"], controlnet=controls, torch_dtype=dtype, token=hf_token,
-        safety_checker=None, requires_safety_checker=False).to(device)
+    base = load_base_pipeline(pin, dtype, hf_token)
+    pipe = StableDiffusionControlNetImg2ImgPipeline.from_pipe(base, controlnet=controls).to(device)
     pipe.load_lora_weights(lora_path)
     pipe.enable_vae_slicing()
     return pipe

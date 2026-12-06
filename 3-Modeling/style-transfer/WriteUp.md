@@ -277,6 +277,16 @@ The configured starting model is `gsdf/Counterfeit-V3.0`, an SD1.5-family anime 
 The selected model revision is resolved to an exact commit and logged with model-card license
 metadata when resolving a new revision.
 
+Counterfeit is distributed as individual checkpoints rather than a Diffusers component directory.
+The selected weight artifact is `Counterfeit-V3.0_fp32.safetensors` at revision
+`d8ce63b3eb8e9102e54b3fcc07f9cb7a28ef30fc`. It is loaded with `from_single_file()`. Architecture,
+tokenizer, and scheduler configuration files come from
+`stable-diffusion-v1-5/stable-diffusion-v1-5` at
+`451f4fe16113bff5a5d2269ed5ad43b0592e9a14`; no base weights are fetched from that configuration
+repository. Both sources are recorded in the LoRA export metadata and resumable checkpoint,
+and reused by the image and AnimateDiff inference helpers. This fixes the earlier directory-loader
+failure on the absent `model_index.json` in the Counterfeit repository.
+
 Benchmark mode reads `lora_candidates.csv` and records `reviewed_data=false`. Full training reads
 `lora_curated.csv`, requires 150–300 approved images, and requires the `s2a_style,` caption prefix.
 Neither mode enforces a close-up percentage. The original 20% cap was a curation heuristic,
