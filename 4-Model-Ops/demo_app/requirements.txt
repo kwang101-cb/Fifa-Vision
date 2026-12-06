@@ -1,0 +1,2 @@
+# Same packages as the deployed service (torch, torchvision, opencv, scikit-learn, pandas, gradio, ...)
+-r ../shot_goal_service/requirements.txt

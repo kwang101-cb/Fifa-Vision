@@ -1,0 +1,6 @@
+method,label,kid,clip_kid,pose_pck,dino,sparse_warping,model_seconds_per_frame
+identity,Original footage (no change),0.1464,0.0024,1.0000,1.0000,0.0514,
+cartoon,Cartoon filter (non-AI baseline),0.1595,0.0022,0.5788,0.7232,0.0922,
+cyclegan,CycleGAN,0.1226,0.0020,0.6739,0.8244,0.0717,0.0302
+diffusion_base,"Anime model, no LoRA",0.1073,0.0019,0.3462,0.6320,0.1318,1.0022
+diffusion_lora,Anime model + LoRA,0.0885,0.0016,0.2989,0.6060,0.1365,1.0741
