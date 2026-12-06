@@ -107,6 +107,7 @@ Both evaluation notebooks use the same `load_action_manifest()` function. An emp
 `input_manifest` selects the Volume manifest in Databricks or
 `<repo>/RawData/action_shots/manifest.csv` locally. Local media paths resolve beside that manifest,
 so a copied dataset does not depend on another machine's absolute paths. Set
-`S2A_INPUT_MANIFEST` to override it and `S2A_ARTIFACT_ROOT` to a local copy of prepared references
-and trained checkpoints. `load_data()` and `set_device()` supply the common model/data contract
+`S2A_INPUT_MANIFEST` to override it and `S2A_ARTIFACT_ROOT` to local prepared references
+(with local `image_path` entries in `prepared/v1/testB.csv`) and trained checkpoints.
+`load_data()` and `set_device()` supply the common model/data contract
 and CUDA/MPS/CPU selection used by the other notebooks. CUDA bf16 autocast is used only on CUDA.

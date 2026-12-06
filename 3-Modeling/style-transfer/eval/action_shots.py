@@ -220,7 +220,7 @@ def run_action_evaluation(data, device, track, options, hf_token=False):
               "strength": float(options.get("strength", .5)), "lora_scale": float(options.get("lora_scale", 1)),
               "inference_steps": int(options.get("inference_steps", 30)),
               "batch_size": int(options.get("batch_size", 8 if track == "cyclegan" else 4)),
-              "mixed_precision": "float32" if track == "cyclegan" else "cuda_bf16_autocast",
+              "mixed_precision": "cuda_bf16_autocast" if track == "diffusion" and device.type == "cuda" else "float32",
               "kid_estimator": "full-set unbiased polynomial, clean-fid Inception features",
               "input_scope": "owner-selected action diagnostics; match independence not certified"}
     cache = data.artifacts / "action_shots_eval" / "part_1" / config["dataset_fingerprint"] / config_hash(config) / track
