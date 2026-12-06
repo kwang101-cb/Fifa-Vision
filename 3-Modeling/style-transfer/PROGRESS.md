@@ -13,7 +13,33 @@ version 6 is the requested runtime. GPU training results will be recorded after 
 
 **Last updated:** 2026-12-05
 
-## Baseline KID API repair
+## Training startup updates
+
+Baseline task `499291511397336` completed successfully after the KID fix. The two training
+branches then failed at startup: CycleGAN's runtime Git clone returned exit status 128, and the
+LoRA candidate manifest exceeded the original hard-coded close-up cap.
+
+- Bundled the upstream CycleGAN network definitions and license at commit
+  `2a7afba2895d52556dd5dfe07e8555ef657ced6f`, with verified file hashes. Removed runtime Git
+  operations and adapted construction/initialization to the actual pinned upstream API.
+- Added optional Hugging Face initialization from compatible generator safetensors, with strict
+  key/shape matching and exact Hub revision logging. Default CycleGAN training still starts from
+  random weights; no unrelated pretrained checkpoint is selected automatically.
+- Removed the close-up cap entirely in both benchmark and full LoRA training per the owner's
+  updated instruction. Shot counts, fractions, and the selected training manifest are logged.
+  Explicit training shot filters do not modify the held-out evaluation set.
+- The candidate manifest has 171 unique entries: 6 wide, 105 medium, 45 close-up, and 15 crowd.
+  Its 26.3% close-up share is descriptive, not an enforced training condition. Wide-view coverage
+  and automatic labels need review before claiming broad wide-shot performance.
+
+Startup regression tests cover offline network construction/backpropagation, bundled source
+integrity, compatible/incompatible Hub weights, unrestricted close-up shares, and training filters.
+All 20 tests passed. Python/config/provenance parsing and documentation link checks passed.
+Deployed both training updates and requested repair `488612136286550` of parent run
+`335793388806823`, rerunning only `train_cyclegan` and `train_diffusion`. The successful
+preparation and baseline tasks are preserved. Training results remain pending.
+
+## Baseline KID API repair history
 
 The replacement pilot's preparation task `931742335736606` completed successfully. Baseline
 evaluation failed because the `clean-fid==0.1.35` folder API does not accept `num_subsets` or

@@ -132,7 +132,7 @@ soccer2anime/
   data_prep/              # ingest.py, scenes.py, overlays.py, anime.py, balance.py, flows.py
   eval/                   # metrics.py, compare_video.py, contact_sheet.py
   track_a_cyclegan/
-    vendor/               # pinned clone of junyanz/pytorch-CycleGAN-and-pix2pix
+    vendor/               # bundled pinned upstream network code, provenance, and license
     temporal/             # models, losses, dataset, train.py for the temporal variant
   track_b_diffusers/
     lora/                 # captioning + LoRA training
@@ -185,7 +185,10 @@ Resize all outputs to 960×540 before computing metrics so methods with differen
 
 ### Phase 3: Track A, CycleGAN image baseline (H100 A)
 
-1. Vendor and pin `junyanz/pytorch-CycleGAN-and-pix2pix`.
+1. Bundle and pin the network definitions from `junyanz/pytorch-CycleGAN-and-pix2pix`, retaining
+   the source revision, hashes, and license. Training must not clone a Git repository. Compatible
+   generator safetensors can optionally be initialized from Hugging Face; random initialization
+   remains the default when no compatible checkpoint is selected.
 2. Train with:
    `--model cycle_gan --netG resnet_9blocks --netD basic (70×70 PatchGAN) --gan_mode lsgan --preprocess scale_width_and_crop --load_size 960 --crop_size 360 --lambda_A 10 --lambda_B 10 --lambda_identity 0.5 --pool_size 50 --batch_size 1 --n_epochs 100 --n_epochs_decay 100`
    Benchmark first (rule 4) and propose fewer epochs if the projection is over ~36 h.
@@ -239,7 +242,11 @@ Don't compute flow on anime clips for this loss. Flow on flat-shaded, held frame
 **5.1 Base model.** Use an **SD1.5-family anime checkpoint**, because the AnimateDiff motion modules and the ControlNet v1.1 ecosystem are most mature on SD1.5. Pick a well-known anime fine-tune on the Hugging Face Hub, confirm its licence allows research use, and record the choice. Optionally note an SDXL path (e.g., an Animagine XL–class model plus the SDXL AnimateDiff motion adapter) as future work, not required.
 
 **5.2 Style LoRA.**
-1. Curate 150–300 anime stills (§3.2). Mix of shot types; **no more than 20% face close-ups.** Spread across many characters so the LoRA learns *style*, not specific characters.
+1. Curate 150–300 anime stills (§3.2). Spread across many characters so the LoRA learns *style*,
+   not specific characters. Record the actual shot-type distribution. **There is no enforced
+   close-up cap or quota in benchmark or full training**, per the owner's updated instruction.
+   Prefer coverage representative of the intended use; shot-type filtering is an explicit
+   experiment choice and does not automatically redefine the held-out evaluation set.
 2. Caption with a tagger (a WD14-style anime tagger or a VLM). Prepend the trigger token `s2a_style`. **Caption content** (soccer player, ball, pitch, stadium, running, kit colors). **Don't caption style attributes** (lineart, cel shading, anime), so the style binds to the trigger token.
 3. Train with diffusers' `train_text_to_image_lora.py` (or kohya `sd-scripts`): rank 32, LR 1e-4, 512–768 px with aspect bucketing, ~3k steps, checkpoint every 500. Pick the checkpoint by visual grid plus KID on a fixed prompt set.
 

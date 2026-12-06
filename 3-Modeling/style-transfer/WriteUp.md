@@ -224,9 +224,17 @@ CycleGAN learns from unpaired images: a soccer frame does not need a correspondi
 the same scene. One generator translates soccer to anime; a second translates anime to soccer.
 Two discriminators distinguish real images from generated images in their respective domains.
 
-The network definitions come from `junyanz/pytorch-CycleGAN-and-pix2pix`. The repository revision
-is resolved once, saved in a lock file, and recorded for reproducibility. Both generators use
-nine residual blocks. The discriminators are the upstream basic PatchGAN architecture.
+The network definitions come from `junyanz/pytorch-CycleGAN-and-pix2pix`, pinned at commit
+`2a7afba2895d52556dd5dfe07e8555ef657ced6f`. Their source, license, and hashes are bundled with the
+project and verified when loaded. Training imports those files without cloning a repository.
+Both generators use nine residual blocks. The discriminators are the upstream basic PatchGAN
+architecture. Normal weight initialization and device placement are explicit in our trainer.
+
+Hugging Face can supply optional compatible generator safetensors through
+`pretrained_generators` in the CycleGAN configuration. Each selected file is loaded strictly
+into the bundled architecture, and its exact Hub commit is recorded. This downloads weights,
+not executable model code. With no selected checkpoint, generators retain random initialization;
+we do not silently substitute a checkpoint trained for an unrelated translation task.
 
 ### 5.2 Training steps
 
@@ -270,9 +278,18 @@ The selected model revision is resolved to an exact commit and logged with model
 metadata when resolving a new revision.
 
 Benchmark mode reads `lora_candidates.csv` and records `reviewed_data=false`. Full training reads
-`lora_curated.csv`, requires 150–300 approved images, limits close-ups to 20%, and requires the
-`s2a_style,` caption prefix. Captions should describe content so the adapter can associate the
-trigger with the desired appearance across different subjects.
+`lora_curated.csv`, requires 150–300 approved images, and requires the `s2a_style,` caption prefix.
+Neither mode enforces a close-up percentage. The original 20% cap was a curation heuristic,
+not a LoRA requirement, and was removed at the owner's request. Actual category counts and
+fractions are logged, along with the selected training manifest. Captions should describe content
+so the adapter can associate the trigger with the desired appearance across different subjects.
+
+An optional training shot filter can select particular views without changing evaluation.
+The current automatic candidates comprise 6 wide, 105 medium, 45 close-up, and 15 crowd images
+(171 total; 26.3% close-ups). Label review and more diverse wide views are useful for a wide-shot
+application. A wide-only evaluation should be defined consistently for both methods and reported
+as that narrower task; it does not remove a possible mismatch between training and deployment
+views. Restricting full training still requires enough approved images after the explicit filter.
 
 ### 6.2 Training steps
 

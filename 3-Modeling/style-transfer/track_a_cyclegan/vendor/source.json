@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix",
+  "revision": "2a7afba2895d52556dd5dfe07e8555ef657ced6f",
+  "upstream_path": "models/networks.py",
+  "sha256": {
+    "networks.py": "2bfcb7adb19f7b7ff6fd8dd76e313200acf000e96784b920658a62e1a11fc04f",
+    "LICENSE.md": "5474d910fc756107f149fb5ea08e557364d1607acda4e79a03b8e8f7a6279593"
+  }
+}

@@ -14,6 +14,9 @@ validation_prompts:
   - s2a_style, spectators in a soccer stadium
 style_lora:
   trigger_token: s2a_style
+  # Shot distributions are logged for analysis. Training has no close-up cap or quota.
+  # Optional training-only filter, e.g. [wide, medium]. Evaluation remains frozen separately.
+  training_shot_types: []
   rank: 32
   learning_rate: 0.0001
   target_steps: 3000

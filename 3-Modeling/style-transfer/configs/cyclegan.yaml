@@ -1,6 +1,10 @@
 track: cyclegan
 seed: 3407
-vendor_ref: master  # Resolved to a commit once and saved in vendor/cyclegan_lock.json.
+# Architecture code and its upstream commit/license are bundled with the project.
+# Optional compatible ResNet-9 generator safetensors from Hugging Face, per direction:
+# pretrained_generators:
+#   g_ab: {repo_id: owner/compatible-model, filename: generator.safetensors, revision: main}
+pretrained_generators: {}
 benchmark_steps: 500
 checkpoint_every: 500
 log_every: 10

@@ -21,17 +21,23 @@ from s2a.runtime import (atomic_json, benchmark_result, capture_rng_state, resto
 
 
 class CaptionedStills(Dataset):
-    def __init__(self, manifest_path: Path, approved_only: bool, seed: int, buckets: list):
+    def __init__(self, manifest_path: Path, approved_only: bool, seed: int, buckets: list,
+                 shot_types=None):
         self.rows = pd.read_csv(manifest_path)
         self.reviewed = approved_only
+        self.shot_filter = list(shot_types or [])
+        if set(self.shot_filter) - {"wide", "medium", "closeup", "crowd"}:
+            raise ValueError("training_shot_types must use wide, medium, closeup, and/or crowd")
         if approved_only:
             self.rows = self.rows.loc[self.rows.approved.astype(str).str.lower().isin({"true", "1"})]
-            if not 150 <= len(self.rows) <= 300:
-                raise ValueError("Full LoRA training requires 150–300 approved stills in lora_curated.csv.")
+        if self.shot_filter:
+            self.rows = self.rows.loc[self.rows.shot_type.isin(self.shot_filter)]
         if self.rows.empty:
-            raise ValueError("The LoRA manifest has no usable images")
-        if (self.rows.shot_type == "closeup").mean() > .2:
-            raise ValueError("LoRA close-ups must comprise at most 20% of training stills")
+            raise ValueError("The LoRA manifest has no usable images after approval/shot filtering")
+        if approved_only and not 150 <= len(self.rows) <= 300:
+            raise ValueError("Full LoRA training requires 150–300 approved stills after shot filtering.")
+        self.shot_counts = {str(key): int(value) for key, value in self.rows.shot_type.value_counts().items()}
+        self.closeup_fraction = float((self.rows.shot_type == "closeup").mean())
         if not self.rows.caption.str.startswith("s2a_style,").all():
             raise ValueError("Each LoRA caption must start with 's2a_style,'")
         self.buckets = [tuple(size) for size in buckets]
@@ -62,7 +68,8 @@ def train_lora(data, config: dict, device, mode: str = "benchmark", resume: str 
     seed_everything(config["seed"])
     options = config["style_lora"]
     filename = "lora_curated.csv" if mode == "train" else "lora_candidates.csv"
-    dataset = CaptionedStills(data.prepared / filename, mode == "train", config["seed"], options["buckets"])
+    dataset = CaptionedStills(data.prepared / filename, mode == "train", config["seed"], options["buckets"],
+        shot_types=options.get("training_shot_types"))
     state = torch.load(resume, map_location="cpu", weights_only=False) if resume else None
     with tracked_run(data, "diffusion", config, f"style-lora-{mode}") as (mlflow, output):
         revision = config["base_model_revision"]
@@ -76,7 +83,13 @@ def train_lora(data, config: dict, device, mode: str = "benchmark", resume: str 
             mlflow.set_tag("base_model_license", (info.card_data or {}).get("license", "see model card"))
         mlflow.log_params({"base_model": config["base_model"], "base_model_revision": revision,
                            "rank": options["rank"], "reviewed_data": dataset.reviewed,
-                           "training_images": len(dataset)})
+                           "training_images": len(dataset),
+                           "training_shot_types": ",".join(dataset.shot_filter) or "all",
+                           "unique_training_images": dataset.rows.image_path.nunique()})
+        mlflow.log_metrics({"training_closeup_fraction": dataset.closeup_fraction,
+                           **{f"training_images_{label}": count for label, count in dataset.shot_counts.items()}})
+        dataset.rows.to_csv(output / "training_manifest.csv", index=False)
+        mlflow.log_artifact(str(output / "training_manifest.csv"))
         pipe = StableDiffusionPipeline.from_pretrained(config["base_model"], revision=revision,
             token=hf_token, torch_dtype=torch.float32, safety_checker=None, requires_safety_checker=False)
         pipe.vae.requires_grad_(False)

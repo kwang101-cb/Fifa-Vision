@@ -128,7 +128,15 @@ contain scenes from the same episode.
 Preparation writes `lora_candidates.csv` and a contact sheet. Pilot benchmarks train on those
 filtered candidates and log `reviewed_data=false`. For the full run, copy the candidate manifest
 to `lora_curated.csv`, edit the content captions, and mark 150–300 selected rows `approved=true`.
-The full training loader enforces the 20% close-up limit and `s2a_style` caption prefix.
+The full training loader requires the `s2a_style` caption prefix. There is no close-up cap or
+quota in either benchmark or full training; actual shot counts and the close-up fraction are
+logged to MLflow. An optional `style_lora.training_shot_types` list (for example `[wide, medium]`)
+filters training images only. The notebook also accepts a comma-separated `training_shot_types`
+widget/local variable override. The held-out evaluation set remains unchanged.
+
+The current candidate manifest contains 171 images: 6 wide, 105 medium, 45 close-up, and 15 crowd
+images. Automatic shot labels need review. For a wide-shot application, additional diverse wide
+views are more useful than adding close-ups; repeated sampling does not add unique views.
 
 ## MLflow and evaluation
 
@@ -138,7 +146,27 @@ seed, framework versions, losses, throughput, projected duration, sample grids, 
 references. LoRA weights are also logged as MLflow artifacts. Local runs use an SQLite tracking
 database inside the local artifact directory.
 
-CycleGAN resolves the upstream repository ref to a commit and stores `vendor/cyclegan_lock.json`.
+CycleGAN bundles upstream network definitions, their license, commit, and source hashes under
+`track_a_cyclegan/vendor`. Each run verifies and logs that provenance. Training imports those
+files directly, with no Git clone or remote Python code loading.
+
+CycleGAN can optionally initialize either generator from compatible Hugging Face safetensors
+using `configs/cyclegan.yaml`:
+
+```yaml
+pretrained_generators:
+  g_ab:
+    repo_id: owner/compatible-model  # Replace with a real, compatible checkpoint repository.
+    filename: generator.safetensors
+    revision: main
+```
+
+`g_ab` means soccer-to-anime and `g_ba` means anime-to-soccer. File keys/shapes must match the
+bundled ResNet-9 architecture exactly. The Hub revision is pinned and recorded. Empty sources
+keep the original random-initialization experiment; an unrelated pretrained translation model
+is not selected automatically. The CycleGAN notebook declares the same optional `HF_TOKEN`
+placeholder as diffusion. Private project weights are not uploaded to any public Hub.
+
 LoRA resolves its base-model revision to a commit and records the model license metadata. The
 initial anime checkpoint is `gsdf/Counterfeit-V3.0`, configurable in `configs/diffusion.yaml`.
 

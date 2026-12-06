@@ -2,12 +2,9 @@
 
 from __future__ import annotations
 
-import importlib.util
 import itertools
-import json
 from pathlib import Path
 import random
-import subprocess
 import time
 
 import numpy as np
@@ -19,30 +16,9 @@ from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms
 
 from eval.contact_sheet import contact_sheet
+from track_a_cyclegan.initialization import build_models, initialize_from_hub
 from s2a.runtime import (atomic_json, benchmark_result, capture_rng_state, manifest,
                          restore_rng_state, save_checkpoint, seed_everything, tracked_run)
-
-
-def vendor_networks(artifacts: Path, ref: str):
-    checkout = artifacts / "vendor" / "pytorch-CycleGAN-and-pix2pix"
-    lock_path = artifacts / "vendor" / "cyclegan_lock.json"
-    checkout.parent.mkdir(parents=True, exist_ok=True)
-    if not checkout.exists():
-        subprocess.run(["git", "clone", "https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix.git",
-                        str(checkout)], check=True, capture_output=True, text=True)
-    if lock_path.exists():
-        revision = json.loads(lock_path.read_text())["revision"]
-        if ref not in {"master", revision}:
-            raise ValueError("Requested vendor revision differs from the saved lock. Use a new vendor directory.")
-    else:
-        revision = subprocess.check_output(["git", "-C", str(checkout), "rev-parse", ref], text=True).strip()
-        atomic_json(lock_path, {"repository": "junyanz/pytorch-CycleGAN-and-pix2pix", "revision": revision})
-    subprocess.run(["git", "-C", str(checkout), "checkout", "--detach", revision], check=True,
-                   capture_output=True, text=True)
-    spec = importlib.util.spec_from_file_location("s2a_upstream_networks", checkout / "models" / "networks.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module, revision, lock_path
 
 
 class UnpairedFrames(Dataset):
@@ -110,7 +86,7 @@ def sample_generator(generator, frames: pd.DataFrame, directory: Path, device) -
     return pd.DataFrame(rows)
 
 
-def train_cyclegan(data, config: dict, device, mode: str = "benchmark", resume: str = "") -> dict:
+def train_cyclegan(data, config: dict, device, mode: str = "benchmark", resume: str = "", hf_token=False) -> dict:
     if mode not in {"benchmark", "train"}:
         raise ValueError("CycleGAN mode must be benchmark or train")
     seed_everything(config["seed"])
@@ -118,13 +94,15 @@ def train_cyclegan(data, config: dict, device, mode: str = "benchmark", resume: 
     dataset = UnpairedFrames(manifest(data.prepared, "trainA"), manifest(data.prepared, "trainB"), options["crop_size"])
     fixed = manifest(data.prepared, "testA").sample(n=16, random_state=config["seed"])
     with tracked_run(data, "cyclegan", config, f"cyclegan-{mode}") as (mlflow, output):
-        networks, revision, lock_path = vendor_networks(data.artifacts, config["vendor_ref"])
+        generators, discriminators, source = build_models(device)
+        revision = source["revision"]
+        lock_path = output / "networks_source.json"
+        atomic_json(lock_path, source)
         mlflow.log_param("vendor_revision", revision)
+        mlflow.log_param("network_source", "bundled")
         mlflow.log_artifact(str(lock_path))
-        generators = [networks.define_G(3, 3, 64, "resnet_9blocks", norm="instance", use_dropout=False,
-                                        init_type="normal", init_gain=.02, gpu_ids=[]).to(device) for _ in range(2)]
-        discriminators = [networks.define_D(3, 64, "basic", norm="instance", init_type="normal",
-                                            init_gain=.02, gpu_ids=[]).to(device) for _ in range(2)]
+        initialization = initialize_from_hub(generators, config.get("pretrained_generators", {}), hf_token) \
+            if not resume else []
         g_ab, g_ba = generators
         d_a, d_b = discriminators
         optimizer_g = torch.optim.Adam(itertools.chain(g_ab.parameters(), g_ba.parameters()), lr=2e-4, betas=(.5, .999))
@@ -144,6 +122,10 @@ def train_cyclegan(data, config: dict, device, mode: str = "benchmark", resume: 
             pool_a.images = state.get("pool_a", [])
             pool_b.images = state.get("pool_b", [])
             resume_rng = state.get("rng")
+            initialization = state.get("initialization", [])
+        atomic_json(output / "initialization.json", {"huggingface_generators": initialization})
+        mlflow.log_artifact(str(output / "initialization.json"))
+        mlflow.log_param("weight_initialization", "huggingface" if initialization else "random")
         target_steps = len(dataset) * (options["n_epochs"] + options["n_epochs_decay"])
         start_step, started = step, time.perf_counter()
         stop_reason = "epochs_complete"
@@ -156,6 +138,7 @@ def train_cyclegan(data, config: dict, device, mode: str = "benchmark", resume: 
                 "optimizer_g": optimizer_g.state_dict(), "optimizer_d": optimizer_d.state_dict(),
                 "step": step, "epoch": epoch, "next_batch": next_batch, "vendor_revision": revision,
                 "config": config, "pool_a": pool_a.images, "pool_b": pool_b.images,
+                "initialization": initialization,
                 "rng": capture_rng_state(),
             })
             mlflow.set_tag("checkpoint_path", str(checkpoint))
