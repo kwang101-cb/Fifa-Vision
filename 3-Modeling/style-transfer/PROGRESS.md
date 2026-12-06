@@ -14,6 +14,31 @@ implemented. Data-quality failures were found in the pilot's anime selection; se
 
 **Last updated:** 2026-12-06
 
+## Part 1 action-shot diagnostic — executing
+
+Downloaded all 35 owner-selected windows from three official FIFA/FOX sources in
+`manual_youtube_clips.md`: 234 seconds, 289,071,405 uploaded MP4 bytes, with matching remote
+sizes. Local clips and provenance are in `RawData/action_shots`; the verified transfer ledger
+is `uploads/action_shots_part1_ledger.json`. Volume inputs are under
+`style_transfer_artifacts/user_inputs/action_shots/part_1/`. Only requested windows were uploaded;
+full source downloads remain local. The FOX source identifies itself as 2026 and is retained as
+selected. A contained three-second duplicate remains available but is excluded from aggregates.
+
+Job `793870603847452`, run `287737964782169`, evaluates full windows on two H100s in environment
+v6: CycleGAN task `610194980308868` and base/LoRA diffusion task `391323423809757`. CPU summary
+`623342552933471` follows both. Expected coverage is 2,808 sampled frames per method, with 2,772
+frames/34 windows scored in aggregate. These are diagnostic clips, not a new frozen benchmark
+or goal-prediction dataset; match independence is not certified.
+
+The first attempts exposed an allocator reset before CUDA initialization; reset now follows
+model placement in both new and existing custom-media inference. After automatic retries,
+per-PNG Volume writes dominated runtime. Canceled those attempts and submitted repair
+`1001074086318789`: complete clip caches are reused, and new PNG frames are published losslessly
+in `frames.zip` with archive-member paths. Local manifest resolution is shared across tracks.
+Forty-six tests cover startup, local/Volume resolution, archive round-trip, batching/seeds,
+source-flow reuse, overlaps/cuts, real-video timing, and audio retention. Outcomes remain pending;
+[ACTION_SHOTS.md](ACTION_SHOTS.md) documents sources, methods, paths, and execution.
+
 ## Completed training and checkpoint evaluation
 
 Training parent `595604166804552` completed successfully:

@@ -16,6 +16,10 @@
 **Ground rules:**
 
 1. **Do not download or scrape copyrighted video** (FIFA broadcasts, anime episodes). The owner puts source media in `data/raw/`. You may download open model weights and open-source code.
+   **Owner-authorized exception (2026-12-06):** download the exact Part 1 URLs/windows in
+   `style-transfer/manual_youtube_clips.md` into `RawData/action_shots`, upload those selected
+   segments to the project Volume, and evaluate them. This instruction authorizes the listed
+   sources for this task; the resulting post-shot footage is for style transfer, not goal prediction.
 2. Trained models and outputs are private and for research only. Don't push weights or derived frames to any public hub.
 3. **Work phase by phase in order.** At the end of each phase, update `PROGRESS.md` with what was done, metrics, sample outputs, problems, and the projected time/compute for the next phase. Then **stop and wait for the owner's go-ahead** before any training run expected to take more than 2 hours.
 4. Before a long run, benchmark the first ~500 iterations and report it/s and projected wall-clock time.

@@ -10,6 +10,9 @@ including current settings, limitations, and the results still to be added.
 [EVALUATION.md](EVALUATION.md) assesses the completed checkpoints, identifies the validation
 sources and preparation problems, and gives instructions for testing your own images and videos.
 
+[ACTION_SHOTS.md](ACTION_SHOTS.md) documents the owner-selected Part 1 clips, verified local/
+Volume transfer, and continuous evaluation across the complete requested timestamp windows.
+
 Track A uses one H100 80 GB. Track B uses a second H100 80 GB. Preparation and baseline evaluation
 are separate tasks on one H100, then the two training tasks run concurrently in separate runtimes.
 
@@ -52,6 +55,9 @@ base-environment selection. The saved job ID is `449476492070857`.
 | `notebooks/02_train_diffusion.py` | SD1.5 UNet LoRA, content captions, aspect buckets, gradient accumulation, checkpoint resume |
 | `notebooks/03_test_cyclegan.py` | Source provenance, checkpoint inference on held-out/custom images, per-frame video, metrics |
 | `notebooks/04_test_diffusion.py` | Matched base-vs-LoRA img2img, original prompt comparison, custom images/video, metrics |
+| `notebooks/05_evaluate_action_cyclegan.py` | Full Part 1 windows at 12 fps, batched CycleGAN, dense spatial/temporal metrics |
+| `notebooks/06_evaluate_action_diffusion.py` | Continuous matched base/LoRA evaluation with batched bf16 autocast |
+| `notebooks/07_summarize_action_shots.py` | CPU summary, per-clip metrics, source/CycleGAN/base/LoRA comparison videos |
 
 The former scaffold notebook paths forward to these training notebooks. Parameters are available
 as Databricks widgets and local `S2A_` environment variables.

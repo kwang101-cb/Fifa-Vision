@@ -84,9 +84,8 @@ has no technical necessity for LoRA.
 Convincing appearance can coexist with misplaced players or an erased ball. Evaluation therefore
 combines anime-distribution similarity (KID and CLIP-KID), content preservation (pose PCK and
 DINOv2), and warping error under input-estimated motion, grouped by shot type. Identity and
-cartoon-filter baselines establish reference behavior. The baseline harness is operational;
-learned-model quality comparisons remain. Sparse-still measurements do not establish dense-video
-consistency.
+cartoon-filter baselines establish reference behavior. The baseline harness and matched-input learned-model comparison are operational.
+Sparse-still measurements do not establish dense-video consistency.
 
 Each track has its own H100 80 GB on Standard environment v6. MLflow records configurations,
 seeds, provenance, losses, throughput, memory, samples, and checkpoints. Optimizer and random
@@ -134,9 +133,36 @@ appearance. This is why model selection combines metrics with paired images and 
 Three-second video examples process 36 unique frames at 12 fps, restore detected static overlays,
 copy available audio, and repeat frames for 24 fps output. They demonstrate independent-frame
 inference; a fixed diffusion seed supplies no temporal constraint. Temporal CycleGAN, integrated
-AnimateDiff experiments, dense-video evaluation, and optional Wan remain later work. The next
+AnimateDiff experiments, and optional Wan remain later work. The next
 training decision should follow data repair and fixed-checkpoint style/content comparisons,
 while preserving match/episode holdouts and the original prepared release.
+
+## Testing closer action over complete clips
+
+The owner selected 35 timestamp windows from official FIFA/FOX World Cup highlights to test
+framing closer to the available anime action. We downloaded precisely those windows, preserved
+source URLs/times, and verified their upload to the private Volume. They total 234 seconds;
+one contained window is retained for viewing but excluded from aggregate scores. These are
+selected diagnostics with possible event/training overlap, so they supplement the frozen
+benchmark and never become goal-prediction inputs.
+
+Both saved checkpoints now process every window at 12 unique frames per second, with repeated
+24 fps playback and original audio. Scene detection prevents optical-flow scoring across cuts;
+each scene has its own overlay mask. CycleGAN runs on one H100 while the other compares the
+unchanged diffusion base with its 3,000-step adapter at matched settings/seeds. Continuous
+sampling reveals instability over motion; the models still predict each frame independently.
+The CPU summary renders source/CycleGAN/base/LoRA four-panel videos for all requested windows.
+
+We keep the same 467 anime references and report style, structure, and dense temporal metrics.
+The new full-set unbiased KID estimator differs from the prior random-subset approximation,
+and neighboring frames are correlated. Score changes across these tests cannot be attributed
+to better weights. Overall scores weight frames, keypoints, or temporal pairs as appropriate;
+per-clip means provide a second view without letting longer windows dominate.
+
+Per-clip caches preserve completed work across repairs. Local staging, batched inference, reused
+source flow, and lossless frame archives reduce I/O overhead; an initial run showed that writing
+individual PNGs to the Volume could dominate model inference. Final comparisons and findings
+are recorded in [ACTION_SHOTS.md](ACTION_SHOTS.md).
 
 [Preparation settings](configs/preparation.yaml) · [CycleGAN settings](configs/cyclegan.yaml) ·
 [Diffusion settings](configs/diffusion.yaml) · [Original requirements](../AGENTS.md)

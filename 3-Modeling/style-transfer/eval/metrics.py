@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import tempfile
+import zipfile
 
 import cv2
 import numpy as np
@@ -16,6 +17,17 @@ import pandas as pd
 from PIL import Image
 import torch
 import torch.nn.functional as F
+
+
+def read_rgb(path):
+    """Read an ordinary image or a lossless frame in archive.zip::member.png."""
+    value = str(path)
+    if "::" in value:
+        archive, member = value.rsplit("::", 1)
+        with zipfile.ZipFile(archive) as container, container.open(member) as stream, Image.open(stream) as image:
+            return image.convert("RGB")
+    with Image.open(value) as image:
+        return image.convert("RGB")
 
 
 def polynomial_kid(first: torch.Tensor, second: torch.Tensor) -> float | None:
@@ -88,8 +100,7 @@ class EvaluationModels:
         self.raft = raft_large(weights=weights, progress=False).to(device).eval()
 
     def image(self, path: str) -> Image.Image:
-        with Image.open(path) as image:
-            return image.convert("RGB").resize((960, 540))
+        return read_rgb(path).resize((960, 540))
 
     @torch.inference_mode()
     def clip_features(self, paths: list[str]) -> torch.Tensor:
@@ -109,21 +120,28 @@ class EvaluationModels:
 
     @torch.inference_mode()
     def warping_errors(self, input_a: Image.Image, input_b: Image.Image,
-                       output_a: Image.Image, output_b: Image.Image) -> tuple[float, float]:
+                       output_a: Image.Image, output_b: Image.Image, cache_key=None) -> tuple[float, float]:
         def tensor(image):
             return torch.from_numpy(np.array(image).copy()).permute(2, 0, 1).float()[None].to(self.device) / 255
         first, second = tensor(input_a), tensor(input_b)
-        # RAFT requires dimensions divisible by 8. Pad height 540 to 544, then crop flow back.
-        first_padded, second_padded = F.pad(first, (0, 0, 0, 4)), F.pad(second, (0, 0, 0, 4))
-        a, b = self.flow_transform(first_padded, second_padded)
-        forward = self.raft(a, b)[-1][..., :540, :960]
-        backward = self.raft(b, a)[-1][..., :540, :960]
-        forward_at_previous = sample_by_flow(forward, backward)
-        residual = (backward + forward_at_previous).norm(dim=1, keepdim=True)
-        valid = residual < .01 * (backward.square().sum(1, keepdim=True)
-                                  + forward_at_previous.square().sum(1, keepdim=True)) + .5
-        ones = torch.ones_like(first[:, :1])
-        valid = valid & (sample_by_flow(ones, backward) > .999)
+        cached = getattr(self, "_last_flow", None)
+        if cache_key is not None and cached is not None and cached[0] == cache_key:
+            _, backward, valid = cached
+        else:
+            # RAFT requires dimensions divisible by 8. Crop the padded flow back.
+            first_padded, second_padded = F.pad(first, (0, 0, 0, 4)), F.pad(second, (0, 0, 0, 4))
+            a, b = self.flow_transform(first_padded, second_padded)
+            forward = self.raft(a, b)[-1][..., :540, :960]
+            backward = self.raft(b, a)[-1][..., :540, :960]
+            forward_at_previous = sample_by_flow(forward, backward)
+            residual = (backward + forward_at_previous).norm(dim=1, keepdim=True)
+            valid = residual < .01 * (backward.square().sum(1, keepdim=True)
+                                      + forward_at_previous.square().sum(1, keepdim=True)) + .5
+            ones = torch.ones_like(first[:, :1])
+            valid = valid & (sample_by_flow(ones, backward) > .999)
+            if cache_key is not None:
+                # One source pair only: reuse across methods without retaining a full video on GPU.
+                self._last_flow = (cache_key, backward, valid)
         denominator = (valid.sum() * 3).clamp_min(1)
         def error(previous, following):
             return float(((sample_by_flow(previous, backward) - following).abs() * valid).sum() / denominator)

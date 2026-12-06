@@ -3,10 +3,11 @@
 from pathlib import Path
 import sys
 import subprocess
+from contextlib import contextmanager
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import cv2
 import numpy as np
@@ -16,10 +17,44 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from s2a.predict import (DiffusionPredictor, input_frames, letterbox, predict_frames,
-                         predict_video, video_sample_indices)
+                         predict_video, video_sample_indices, run_testing)
 
 
 class InferenceContracts(unittest.TestCase):
+    def test_cold_cuda_start_initializes_model_before_reading_allocator_stats(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "input.png"
+            Image.new("RGB", (48, 32), "blue").save(source)
+            output = root / "run"
+            output.mkdir()
+            initialized = False
+            logger = Mock()
+            logger.active_run.return_value = SimpleNamespace(info=SimpleNamespace(run_id="test"))
+
+            @contextmanager
+            def tracked(*args):
+                yield logger, output
+
+            def build(*args):
+                nonlocal initialized
+                initialized = True
+                predictor = Mock(side_effect=lambda image, **kwargs: image.copy())
+                predictor.step = 21345
+                return predictor
+
+            def reset(*args):
+                if not initialized:
+                    raise RuntimeError("Invalid device argument")
+
+            with patch("s2a.predict.tracked_run", tracked), patch("s2a.predict.CyclePredictor", side_effect=build), \
+                    patch("torch.cuda.reset_peak_memory_stats", side_effect=reset), \
+                    patch("torch.cuda.max_memory_allocated", return_value=123):
+                result = run_testing(SimpleNamespace(artifacts=root, prepared=root), torch.device("cuda:0"),
+                                     "cyclegan", {"input_path": str(source), "evaluate": "false"})
+            self.assertEqual(result["peak_gpu_bytes"], 123)
+            self.assertTrue((output / "comparison.png").exists())
+
     def test_letterbox_preserves_portrait_aspect_and_crop(self):
         original = Image.new("RGB", (100, 200), "red")
         padded, box = letterbox(original, (768, 448))

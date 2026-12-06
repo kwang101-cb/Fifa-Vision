@@ -1,6 +1,7 @@
 """Checkpoint inference, paired previews, and explicitly per-frame video diagnostics."""
 
 from pathlib import Path
+from contextlib import nullcontext
 import json
 import math
 import shutil
@@ -53,6 +54,20 @@ class CyclePredictor:
         generated = Image.fromarray(((output + 1) * 127.5).round().astype(np.uint8))
         return generated.crop(box).resize(image.size, Image.Resampling.LANCZOS)
 
+    @torch.inference_mode()
+    def predict_batch(self, images, seeds, scale=1.0, mixed_precision=False):
+        fitted = [letterbox(image, (960, 540)) for image in images]
+        tensors = [torch.from_numpy(np.array(canvas, copy=True)).permute(2, 0, 1).float() / 127.5 - 1
+                   for canvas, _ in fitted]
+        context = torch.autocast("cuda", dtype=torch.bfloat16) if mixed_precision and self.device.type == "cuda" else nullcontext()
+        with context:
+            values = self.model(torch.stack(tensors).to(self.device)).float().clamp(-1, 1).cpu()
+        outputs = []
+        for value, (_, box), original in zip(values, fitted, images):
+            pixels = ((value.permute(1, 2, 0).numpy() + 1) * 127.5).round().astype(np.uint8)
+            outputs.append(Image.fromarray(pixels).crop(box).resize(original.size, Image.Resampling.LANCZOS))
+        return outputs
+
 
 class DiffusionPredictor:
     def __init__(self, lora_path, device, hf_token=False, strength=.5, steps=30, guidance=7.5, prompt=""):
@@ -84,6 +99,26 @@ class DiffusionPredictor:
             strength=self.strength, num_inference_steps=self.steps, guidance_scale=self.guidance,
             generator=torch.Generator(device=generator_device).manual_seed(seed)).images[0]
         return generated.crop(box).resize(image.size, Image.Resampling.LANCZOS)
+
+    @torch.inference_mode()
+    def predict_batch(self, images, seeds, scale=1.0, mixed_precision=False):
+        if len(images) != len(seeds):
+            raise ValueError("Every image needs its own deterministic noise seed")
+        if scale == 0:
+            self.pipe.disable_lora()
+        else:
+            self.pipe.enable_lora()
+            self.pipe.set_adapters("s2a", adapter_weights=scale)
+        fitted = [letterbox(image, (768, 448)) for image in images]
+        generator_device = self.device if self.device.type == "cuda" else torch.device("cpu")
+        generators = [torch.Generator(device=generator_device).manual_seed(seed) for seed in seeds]
+        context = torch.autocast("cuda", dtype=torch.bfloat16) if mixed_precision and self.device.type == "cuda" else nullcontext()
+        with context:
+            generated = self.pipe(prompt=[self.prompt] * len(images), negative_prompt=[self.negative] * len(images),
+                image=[canvas for canvas, _ in fitted], strength=self.strength, num_inference_steps=self.steps,
+                guidance_scale=self.guidance, generator=generators).images
+        return [image.crop(box).resize(original.size, Image.Resampling.LANCZOS)
+                for image, (_, box), original in zip(generated, fitted, images)]
 
 
 def text_diagnostic(predictor, destination, seed):
@@ -264,8 +299,6 @@ def run_testing(data, device, track, options, hf_token=False):
     video_input = bool(selected) and Path(selected).suffix.lower() in VIDEO_SUFFIXES
     truth = lambda key, default="false": str(options.get(key, default)).lower() == "true"
     run_started = time.perf_counter()
-    if device.type == "cuda":
-        torch.cuda.reset_peak_memory_stats(device)
     with tracked_run(data, f"testing_{track}", config, f"{track}-checkpoint-evaluation") as (mlflow, output):
         if track == "cyclegan":
             predictor = CyclePredictor(checkpoint, device)
@@ -280,6 +313,8 @@ def run_testing(data, device, track, options, hf_token=False):
                 methods = {"diffusion_base": 0.0, **methods}
         else:
             raise ValueError("track must be cyclegan or diffusion")
+        if device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(device)
         mlflow.log_params({"pipeline": config["pipeline"], "input_path": selected or "frozen testA",
                            "seed": seed, "lora_scale": options.get("lora_scale", "1.0")})
         result = {"run_id": mlflow.active_run().info.run_id, "directory": str(output), "pipeline": config["pipeline"]}

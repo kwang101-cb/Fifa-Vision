@@ -55,6 +55,8 @@ def main() -> None:
         files.extend(path for path in (PROJECT / directory).rglob("*")
                      if path.is_file() and path.suffix in {".py", ".yaml", ".json", ".md"})
     files.extend(PROJECT / name for name in ("README.md", "WriteUp.md", "PROGRESS.md", "EVALUATION.md", "requirements.txt"))
+    files.extend(PROJECT / name for name in ("ACTION_SHOTS.md", "manual_youtube_clips.md", "sync_action_shots.py")
+                 if (PROJECT / name).is_file())
     created = {WORKSPACE, f"{WORKSPACE}/experiments"}
     for path in sorted(files):
         relative = path.relative_to(PROJECT)
