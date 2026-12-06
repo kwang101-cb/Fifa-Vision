@@ -208,6 +208,10 @@ Warping uses bidirectional RAFT flow and an occlusion mask. Both baseline method
 evaluation models; repeated frame pairs reuse flow-error results across category summaries.
 Matching completed baseline snapshots can be reused.
 
+Inception KID uses the folder API in `clean-fid==0.1.35`, with its internal default of 100
+subsets. Each subset is capped by the available image counts and the library's 1,000-image
+limit. Groups with fewer than two images in either distribution are excluded from that score.
+
 Current temporal measurements use available sparse stills. They are preliminary measurements,
 not a completed dense 12 fps video evaluation. The training notebooks currently save qualitative
 outputs; comprehensive learned-model metrics still need to be run through this harness.

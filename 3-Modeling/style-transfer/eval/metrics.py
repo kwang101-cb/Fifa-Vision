@@ -164,9 +164,10 @@ def evaluate_frames(outputs: pd.DataFrame, reference: pd.DataFrame, device, dest
                 for directory, paths in ((first_dir, selected.image_path), (second_dir, reference_subset.image_path)):
                     for index, path in enumerate(paths):
                         models.image(path).save(directory / f"{index:06d}.png")
+                # clean-fid 0.1.35 configures subset sampling inside kernel_distance;
+                # compute_kid does not accept num_subsets or max_subset_size.
                 entry["kid"] = float(fid.compute_kid(str(first_dir), str(second_dir), device=device,
-                    num_workers=0, batch_size=16, num_subsets=50,
-                    max_subset_size=min(100, len(selected), len(reference_subset))))
+                    num_workers=0, batch_size=16, use_dataparallel=False))
         flow_errors, source_errors = [], []
         for _, clip in selected.groupby(["clip_id", "scene_index"]):
             records = clip.sort_values("timestamp_s").to_dict("records")

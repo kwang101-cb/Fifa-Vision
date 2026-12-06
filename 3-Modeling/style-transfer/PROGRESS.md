@@ -13,6 +13,23 @@ version 6 is the requested runtime. GPU training results will be recorded after 
 
 **Last updated:** 2026-12-05
 
+## Baseline KID API repair
+
+The replacement pilot's preparation task `931742335736606` completed successfully. Baseline
+evaluation failed because the `clean-fid==0.1.35` folder API does not accept `num_subsets` or
+`max_subset_size`; those parameters belong to its lower-level kernel calculation. Removed both
+unsupported arguments and disabled DataParallel for the single-GPU evaluator. The library's
+internal sampling caps its subset size at the number of available images.
+
+All 12 regression tests passed, including the complete frame-evaluation path with the actual
+pinned `compute_kid` API and kernel calculation. Model construction and feature extraction are
+stubbed in that test so no weight download or GPU is required; two-output/three-reference
+inputs cover small evaluation groups.
+
+Deployed the corrected evaluation module and requested repair `1076759126172124` of parent run
+`335793388806823`, rerunning only `evaluate_baselines` and its dependent training benchmarks.
+Completed preparation is preserved. Repaired baseline/training outcomes remain pending.
+
 ## Preparation performance revision
 
 The original pilot spent nearly an hour in serial soccer extraction. Artifact listings advanced
