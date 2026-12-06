@@ -19,6 +19,8 @@ validation_prompts:
   - s2a_style, spectators in a soccer stadium
 style_lora:
   trigger_token: s2a_style
+  # Explicit owner override: use lora_candidates.csv and log reviewed_data=false.
+  allow_unreviewed_data: false
   # Shot distributions are logged for analysis. Training has no close-up cap or quota.
   # Optional training-only filter, e.g. [wide, medium]. Evaluation remains frozen separately.
   training_shot_types: []

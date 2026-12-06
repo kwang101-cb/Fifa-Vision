@@ -127,6 +127,9 @@ def train_cyclegan(data, config: dict, device, mode: str = "benchmark", resume: 
         mlflow.log_artifact(str(output / "initialization.json"))
         mlflow.log_param("weight_initialization", "huggingface" if initialization else "random")
         target_steps = len(dataset) * (options["n_epochs"] + options["n_epochs_decay"])
+        mlflow.log_params({"run_mode": mode, "resume_checkpoint": resume or "none",
+                           "start_step": step, "target_steps": target_steps,
+                           "max_run_seconds": config["max_run_seconds"]})
         start_step, started = step, time.perf_counter()
         stop_reason = "epochs_complete"
         result = {}
@@ -216,11 +219,17 @@ def train_cyclegan(data, config: dict, device, mode: str = "benchmark", resume: 
             break
         if not result and step > start_step:
             result = benchmark_result(mlflow, step - start_step, time.perf_counter() - started, target_steps - start_step)
+        elapsed_training = time.perf_counter() - started
+        mlflow.log_metrics({"completed_optimizer_steps": step - start_step,
+                            "training_elapsed_seconds": elapsed_training})
         samples = sample_generator(g_ab, fixed, output / "samples", device)
         samples.to_csv(output / "samples.csv", index=False)
         contact_sheet(samples.image_path.tolist(), output / "samples.png")
         mlflow.log_artifact(str(output / "samples.png"))
         result.update({"status": stop_reason, "step": step, "checkpoint": str(checkpoint),
+                       "start_step": start_step, "steps_this_run": step - start_step,
+                       "training_elapsed_seconds": elapsed_training, "max_run_seconds": config["max_run_seconds"],
+                       "resume_checkpoint": resume,
                        "samples": str(output / "samples.csv"), "run_id": mlflow.active_run().info.run_id})
         atomic_json(output / "result.json", result)
         mlflow.log_artifact(str(output / "result.json"))

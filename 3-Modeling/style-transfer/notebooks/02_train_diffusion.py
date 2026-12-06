@@ -3,6 +3,7 @@
 # MAGIC # Track B — SD1.5 style LoRA training
 # MAGIC Uses a second dedicated H100 on AI environment version 6. Pilot benchmarks use caption
 # MAGIC candidates. Full training reads the owner-reviewed `lora_curated.csv` manifest.
+# MAGIC Set `allow_unreviewed_data=true` to train on candidates, logged as unreviewed.
 # MAGIC Shot distributions are logged without enforcing a close-up cap or quota.
 # MAGIC An optional training shot filter does not change the held-out evaluation set.
 
@@ -36,11 +37,17 @@ options = parameters(globals(), {
     "environment": "databricks" if "dbutils" in globals() else "local",
     "artifact_root": "", "run_mode": "benchmark", "resume_checkpoint": "", "allow_long_run": "false",
     "training_shot_types": "",
+    "max_run_seconds": "", "allow_unreviewed_data": "false",
 })
 data = load_data(options["environment"], artifact_root=options["artifact_root"] or None)
 device = set_device(options["environment"])
 config = load_config("diffusion")
 config["allow_long_run"] = options["allow_long_run"].lower() == "true"
+config["style_lora"]["allow_unreviewed_data"] = options["allow_unreviewed_data"].lower() == "true"
+if options["max_run_seconds"]:
+    config["max_run_seconds"] = int(options["max_run_seconds"])
+    if config["max_run_seconds"] <= 0:
+        raise ValueError("max_run_seconds must be positive")
 if options["training_shot_types"]:
     config["style_lora"]["training_shot_types"] = [value.strip().lower()
         for value in options["training_shot_types"].split(",") if value.strip()]

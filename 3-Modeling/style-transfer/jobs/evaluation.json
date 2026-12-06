@@ -1,0 +1,125 @@
+{
+  "name": "FIFA Vision - Style Transfer Evaluation",
+  "max_concurrent_runs": 1,
+  "performance_target": "PERFORMANCE_OPTIMIZED",
+  "tags": {
+    "project": "soccer2anime",
+    "component": "checkpoint_evaluation",
+    "aidevkit_project": "fifa-vision"
+  },
+  "environments": [
+    {
+      "environment_key": "v6",
+      "spec": {
+        "environment_version": "6"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "task_key": "evaluate_cyclegan",
+      "environment_key": "v6",
+      "compute": {
+        "hardware_accelerator": "GPU_1xH100"
+      },
+      "timeout_seconds": 7200,
+      "max_retries": 0,
+      "notebook_task": {
+        "notebook_path": "/Workspace/k.wang@databricks.com/Fifa-Vision/StyleTransfer/notebooks/03_test_cyclegan",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "environment": "databricks",
+          "evaluate": "{{job.parameters.evaluate}}",
+          "preview_video": "{{job.parameters.preview_video}}",
+          "frames_per_clip": "{{job.parameters.frames_per_clip}}",
+          "duration_s": "{{job.parameters.duration_s}}",
+          "start_s": "{{job.parameters.start_s}}",
+          "input_path": "{{job.parameters.input_path}}",
+          "checkpoint": "{{job.parameters.checkpoint}}"
+        }
+      }
+    },
+    {
+      "task_key": "evaluate_diffusion",
+      "environment_key": "v6",
+      "compute": {
+        "hardware_accelerator": "GPU_1xH100"
+      },
+      "timeout_seconds": 7200,
+      "max_retries": 0,
+      "notebook_task": {
+        "notebook_path": "/Workspace/k.wang@databricks.com/Fifa-Vision/StyleTransfer/notebooks/04_test_diffusion",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "environment": "databricks",
+          "evaluate": "{{job.parameters.evaluate}}",
+          "preview_video": "{{job.parameters.preview_video}}",
+          "frames_per_clip": "{{job.parameters.frames_per_clip}}",
+          "compare_base": "{{job.parameters.compare_base}}",
+          "duration_s": "{{job.parameters.duration_s}}",
+          "strength": "{{job.parameters.strength}}",
+          "lora_scale": "{{job.parameters.lora_scale}}",
+          "start_s": "{{job.parameters.start_s}}",
+          "lora_path": "{{job.parameters.lora_path}}",
+          "guidance_scale": "{{job.parameters.guidance_scale}}",
+          "input_path": "{{job.parameters.input_path}}",
+          "inference_steps": "{{job.parameters.inference_steps}}"
+        }
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "input_path",
+      "default": ""
+    },
+    {
+      "name": "evaluate",
+      "default": "true"
+    },
+    {
+      "name": "preview_video",
+      "default": "true"
+    },
+    {
+      "name": "frames_per_clip",
+      "default": "4"
+    },
+    {
+      "name": "start_s",
+      "default": "0"
+    },
+    {
+      "name": "duration_s",
+      "default": "3"
+    },
+    {
+      "name": "strength",
+      "default": "0.5"
+    },
+    {
+      "name": "lora_scale",
+      "default": "1.0"
+    },
+    {
+      "name": "guidance_scale",
+      "default": "7.5"
+    },
+    {
+      "name": "inference_steps",
+      "default": "30"
+    },
+    {
+      "name": "compare_base",
+      "default": "true"
+    },
+    {
+      "name": "checkpoint",
+      "default": ""
+    },
+    {
+      "name": "lora_path",
+      "default": ""
+    }
+  ]
+}

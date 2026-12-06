@@ -7,6 +7,9 @@ the pipeline to assume satisfactory environments and use Databricks AI environme
 [WriteUp.md](WriteUp.md) explains the preparation, evaluation, and training methodology,
 including current settings, limitations, and the results still to be added.
 
+[EVALUATION.md](EVALUATION.md) assesses the completed checkpoints, identifies the validation
+sources and preparation problems, and gives instructions for testing your own images and videos.
+
 Track A uses one H100 80 GB. Track B uses a second H100 80 GB. Preparation and baseline evaluation
 are separate tasks on one H100, then the two training tasks run concurrently in separate runtimes.
 
@@ -47,6 +50,8 @@ base-environment selection. The saved job ID is `449476492070857`.
 | `notebooks/00b_evaluate_baselines.py` | Identity/cartoon baseline metrics, reused for a matching prepared dataset |
 | `notebooks/01_train_cyclegan.py` | ResNet-9 generators, PatchGAN discriminators, cycle/identity losses, image pools, checkpoint resume |
 | `notebooks/02_train_diffusion.py` | SD1.5 UNet LoRA, content captions, aspect buckets, gradient accumulation, checkpoint resume |
+| `notebooks/03_test_cyclegan.py` | Source provenance, checkpoint inference on held-out/custom images, per-frame video, metrics |
+| `notebooks/04_test_diffusion.py` | Matched base-vs-LoRA img2img, original prompt comparison, custom images/video, metrics |
 
 The former scaffold notebook paths forward to these training notebooks. Parameters are available
 as Databricks widgets and local `S2A_` environment variables.
@@ -58,11 +63,15 @@ as Databricks widgets and local `S2A_` environment variables.
 | `run_mode` | `benchmark` | `benchmark` or `train` |
 | `resume_checkpoint` | Empty | Full path to a saved `latest.pt` checkpoint |
 | `allow_long_run` | `false` | Owner approval for training projected above two hours |
+| `max_run_seconds` | Training config value | Per-invocation training budget, excluding setup/final previews |
+| `allow_unreviewed_data` | `false` | LoRA: use candidates for full training and log `reviewed_data=false` |
 
 For the saved job, use `cyclegan_resume` and `diffusion_resume` to supply the two checkpoint paths.
 Training configurations retain the specified 100+100 CycleGAN epoch schedule and 3,000-step LoRA
-target. Benchmark mode stops after 500 optimizer steps. Each task also has a 6,000-second training
-budget and saves its state on reaching that budget. Full training measures throughput at step 500
+target. Benchmark mode stops after 500 optimizer steps. The saved job supplies a 7,200-second
+CycleGAN training budget and a 6,000-second LoRA budget; each trainer saves its state when its
+budget is reached. Task timeouts are 9,000 and 7,800 seconds to leave room for setup and previews.
+Full training measures throughput after 500 new updates
 and pauses with a checkpoint when projected duration exceeds two hours and `allow_long_run=false`.
 
 The diffusion notebook declares `HF_TOKEN = "your_token_here"` at the top. Public downloads use
@@ -134,11 +143,89 @@ logged to MLflow. An optional `style_lora.training_shot_types` list (for example
 filters training images only. The notebook also accepts a comma-separated `training_shot_types`
 widget/local variable override. The held-out evaluation set remains unchanged.
 
+Review is a data-quality choice: discard unsuitable images, subtitles/effects, and duplicates;
+check character/scene coverage; and correct captions to describe the actual content with the
+`s2a_style,` prefix. A successful benchmark establishes execution, not image/caption quality.
+The owner can explicitly bypass curation with `allow_unreviewed_data=true` in the notebook/job
+or `S2A_ALLOW_UNREVIEWED_DATA=true` locally. Full training then reads `lora_candidates.csv`
+without approval/count gates, retains caption-prefix validation, and records `reviewed_data=false`
+plus the exact manifest and shot distribution in MLflow. It does not mark candidates approved.
+
 The current candidate manifest contains 171 images: 6 wide, 105 medium, 45 close-up, and 15 crowd
 images. Automatic shot labels need review. For a wide-shot application, additional diverse wide
 views are more useful than adding close-ups; repeated sampling does not add unique views.
 
 ## MLflow and evaluation
+
+### Inspect the completed 500-step pilots
+
+Both training tasks completed successfully in parent run `335793388806823`. The job default
+is `run_mode=benchmark`, so 500 updates is the intended stopping point, not the full schedule.
+
+- [CycleGAN MLflow run](https://fevm-kwang-serverless-stable.cloud.databricks.com/ml/experiments/2241965029898188/runs/c25df84059964e70bb8d14bdeee4ec0d?o=7474650239219790):
+  open **Artifacts → samples.png** to see translations of 16 held-out soccer frames.
+- [Diffusion MLflow run](https://fevm-kwang-serverless-stable.cloud.databricks.com/ml/experiments/2241965029898201/runs/779763ce0dda4312aa7100404c658b21?o=7474650239219790):
+  open **Artifacts → validation.png** for four prompt-generated previews and **lora/** for
+  exported adapter weights and base-model metadata. These previews do not use soccer inputs.
+
+To view the same grids from a Databricks notebook, without loading either model:
+
+```python
+from pathlib import Path
+from IPython.display import Image, display
+
+runs = Path("/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/style_transfer_artifacts/runs")
+display(Image(filename=str(runs / "cyclegan/c25df84059964e70bb8d14bdeee4ec0d/samples.png")))
+display(Image(filename=str(runs / "diffusion/779763ce0dda4312aa7100404c658b21/validation.png")))
+```
+
+For new CycleGAN predictions, restore the `g_ab` generator state from that run's
+`checkpoints/latest.pt`; `track_a_cyclegan.train.sample_generator()` writes predictions and a
+paired manifest. For diffusion inference, use the exported directory
+`runs/diffusion/779763ce0dda4312aa7100404c658b21/checkpoints/step_000500`, which contains adapter
+weights and `base_model.json`. Its sibling `latest.pt` is the training-resume checkpoint.
+The existing `image_pipeline.build_pipeline()` loads that export with ControlNets, but requires
+prepared lineart, depth, and pose maps. The new testing notebooks run a separately labeled
+img2img diagnostic without those controls; control-map generation remains later work.
+
+The completed common comparison uses `testA.csv.groupby("clip_id").head(4)` and `testB.csv`
+from the prepared snapshot, matching the existing identity/cartoon baseline inputs. The paired
+output manifests are passed to `eval.metrics.evaluate_frames()` to report KID/CLIP-KID, pose PCK,
+DINO similarity, latency, and input/output grids. Dense 12 fps video previews are also rendered;
+dense flow scoring and temporal models remain later work. Dense temporal consistency is still
+unmeasured. The current baseline covers 55 frames from 19 usable clips, despite
+20 clip IDs in the frozen selection; investigate missing coverage and preserve the selection.
+
+Pilot optimization throughput was 2.0756 updates/sec for CycleGAN and 0.4966 for LoRA.
+Those pilots projected 22.7 hours for CycleGAN's 200 epochs and 100.7 minutes for LoRA's
+3,000 updates. Actual continuation results appear below. Future training runs need the
+appropriate `run_mode=train` and resume parameters. The existing training budget/timeout still
+limit each task; `allow_long_run=true` alone does not extend them.
+
+### Resumed training run
+
+[Run 595604166804552](https://fevm-kwang-serverless-stable.cloud.databricks.com/jobs/449476492070857/runs/595604166804552?o=7474650239219790)
+ran only the two training tasks, reusing prepared data and completed baselines. Both resumed
+their pilot checkpoints at step 500 on separate H100s. CycleGAN stopped at its training budget
+after 7,207 seconds and 21,345 total updates (about 25 of 200 epochs). LoRA completed 3,000 total
+updates using the existing 171 unreviewed candidates; the continuation took 4,786 seconds.
+Checkpoints and final preview grids were saved. MLflow records resume paths, starting steps,
+budgets, review status, losses, manifests, and final stopping reasons. Submission details are stored locally
+in `artifacts/full_training_run.json`. No automatic repeated CycleGAN continuations are scheduled.
+
+The new [CycleGAN MLflow run](https://fevm-kwang-serverless-stable.cloud.databricks.com/ml/experiments/2241965029898188/runs/87ec5dfc439c48cabe721c089dd490f4?o=7474650239219790)
+and [LoRA MLflow run](https://fevm-kwang-serverless-stable.cloud.databricks.com/ml/experiments/2241965029898201/runs/135e8752bbdb4487bdd51c6b1d232054?o=7474650239219790)
+both finished. [EVALUATION.md](EVALUATION.md) assesses the results and documents the new
+testing notebooks and per-frame video diagnostics.
+
+Evaluation run `1094209467074786` completed successfully on job `161657092157220`. The testing
+notebooks default to the completed 21,345-step CycleGAN and 3,000-step LoRA checkpoints. Their
+saved job accepts `input_path`, `evaluate`, `strength`, `lora_scale`, `start_s`, and `duration_s`
+for custom media, with H100/environment-v6 settings already assigned. Source provenance and
+exact usage are in EVALUATION.md. The current checkpoints require data/conditioning improvements;
+job success and a lower style distance do not establish acceptable output quality.
+
+### Tracking and implementation
 
 Databricks experiments are under the project's `experiments/` folder with separate experiments
 for preparation, evaluation, CycleGAN, and diffusion. Every run logs its YAML configuration,

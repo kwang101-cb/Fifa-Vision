@@ -247,6 +247,10 @@ Don't compute flow on anime clips for this loss. Flow on flat-shaded, held frame
    close-up cap or quota in benchmark or full training**, per the owner's updated instruction.
    Prefer coverage representative of the intended use; shot-type filtering is an explicit
    experiment choice and does not automatically redefine the held-out evaluation set.
+   The owner may explicitly elect to train on the existing unreviewed candidate manifest instead;
+   expose `allow_unreviewed_data=true`, retain caption validation, and log `reviewed_data=false`
+   with the exact training manifest. Do not mark candidates approved to bypass curation. The owner
+   selected this option for the first continuation from the 500-step LoRA pilot.
 2. Caption with a tagger (a WD14-style anime tagger or a VLM). Prepend the trigger token `s2a_style`. **Caption content** (soccer player, ball, pitch, stadium, running, kit colors). **Don't caption style attributes** (lineart, cel shading, anime), so the style binds to the trigger token.
 3. Train with diffusers' `train_text_to_image_lora.py` (or kohya `sd-scripts`): rank 32, LR 1e-4, 512–768 px with aspect bucketing, ~3k steps, checkpoint every 500. Pick the checkpoint by visual grid plus KID on a fixed prompt set.
 

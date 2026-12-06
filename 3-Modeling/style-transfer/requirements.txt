@@ -14,6 +14,7 @@ peft==0.17.1
 safetensors==0.6.2
 scenedetect==0.6.6
 opencv-python-headless==4.11.0.86
+imageio-ffmpeg==0.6.0
 imagehash==4.3.2
 easyocr==1.7.2
 open_clip_torch==2.32.0

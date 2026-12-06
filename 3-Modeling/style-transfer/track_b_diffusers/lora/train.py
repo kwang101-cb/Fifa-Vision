@@ -56,6 +56,14 @@ class CaptionedStills(Dataset):
         return pixels, row.caption
 
 
+def training_manifest(prepared: Path, mode: str, allow_unreviewed_data: bool = False) -> tuple[Path, bool]:
+    """Keep review status honest when the owner elects to train on candidates."""
+    if mode not in {"benchmark", "train"}:
+        raise ValueError("LoRA mode must be benchmark or train")
+    reviewed = mode == "train" and not allow_unreviewed_data
+    return prepared / ("lora_curated.csv" if reviewed else "lora_candidates.csv"), reviewed
+
+
 def train_lora(data, config: dict, device, mode: str = "benchmark", resume: str = "", hf_token=False) -> dict:
     from diffusers import DDPMScheduler, StableDiffusionPipeline
     from diffusers.optimization import get_scheduler
@@ -66,8 +74,8 @@ def train_lora(data, config: dict, device, mode: str = "benchmark", resume: str 
         raise ValueError("LoRA mode must be benchmark or train")
     seed_everything(config["seed"])
     options = config["style_lora"]
-    filename = "lora_curated.csv" if mode == "train" else "lora_candidates.csv"
-    dataset = CaptionedStills(data.prepared / filename, mode == "train", config["seed"], options["buckets"],
+    manifest_path, reviewed = training_manifest(data.prepared, mode, options.get("allow_unreviewed_data", False))
+    dataset = CaptionedStills(manifest_path, reviewed, config["seed"], options["buckets"],
         shot_types=options.get("training_shot_types"))
     state = torch.load(resume, map_location="cpu", weights_only=False) if resume else None
     with tracked_run(data, "diffusion", config, f"style-lora-{mode}") as (mlflow, output):
@@ -81,6 +89,8 @@ def train_lora(data, config: dict, device, mode: str = "benchmark", resume: str 
                            "base_model_filename": source.get("filename", "diffusers directory"),
                            "base_config_revision": source.get("config_revision", revision),
                            "rank": options["rank"], "reviewed_data": dataset.reviewed,
+                           "allow_unreviewed_data": options.get("allow_unreviewed_data", False),
+                           "training_manifest": str(manifest_path),
                            "training_images": len(dataset),
                            "training_shot_types": ",".join(dataset.shot_filter) or "all",
                            "unique_training_images": dataset.rows.image_path.nunique()})
@@ -117,6 +127,9 @@ def train_lora(data, config: dict, device, mode: str = "benchmark", resume: str 
             next_batch = state.get("next_batch", 0)
             resume_rng = state.get("rng")
         target_steps = options["target_steps"]
+        mlflow.log_params({"run_mode": mode, "resume_checkpoint": resume or "none",
+                           "start_step": step, "target_steps": target_steps,
+                           "max_run_seconds": config["max_run_seconds"]})
         start_step, started = step, time.perf_counter()
         accumulation = options["gradient_accumulation_steps"]
         optimizer.zero_grad(set_to_none=True)
@@ -198,6 +211,9 @@ def train_lora(data, config: dict, device, mode: str = "benchmark", resume: str 
             break
         if not result and step > start_step:
             result = benchmark_result(mlflow, step - start_step, time.perf_counter() - started, target_steps - start_step)
+        elapsed_training = time.perf_counter() - started
+        mlflow.log_metrics({"completed_optimizer_steps": step - start_step,
+                            "training_elapsed_seconds": elapsed_training})
         lora_path = save()
         pipe.unet.eval()
         paths = []
@@ -212,6 +228,9 @@ def train_lora(data, config: dict, device, mode: str = "benchmark", resume: str 
         mlflow.log_artifact(str(output / "validation.png"))
         mlflow.log_artifacts(str(lora_path), artifact_path="lora")
         result.update({"status": stop_reason, "step": step, "checkpoint": str(checkpoint),
+                       "start_step": start_step, "steps_this_run": step - start_step,
+                       "training_elapsed_seconds": elapsed_training, "max_run_seconds": config["max_run_seconds"],
+                       "resume_checkpoint": resume,
                        "lora_path": str(lora_path), "base_model_revision": revision,
                        "reviewed_data": dataset.reviewed, "run_id": mlflow.active_run().info.run_id})
         atomic_json(output / "result.json", result)

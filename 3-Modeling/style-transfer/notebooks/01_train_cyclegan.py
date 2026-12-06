@@ -34,11 +34,16 @@ from track_a_cyclegan.train import train_cyclegan
 options = parameters(globals(), {
     "environment": "databricks" if "dbutils" in globals() else "local",
     "artifact_root": "", "run_mode": "benchmark", "resume_checkpoint": "", "allow_long_run": "false",
+    "max_run_seconds": "",
 })
 data = load_data(options["environment"], artifact_root=options["artifact_root"] or None)
 device = set_device(options["environment"])
 config = load_config("cyclegan")
 config["allow_long_run"] = options["allow_long_run"].lower() == "true"
+if options["max_run_seconds"]:
+    config["max_run_seconds"] = int(options["max_run_seconds"])
+    if config["max_run_seconds"] <= 0:
+        raise ValueError("max_run_seconds must be positive")
 token = HF_TOKEN if HF_TOKEN and HF_TOKEN != "your_token_here" else False
 result = train_cyclegan(data, config, device, mode=options["run_mode"],
                         resume=options["resume_checkpoint"], hf_token=token)

@@ -7,7 +7,10 @@
     {"name": "run_mode", "default": "benchmark"},
     {"name": "allow_long_run", "default": "false"},
     {"name": "cyclegan_resume", "default": ""},
-    {"name": "diffusion_resume", "default": ""}
+    {"name": "diffusion_resume", "default": ""},
+    {"name": "cyclegan_max_run_seconds", "default": "7200"},
+    {"name": "diffusion_max_run_seconds", "default": "6000"},
+    {"name": "allow_unreviewed_data", "default": "false"}
   ],
   "environments": [
     {"environment_key": "ai_v6", "spec": {"base_environment": "databricks_ai_v6"}}
@@ -43,7 +46,7 @@
       "depends_on": [{"task_key": "evaluate_baselines"}],
       "environment_key": "ai_v6",
       "compute": {"hardware_accelerator": "GPU_1xH100"},
-      "timeout_seconds": 7000,
+      "timeout_seconds": 9000,
       "max_retries": 0,
       "notebook_task": {
         "notebook_path": "/Workspace/k.wang@databricks.com/Fifa-Vision/StyleTransfer/notebooks/01_train_cyclegan",
@@ -51,7 +54,8 @@
         "base_parameters": {
           "environment": "databricks", "run_mode": "{{job.parameters.run_mode}}",
           "allow_long_run": "{{job.parameters.allow_long_run}}",
-          "resume_checkpoint": "{{job.parameters.cyclegan_resume}}"
+          "resume_checkpoint": "{{job.parameters.cyclegan_resume}}",
+          "max_run_seconds": "{{job.parameters.cyclegan_max_run_seconds}}"
         }
       }
     },
@@ -60,7 +64,7 @@
       "depends_on": [{"task_key": "evaluate_baselines"}],
       "environment_key": "ai_v6",
       "compute": {"hardware_accelerator": "GPU_1xH100"},
-      "timeout_seconds": 7000,
+      "timeout_seconds": 7800,
       "max_retries": 0,
       "notebook_task": {
         "notebook_path": "/Workspace/k.wang@databricks.com/Fifa-Vision/StyleTransfer/notebooks/02_train_diffusion",
@@ -68,7 +72,9 @@
         "base_parameters": {
           "environment": "databricks", "run_mode": "{{job.parameters.run_mode}}",
           "allow_long_run": "{{job.parameters.allow_long_run}}",
-          "resume_checkpoint": "{{job.parameters.diffusion_resume}}"
+          "resume_checkpoint": "{{job.parameters.diffusion_resume}}",
+          "max_run_seconds": "{{job.parameters.diffusion_max_run_seconds}}",
+          "allow_unreviewed_data": "{{job.parameters.allow_unreviewed_data}}"
         }
       }
     }

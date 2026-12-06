@@ -16,7 +16,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from track_a_cyclegan.initialization import build_models, initialize_from_hub, load_networks
-from track_b_diffusers.lora.train import CaptionedStills
+from track_b_diffusers.lora.train import CaptionedStills, training_manifest
 
 
 class CycleGANStartup(unittest.TestCase):
@@ -119,6 +119,33 @@ class LoRAShotMix(unittest.TestCase):
             path = self.write_manifest(Path(temporary), 6, 160)
             with self.assertRaisesRegex(ValueError, "150–300"):
                 CaptionedStills(path, True, 3407, [[768, 448]], shot_types=["wide"])
+
+
+class LoRAReviewPolicy(unittest.TestCase):
+    def test_full_training_uses_curated_manifest_by_default(self):
+        path, reviewed = training_manifest(Path("prepared"), "train")
+        self.assertEqual(path, Path("prepared/lora_curated.csv"))
+        self.assertTrue(reviewed)
+
+    def test_explicit_candidate_override_never_marks_images_reviewed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            pd.DataFrame([{"image_path": "candidate.png", "shot_type": "closeup",
+                           "caption": "s2a_style, soccer player", "approved": False}]).to_csv(
+                               root / "lora_candidates.csv", index=False)
+            path, reviewed = training_manifest(root, "train", allow_unreviewed_data=True)
+            dataset = CaptionedStills(path, reviewed, 3407, [[768, 448]])
+            self.assertEqual(path.name, "lora_candidates.csv")
+            self.assertFalse(dataset.reviewed)
+            self.assertEqual(len(dataset), 1)
+            self.assertEqual(dataset.closeup_fraction, 1.0)
+
+    def test_benchmark_remains_unreviewed_and_invalid_mode_is_rejected(self):
+        path, reviewed = training_manifest(Path("prepared"), "benchmark")
+        self.assertEqual(path.name, "lora_candidates.csv")
+        self.assertFalse(reviewed)
+        with self.assertRaisesRegex(ValueError, "mode"):
+            training_manifest(Path("prepared"), "typo")
 
 
 if __name__ == "__main__":

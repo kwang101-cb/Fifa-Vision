@@ -8,11 +8,156 @@ It includes the removal of the close-up cap and the checkpoint-format correction
 settings remain in configuration files and execution history remains in this ledger. The README
 links to the write-up and future deployments include it.
 
-**Current phase:** Training pipeline implemented for image CycleGAN and SD1.5 style LoRA.
-Environment readiness is assumed satisfactory per the owner's instruction. AI environment
-version 6 is the requested runtime. GPU training results will be recorded after execution.
+**Current phase:** The bounded CycleGAN continuation and full LoRA update target completed.
+Matched-input evaluation, source inspection, and independent-frame video previews are now
+implemented. Data-quality failures were found in the pilot's anime selection; see EVALUATION.md.
 
-**Last updated:** 2026-12-05
+**Last updated:** 2026-12-06
+
+## Completed training and checkpoint evaluation
+
+Training parent `595604166804552` completed successfully:
+
+- CycleGAN task `57504646962663`, MLflow `87ec5dfc439c48cabe721c089dd490f4`, stopped with
+  `time_budget_reached` at 21,345 total steps (20,845 new), after 7,207.0 seconds. This is about
+  25.2/200 configured epochs. Latest checkpoint and samples are under that run's directory.
+- LoRA task `208881032847336`, MLflow `135e8752bbdb4487bdd51c6b1d232054`, stopped with
+  `target_steps_complete` at 3,000 total steps (2,500 new), after 4,786.0 seconds. Export:
+  `checkpoints/step_003000`. Training retained all 171 candidates and `reviewed_data=false`.
+
+Inspected final previews and all six unique anime images labeled wide. Those six are unsuitable
+wide-match examples (including beach aerials, credits, empty pitch, grass/shoe detail, and ball/sky).
+They account for 382 sampled CycleGAN entries, revealing heavy repetition and wrong framing
+labels. Subtitles/logos also survived filtering. Saved a private visual audit to
+`style_transfer_artifacts/reviews/20261206/training_audit.png`; the prepared v1 snapshot is intact.
+
+Added separate `03_test_cyclegan` and `04_test_diffusion` notebooks and shared inference helpers.
+They show source provenance, accept images/directories/video, compare input/output pixels,
+and log paired manifests, grids, timing, and metrics to MLflow. Video uses independent frames,
+12 fps sampling, 24 fps repeated playback, overlay restoration, optional original-audio copying,
+and side-by-side MP4s. This does not implement temporal CycleGAN or integrated AnimateDiff.
+All 36 regression tests passed, including real video encoding/timing and audio retention.
+
+Deployed evaluation job `161657092157220` and started run `1094209467074786`:
+
+- CycleGAN task `1037229675071927`, testing MLflow experiment `3598074184210190`, run
+  `95ab06912eae4807b042cf850ebcf769`.
+- Diffusion task `606007599371669`, testing MLflow experiment `3598074184210191`, run
+  `181740f0635f43719076bd315dd3a28c`.
+
+Both use the same 55 held-out inputs as the completed baselines. Diffusion uses matched seeds,
+prompts, and precision for adapter-disabled versus scale-1 LoRA img2img at strength 0.5. Original
+text-only prompt comparisons show collage/kit-sheet layouts and fake branding introduced with
+the adapter enabled on those four prompts. Both img2img variants alter players/pitch geometry.
+Three-second, 36-frame previews are rendered from `ARG_KSA_011_P2_69`, source seconds 3.1–6.1.
+Both evaluation tasks completed `SUCCESS`. Overall results (55 inputs):
+
+| Method | KID | Pose PCK | DINO | Sparse-frame warping |
+|---|---:|---:|---:|---:|
+| Identity | 0.1464 | 1.0000 | 1.0000 | 0.0514 |
+| Cartoon | 0.1595 | 0.5788 | 0.7232 | 0.0922 |
+| CycleGAN | 0.1226 | 0.6739 | 0.8244 | 0.0717 |
+| Diffusion base | 0.1073 | 0.3462 | 0.6320 | 0.1318 |
+| Diffusion + LoRA | 0.0885 | 0.2989 | 0.6060 | 0.1365 |
+
+Lower KID improves distribution matching but does not compensate for moved/missing players,
+pitch/kit changes, fake text, or poor temporal behavior. The dense previews contain 72 encoded
+frames at 24 fps from 36 unique frames. Consecutive-frame inspection shows severe CycleGAN
+pitch patches and unstable diffusion player details. Wide-view PCK remains undefined because
+there are no detected source keypoints. Full results and a checkpoint timeline (base/500/3,000)
+are saved under `style_transfer_artifacts/reviews/20261206/`. The original 500-step wide prompt
+shows a stadium scene; the 3,000-step version becomes a collage, supporting checkpoint selection
+and data repair ahead of further LoRA updates.
+
+Recommendations: repair data in a new release before extra training; mine existing uploaded
+action footage, review labels/graphics/captions, compare earlier saved LoRA exports, and add
+the planned geometry/temporal conditioning. No further training was submitted. Full findings,
+scores, media paths, and custom-test instructions are in [EVALUATION.md](EVALUATION.md).
+
+## Historical launch observations
+
+## Resumed training on the current datasets
+
+The owner requested training immediately, a 120-minute CycleGAN budget, and using the current
+LoRA data without mandatory review. Added an explicit `allow_unreviewed_data=true` option for
+full LoRA training. It selects `lora_candidates.csv` and logs `reviewed_data=false`; it never
+marks unreviewed rows approved. The curated path and caption-prefix validation remain available.
+There is no close-up quota. All 29 regression tests passed, including the explicit override and
+preservation of review status.
+
+Submitted parent run `595604166804552` on saved job `449476492070857` using `KWANG_FEVM`:
+
+- `train_cyclegan`: task `57504646962663`, resuming pilot run
+  `c25df84059964e70bb8d14bdeee4ec0d/checkpoints/latest.pt` at step 500, with a 7,200-second
+  training budget and 9,000-second task timeout for setup/checkpointing/previews.
+- `train_diffusion`: task `208881032847336`, resuming pilot run
+  `779763ce0dda4312aa7100404c658b21/checkpoints/latest.pt` at step 500, targeting 3,000 total
+  updates on 171 current candidates. Training budget is 6,000 seconds, task timeout 7,800
+  seconds; expected remaining optimization is approximately 84 minutes.
+- `prepare_data` and `evaluate_baselines` are skipped by the partial-run selection. Existing
+  prepared data and successful baseline outputs are reused without restarting their notebooks.
+
+Verified optimization beyond the resumed checkpoint: CycleGAN MLflow run
+`87ec5dfc439c48cabe721c089dd490f4` reached step 550 with `start_step=500` and a 7,200-second
+budget. Diffusion MLflow run `135e8752bbdb4487bdd51c6b1d232054` reached step 504 with
+`start_step=500`, `target_steps=3000`, `training_images=171`, and `reviewed_data=False`.
+Its base loaded in 11.764 seconds. Both tasks are `RUNNING`; final results remain pending.
+Checkpoints continue
+every 500 updates, with final grids and result JSON. MLflow logs starting steps, resume paths,
+budgets, manifests, review status, losses, and final elapsed time/stopping reason. The local
+`artifacts/full_training_run.json` records the exact submission. The CycleGAN authorization covers
+this bounded segment; no automatic reruns or full 22.7-hour schedule were started.
+
+## Completed pilots and next comparison
+
+Verified parent run `335793388806823` is `SUCCESS`, including preparation, identity/cartoon
+baselines, CycleGAN task `755456773060014`, and diffusion task `1101254160101873`. Both trainers
+returned `status=benchmark_complete`, `step=500`; the job's `run_mode=benchmark` caused the stop.
+
+| Track | MLflow run | Optimizer updates/sec | Projected configured schedule |
+|---|---|---|---|
+| CycleGAN | `c25df84059964e70bb8d14bdeee4ec0d` | 2.0756 | 81,711.7 seconds / 22.7 hours for 200 epochs |
+| Diffusion LoRA | `779763ce0dda4312aa7100404c658b21` | 0.4966 | 6,041.1 seconds / 100.7 minutes for 3,000 total updates |
+
+Diffusion has about 83.9 minutes of optimization remaining from step 500 at the measured rate.
+Setup, loading, and final previews add time. Equal step counts do not represent equal work:
+LoRA accumulates four image microbatches per optimizer update, while a CycleGAN update trains
+both directions and their discriminators.
+
+Artifacts are under
+`/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/style_transfer_artifacts/runs/`:
+
+- `cyclegan/c25df84059964e70bb8d14bdeee4ec0d/`: `samples.png`, `samples.csv`,
+  `samples/`, `result.json`, and resumable `checkpoints/latest.pt`.
+- `diffusion/779763ce0dda4312aa7100404c658b21/`: `validation.png`, individual previews,
+  `result.json`, resumable `checkpoints/latest.pt`, and inference LoRA directory
+  `checkpoints/step_000500/`, including `base_model.json`.
+
+MLflow also exposes the contact sheets, configurations, result JSON, and diffusion `lora/`
+export. CycleGAN's grid contains actual translations of 16 held-out soccer frames. Diffusion's
+grid contains four text-to-image prompt previews, not translations of those inputs. Visual
+inspection shows weak CycleGAN stylization/color shifts and occasional character/kit-sheet
+diffusion generations; no learned-model metric comparison has run yet.
+
+The prepared snapshot is a pilot, not the full Phase 1 target:
+
+- CycleGAN has 848 sampled entries/domain, with 448 unique soccer and 472 unique anime frames;
+  original requirements call for 3,000–6,000 frames/domain.
+- Anime references contain 467 frames against a 1,000-frame target, including only four wide
+  frames. Episode/source provenance and automatic labels still need review.
+- The frozen selection lists 20 soccer clips, but `testA.csv` has 63 frames from 19 clips.
+  Determine why one selected clip has no surviving frames before claiming full coverage.
+- Completed baselines use the first up to four prepared frames/clip: 55 frames from 19 clips.
+  Overall identity/cartoon KID is 0.1464/0.1595; pose PCK is 1.0000/0.5788; DINO similarity is
+  1.0000/0.7232. These numbers are baseline references, not scores for either learned model.
+  Wide-view pose PCK is undefined because the detector found no usable source keypoints.
+
+Immediate next work: a shared inference/evaluation notebook using the saved checkpoints and
+the same baseline inputs; input/output grids; base-vs-LoRA diffusion comparison; then the
+planned ControlNet maps and strength/conditioning sweeps. Full CycleGAN training remains a
+Phase 3 task; Phase 5 has completed only the initial LoRA benchmark. Temporal CycleGAN,
+AnimateDiff experiments, dense-video evaluation/export, optional Wan, and final reporting
+remain later work. See README for how to inspect the available artifacts now.
 
 ## Diffusion checkpoint-format repair
 
@@ -184,14 +329,20 @@ baseline evaluation, and the two training tasks. The historical checklist below 
 
 ## Next gate
 
-Run the saved training job in `benchmark` mode. Preparation writes frame manifests, sample
-grids, and identity/cartoon baseline metrics. The dependent CycleGAN and diffusion tasks each
-run up to 500 optimizer steps and write MLflow losses, checkpoints, grids, and throughput.
+Inspect the completed pilot previews, then connect both learned checkpoints to shared held-out
+inference and the existing evaluation harness. Preserve successful preparation and baselines.
+Separate comparison notebooks and per-frame video diagnostics are deployed. The temporal models
+and full production video pipeline remain unimplemented. Do not infer video consistency from
+sparse stills or text-to-image previews.
 
-Full LoRA training uses 150–300 reviewed stills from `prepared/v1/lora_curated.csv` with an
-`approved` column. Pilot benchmarks use the automatically filtered caption candidates and are
-tagged with `reviewed_data=false`. Anime source-video splits need episode provenance review
-before reporting final held-out evaluation results.
+The two resumed training tasks completed as recorded above. Any further training should use the
+data audit and matched-input results to choose the next experiment; no automatic continuations
+are scheduled.
+
+Full LoRA training normally uses 150–300 reviewed stills from `prepared/v1/lora_curated.csv` with
+an `approved` column. This owner-authorized run instead uses the unchanged candidates through the
+explicit override and remains tagged `reviewed_data=false`. Anime source-video splits need episode
+provenance review before reporting final held-out evaluation results.
 
 Temporal CycleGAN training, controlled-video sweeps, Wan, and the final comparison report remain
 later phases. The ControlNet image and AnimateDiff pipeline constructors are included for the

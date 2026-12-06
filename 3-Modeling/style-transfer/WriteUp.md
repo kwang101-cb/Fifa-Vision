@@ -1,6 +1,6 @@
 # Soccer-to-Anime Style Transfer: Key Ideas and Current Evidence
 
-Working narrative, updated 2026-12-05. [README.md](README.md) covers execution and storage,
+Working narrative, updated 2026-12-06. [README.md](README.md) covers execution and storage,
 configuration files hold exact settings, and [PROGRESS.md](PROGRESS.md) records runs and repairs.
 
 ## What we are comparing
@@ -27,19 +27,26 @@ functions provide the same data contract locally and in Databricks.
 Soccer sampling ends two seconds before the shot, capped at eight seconds into each clip, to
 exclude outcome-revealing footage. We split at camera cuts, discard short transitions, sample
 at 1 fps at 960×540, and mask/inpaint broadcast graphics. Four matches are reserved for
-evaluation, supplying 20 clips; training uses the other matches.
+evaluation, with 20 selected clips; 19 currently have usable prepared frames. Training uses
+the other matches. The missing evaluation coverage needs investigation without silently
+changing the frozen selection.
 
 Anime cleaning combines scene splitting, OCR text rejection, and perceptual deduplication to
 reduce subtitles and repeated drawings. Pretrained CLIP labels camera views and helps exclude
 unrelated or abstract imagery. Full episodes provide reference images; eligible shorter sources
 provide training images. Episode overlap still needs review, and filtering can reduce the
-reference set below its 1,000-image target.
+reference set below its 1,000-image target; the current pilot has 467 reference frames.
 
 CycleGAN resamples both domains toward 45% wide, 35% medium, 15% close-up, and 5% crowd to reduce
 framing differences as a confound. LoRA uses a separate image selection with no close-up cap or
 quota in benchmark or full training. Its 171 candidates contain only 6 wide views. Reviewing
 labels and improving relevant coverage matter more than enforcing an arbitrary percentage;
 repeated sampling adds no new visual diversity.
+
+The CycleGAN pilot has 848 sampled entries per domain, representing 448 unique soccer frames
+and 472 unique anime frames. This is enough to exercise training, but below the planned
+3,000–6,000 frames per domain. More footage being uploaded does not by itself mean more
+diverse training images survived extraction and filtering.
 
 Serial remote reads and writes were slow, so eight video workers now stage and decode locally,
 feed batched filtering, and publish concurrently. Completion records and fingerprints allow
@@ -87,18 +94,49 @@ states support resume. Preparation and baseline scoring precede parallel trainin
 reuse successful tasks. Benchmarks estimate longer-run cost, with owner approval required for
 training projected above two hours.
 
-CycleGAN completed 500 steps at about 2.08 iterations/second, saving a checkpoint and samples;
-its full configured schedule projects to 22.7 hours. After the loader correction, diffusion loaded
-the base in 13.6 seconds and was verified at optimizer step 86 with loss 0.0389. These are recorded
-observations establishing execution, not visual quality or completion of the diffusion benchmark.
-Twenty-six regression tests passed; run identifiers and artifact locations are recorded in
-[PROGRESS.md](PROGRESS.md).
+After successful 500-update pilots, the owner authorized a bounded continuation. CycleGAN
+reached 21,345 total updates, about 25 of 200 planned epochs, and stopped after 7,207 seconds.
+LoRA completed its 3,000-update target, taking 4,786 seconds for the final 2,500 updates. It used
+the unchanged 171 candidates through an explicit override that records reviewed_data=false.
+This represents roughly 70 presentations per candidate image; the successful exit establishes
+execution, not visual quality. No automatic training continuations are scheduled.
 
-Next we inspect outputs and compare learned models with the common metrics. Pretrained lineart,
-depth, and pose ControlNets will guide diffusion geometry; AnimateDiff will add motion handling.
-Temporal CycleGAN training, dense temporal datasets, complete video export, and optional Wan
-experiments remain later work. Final conclusions must account for limited wide-view diversity,
-automatic filtering errors, anime provenance, and the small selection of FIFA-uploaded matches.
+The visual audit exposes a preparation failure. CycleGAN's 382 sampled wide anime entries come
+from six unique images: grass/shoe detail, an empty indoor pitch, two beach aerials, a credits
+shot, and a ball against the sky. These do not represent wide match action. Subtitles and logos
+also survived filtering. Repeating such images cannot provide the missing variation, so fixing
+labels, relevance, graphics removal, and captions takes priority over adding epochs. Useful
+action should first be mined from the uploaded videos; the pilot limited training extraction to
+the first 180 seconds and reserved full episodes for references.
+
+Validation provenance matters. CycleGAN's grid translates 16 prepared soccer test frames; its
+samples.csv records their input paths, original videos, and timestamps. The result remains
+largely photographic, with color and texture artifacts. Diffusion's original validation.png
+contains four text-to-image generations, without source photographs. Repeating those prompts
+with matched seeds and the adapter disabled/enabled shows that the learned adapter introduces
+collage/kit-sheet layouts and fake branding on this prompt set. More LoRA updates are not the
+first intervention to try; saved earlier checkpoints and lower adapter scales can be compared.
+
+Separate testing notebooks now restore the saved weights, expose sources, and accept custom
+images, directories, or video paths locally and in Volumes. Matched-input evaluation compares
+CycleGAN, the diffusion base, and base plus LoRA on the same 55 frames from 19 usable held-out
+clips. Diffusion currently uses an explicitly labeled img2img diagnostic without ControlNet.
+Both diffusion variants can displace players and distort pitch lines, motivating the planned
+lineart/depth/pose conditioning. Wide-view source pose detection is empty in this snapshot;
+undefined PCK cannot be interpreted as successful preservation. Full numerical results and
+source instructions are recorded in [EVALUATION.md](EVALUATION.md).
+
+The completed comparison gives KID/PCK of 0.1226/0.6739 for CycleGAN, 0.1073/0.3462 for the
+diffusion base, and 0.0885/0.2989 with LoRA. LoRA improves the style-distribution metric while
+losing more measured structure. CycleGAN preserves more structure but still misses the desired
+appearance. This is why model selection combines metrics with paired images and failure cases.
+
+Three-second video examples process 36 unique frames at 12 fps, restore detected static overlays,
+copy available audio, and repeat frames for 24 fps output. They demonstrate independent-frame
+inference; a fixed diffusion seed supplies no temporal constraint. Temporal CycleGAN, integrated
+AnimateDiff experiments, dense-video evaluation, and optional Wan remain later work. The next
+training decision should follow data repair and fixed-checkpoint style/content comparisons,
+while preserving match/episode holdouts and the original prepared release.
 
 [Preparation settings](configs/preparation.yaml) · [CycleGAN settings](configs/cyclegan.yaml) ·
 [Diffusion settings](configs/diffusion.yaml) · [Original requirements](../AGENTS.md)
