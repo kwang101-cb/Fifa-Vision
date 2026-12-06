@@ -54,7 +54,7 @@ def main() -> None:
     for directory in ("s2a", "data_prep", "eval", "track_a_cyclegan", "track_b_diffusers", "configs", "notebooks", "jobs"):
         files.extend(path for path in (PROJECT / directory).rglob("*")
                      if path.is_file() and path.suffix in {".py", ".yaml", ".json", ".md"})
-    files.extend(PROJECT / name for name in ("README.md", "PROGRESS.md", "requirements.txt"))
+    files.extend(PROJECT / name for name in ("README.md", "WriteUp.md", "PROGRESS.md", "requirements.txt"))
     created = {WORKSPACE, f"{WORKSPACE}/experiments"}
     for path in sorted(files):
         relative = path.relative_to(PROJECT)

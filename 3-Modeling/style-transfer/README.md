@@ -4,6 +4,9 @@ This project implements shared frame preparation, evaluation baselines, image Cy
 and SD1.5 style LoRA training for the [project specification](../AGENTS.md). The owner has directed
 the pipeline to assume satisfactory environments and use Databricks AI environment version 6.
 
+[WriteUp.md](WriteUp.md) explains the preparation, evaluation, and training methodology,
+including current settings, limitations, and the results still to be added.
+
 Track A uses one H100 80 GB. Track B uses a second H100 80 GB. Preparation and baseline evaluation
 are separate tasks on one H100, then the two training tasks run concurrently in separate runtimes.
 

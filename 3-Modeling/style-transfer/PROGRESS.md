@@ -2,6 +2,11 @@
 
 ## Project status
 
+Added [WriteUp.md](WriteUp.md) as a working methodology draft covering the implemented
+preparation, baseline evaluation, CycleGAN, and diffusion-LoRA workflows. It records configured
+hyperparameters, benchmark/resume behavior, MLflow artifacts, limitations, and a results table
+to populate from completed runs. The README links to it and future deployments include it.
+
 **Current phase:** Training pipeline implemented for image CycleGAN and SD1.5 style LoRA.
 Environment readiness is assumed satisfactory per the owner's instruction. AI environment
 version 6 is the requested runtime. GPU training results will be recorded after execution.
