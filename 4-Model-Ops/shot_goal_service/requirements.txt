@@ -1,0 +1,9 @@
+torch
+torchvision
+opencv-python
+numpy
+pandas
+scikit-learn==1.7.2
+joblib
+pyyaml
+gradio
