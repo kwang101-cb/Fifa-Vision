@@ -174,6 +174,7 @@ def anime_dir() -> tuple[Path | None, list[Path]]:
     candidates = [Path(env)] if env else [
         ROOT / "1. Data" / "action_shots" / "action_shots" / "evaluation" / "part_1",   # Drive for desktop
         ROOT / "Raw_Data" / "action_shots_eval" / "part_1",                              # repo (git-ignored)
+        ROOT / "RawData" / "action_shots" / "evaluation" / "part_1",                   # downloaded diagnostics
     ]
     for p in candidates:
         if (p / "per_clip_metrics.csv").exists():

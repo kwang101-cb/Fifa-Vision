@@ -1,0 +1,138 @@
+{
+  "cyclegan": {
+    "run_id": "87ec5dfc439c48cabe721c089dd490f4",
+    "step": 21345,
+    "vendor_revision": "2a7afba2895d52556dd5dfe07e8555ef657ced6f",
+    "architecture": "resnet_9blocks",
+    "input_nc": 3,
+    "output_nc": 3,
+    "ngf": 64,
+    "norm": "instance",
+    "use_dropout": false,
+    "source": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/style_transfer_artifacts/runs/cyclegan/87ec5dfc439c48cabe721c089dd490f4/checkpoints/latest.pt"
+  },
+  "diffusion": {
+    "run_id": "135e8752bbdb4487bdd51c6b1d232054",
+    "step": 3000,
+    "rank": 32,
+    "source": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/style_transfer_artifacts/runs/diffusion/135e8752bbdb4487bdd51c6b1d232054/checkpoints/step_003000",
+    "base_model": {
+      "repo_id": "gsdf/Counterfeit-V3.0",
+      "revision": "d8ce63b3eb8e9102e54b3fcc07f9cb7a28ef30fc",
+      "format": "single_file",
+      "license": "creativeml-openrail-m",
+      "filename": "Counterfeit-V3.0_fp32.safetensors",
+      "config_repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "config_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+    }
+  },
+  "format": "PyTorch state dict safetensors + SD1.5 single-file base + LoRA",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 117,
+      "sha256": "38b09e513ff6b4c9e8b19f0ed43e195107c6b3f880bb6bd3b65d1c5a94776a23"
+    },
+    {
+      "path": "cyclegan/config.json",
+      "bytes": 431,
+      "sha256": "9e10eeaf041631a21196daa9ec59254f8e0daebea01695fd8e039da5cf72779f"
+    },
+    {
+      "path": "cyclegan/generator.safetensors",
+      "bytes": 45517364,
+      "sha256": "0e0d9c58552f98277d40143aee2bd99b7344015c4966159f2bbdf40c42dff18a"
+    },
+    {
+      "path": "cyclegan/training_checkpoint.pt",
+      "bytes": 495135383,
+      "sha256": "8f7979168dba372af2c45199dd394db4d123315c2c7b716634771042ebfb62ac"
+    },
+    {
+      "path": "diffusion/base/Counterfeit-V3.0_fp32.safetensors",
+      "bytes": 5672794774,
+      "sha256": "17277fbe68541b183f48855f7998e72068e96dca55c102013a8cefed92aaaaa3"
+    },
+    {
+      "path": "diffusion/base/README.md",
+      "bytes": 1026,
+      "sha256": "ab9fff26630cee92c5c5f5427ad7d3f3bc814716c896e60bb9cd2da25482eed8"
+    },
+    {
+      "path": "diffusion/lora/base_model.json",
+      "bytes": 347,
+      "sha256": "a71d75949ff07dcce4a88c2907cc3abefd2d0a748795c4a883777d7a562408cb"
+    },
+    {
+      "path": "diffusion/lora/pytorch_lora_weights.safetensors",
+      "bytes": 25548064,
+      "sha256": "bbf6a60421a41f28c48a7272e22262b3b8ac5cab95cd8d188e0b524f40277e41"
+    },
+    {
+      "path": "diffusion/sd15_config/README.md",
+      "bytes": 14461,
+      "sha256": "2079161f9df7524bd9eca5e53ff5911271b8551e0f868b7b5a92b84776df28a3"
+    },
+    {
+      "path": "diffusion/sd15_config/feature_extractor/preprocessor_config.json",
+      "bytes": 342,
+      "sha256": "2a1da83b5e1032aaeef397552ddb408dca0d8cd1dc58f61bf6abf38d6f33a0a2"
+    },
+    {
+      "path": "diffusion/sd15_config/model_index.json",
+      "bytes": 541,
+      "sha256": "e2f6f22e274374010aec30c79eb2d6e53fff4a36ac0225523a92cb2d41a83347"
+    },
+    {
+      "path": "diffusion/sd15_config/scheduler/scheduler_config.json",
+      "bytes": 308,
+      "sha256": "699cce92eb7c122e2eb7dfdea78e6187fda76a5ed4a8e42319b85610e620e091"
+    },
+    {
+      "path": "diffusion/sd15_config/text_encoder/config.json",
+      "bytes": 617,
+      "sha256": "845df614cb9327ae7bbea027316246fae917827407da6df13572e41b5f93b4cc"
+    },
+    {
+      "path": "diffusion/sd15_config/tokenizer/merges.txt",
+      "bytes": 524619,
+      "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+    },
+    {
+      "path": "diffusion/sd15_config/tokenizer/special_tokens_map.json",
+      "bytes": 472,
+      "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac"
+    },
+    {
+      "path": "diffusion/sd15_config/tokenizer/tokenizer_config.json",
+      "bytes": 806,
+      "sha256": "00439066fcba73de57644cf41e4e3b9f2dbb09d7f3fc2005898ba52399045882"
+    },
+    {
+      "path": "diffusion/sd15_config/tokenizer/vocab.json",
+      "bytes": 1059962,
+      "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+    },
+    {
+      "path": "diffusion/sd15_config/unet/config.json",
+      "bytes": 743,
+      "sha256": "78f474de6bab3d893868f37be97b636ae65c0df3073ed3256ca458ff599b5f96"
+    },
+    {
+      "path": "diffusion/sd15_config/vae/config.json",
+      "bytes": 547,
+      "sha256": "786a7d21647ddea6a04b9675c03d3cb45e90a2f3c6da5fbda2c54ade040036de"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 302,
+      "sha256": "eb0e6d016f231072d6d96a50724c81498dd75e39aa9963cab133959e45bf5155"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 1077,
+      "sha256": "f9dc97f6efcee913d5cd632973bf421c74b91b177b62e916b2649077793c9575"
+    }
+  ],
+  "total_bytes": 6240602303
+}

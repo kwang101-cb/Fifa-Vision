@@ -1,0 +1,13 @@
+# Python 3.11; inference dependencies, without training or evaluation packages.
+torch==2.8.0
+torchvision==0.23.0
+numpy==2.2.6
+Pillow==11.3.0
+diffusers==0.35.2
+transformers==4.56.2
+accelerate==1.10.1
+peft==0.17.1
+safetensors==0.6.2
+huggingface-hub==0.36.0
+opencv-python==4.11.0.86
+imageio-ffmpeg==0.6.0

@@ -1,0 +1,7 @@
+# Private, reproducible weight downloads stay on this computer.
+*.pt
+*.safetensors
+*.bin
+*.pkl
+*.partial
+.cache/

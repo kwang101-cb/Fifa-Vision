@@ -1,0 +1,12 @@
+{
+  "run_id": "87ec5dfc439c48cabe721c089dd490f4",
+  "step": 21345,
+  "vendor_revision": "2a7afba2895d52556dd5dfe07e8555ef657ced6f",
+  "architecture": "resnet_9blocks",
+  "input_nc": 3,
+  "output_nc": 3,
+  "ngf": 64,
+  "norm": "instance",
+  "use_dropout": false,
+  "source": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/style_transfer_artifacts/runs/cyclegan/87ec5dfc439c48cabe721c089dd490f4/checkpoints/latest.pt"
+}

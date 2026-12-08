@@ -3,14 +3,16 @@
     python app.py          then open http://127.0.0.1:7860
 
 Tab 1 (goal prediction) shows held-out predictions for any clip in the dataset and runs the deployed video model
-live on uploaded clips. Tab 2 (soccer-to-anime) plays the pre-rendered comparison videos with their scores.
+live on uploaded clips. Tab 2 runs trained style-transfer models and plays saved comparisons with their scores.
 See README.md for where the clips and anime results need to be on your computer.
 """
 import inspect
+import os
 
 import gradio as gr
 
 import demo_data as D
+import style_transfer as ST
 
 # ----------------------------------------------------------------------------------------------------------------
 # Look and feel (Gradio 6 takes theme/css in launch(); Gradio 4-5 take them in Blocks())
@@ -86,6 +88,31 @@ def anime_status():
     return f"_{n} of {len(ANIME_CHOICES)} comparison videos found in `{ANIME_DIR}`._"
 
 
+def render_style_image(image, method, strength, steps, guidance, scale, seed, progress=gr.Progress()):
+    try:
+        result = ST.ENGINE.render(method, image=image, strength=strength, steps=steps,
+                                 guidance=guidance, scale=scale, seed=seed, progress=progress)
+        message = (f"**Complete on {result['device']}** · {result['inference_seconds']:.1f} s inference "
+                   f"· {result['load_seconds']:.1f} s model loading. Original left, stylized right.")
+        return result["comparison"], result["output"], message
+    except (ValueError, FileNotFoundError, RuntimeError, ImportError) as error:
+        raise gr.Error(str(error)) from error
+
+
+def render_style_video(video, method, strength, steps, guidance, scale, seed, start, duration, fps,
+                       progress=gr.Progress()):
+    try:
+        result = ST.ENGINE.render(method, video=video, strength=strength, steps=steps,
+                                 guidance=guidance, scale=scale, seed=seed, start_s=start,
+                                 duration_s=duration, fps=fps, progress=progress)
+        message = (f"**Complete on {result['device']}** · {result['unique_frames']} unique frames "
+                   f"· {result['inference_seconds']:.1f} s inference · {result['load_seconds']:.1f} s loading. "
+                   "Original left, stylized right. Frames are generated independently.")
+        return result["comparison"], result["output"], message
+    except (ValueError, FileNotFoundError, RuntimeError, ImportError) as error:
+        raise gr.Error(str(error)) from error
+
+
 with gr.Blocks(title="FIFA Vision · Team 8", **BLOCKS_KW) as demo:
     gr.HTML("""
       <div id="hero">
@@ -138,8 +165,47 @@ with gr.Blocks(title="FIFA Vision · Team 8", **BLOCKS_KW) as demo:
         gr.Markdown(D.heldout_anime_table())
         gr.Markdown("**What we found:** neither model does both. CycleGAN keeps the play but barely looks like "
                     "anime; the LoRA model looks most like anime but changes players, shirt numbers and the "
-                    "ball. The models run frame by frame on a GPU, so the videos below were rendered in advance.",
+                    "ball. Browse the saved comparisons below, or run either trained model on your own input.",
                     elem_classes="note")
+
+        with gr.Accordion("Try the trained models on your own image or video", open=True):
+            gr.Markdown(ST.status_markdown(), elem_classes="note")
+            live_method = gr.Dropdown(choices=ST.METHODS, value="cyclegan", label="Style-transfer model")
+            with gr.Accordion("Diffusion settings", open=False):
+                gr.Markdown("These settings apply to diffusion. CycleGAN uses its learned generator directly.")
+                with gr.Row():
+                    live_strength = gr.Slider(.1, 1., value=.5, step=.05, label="Denoising strength")
+                    live_steps = gr.Slider(10, 60, value=30, step=1, label="Denoising steps")
+                    live_guidance = gr.Slider(0, 20, value=7.5, step=.5, label="Prompt guidance")
+                    live_scale = gr.Slider(0, 2, value=1., step=.05, label="Trained LoRA weight")
+            live_seed = gr.Number(value=3407, minimum=0, maximum=2**32 - 1, precision=0, label="Random seed")
+            common = [live_method, live_strength, live_steps, live_guidance, live_scale, live_seed]
+            with gr.Tab("Image"):
+                with gr.Row():
+                    live_image = gr.Image(type="pil", label="Upload a soccer frame", sources=["upload"])
+                    live_image_comparison = gr.Image(label="Original | stylized", interactive=False)
+                run_image = gr.Button("Stylize image", variant="primary")
+                image_download = gr.File(label="Download stylized image")
+                image_status = gr.Markdown()
+                run_image.click(render_style_image, [live_image, *common],
+                                [live_image_comparison, image_download, image_status],
+                                concurrency_id="style-transfer", concurrency_limit=1)
+            with gr.Tab("Short video"):
+                gr.Markdown("Start with a **2-second preview**. Diffusion on a laptop can take minutes. "
+                            "Raise the sampling rate to **12 unique fps** for 24 fps playback. "
+                            "Original audio and detected broadcast overlays are retained; motion may flicker.")
+                live_video = gr.Video(label="Upload a soccer clip", sources=["upload"])
+                with gr.Row():
+                    video_start = gr.Number(value=0, minimum=0, label="Start at (seconds)")
+                    video_duration = gr.Slider(.5, 6, value=2, step=.5, label="Duration (seconds)")
+                    video_fps = gr.Dropdown(choices=[2, 4, 6, 12], value=4, label="Unique frames per second")
+                run_video = gr.Button("Stylize video preview", variant="primary")
+                live_video_comparison = gr.Video(label="Original | stylized", interactive=False)
+                video_download = gr.File(label="Download stylized video")
+                video_status = gr.Markdown()
+                run_video.click(render_style_video, [live_video, *common, video_start, video_duration, video_fps],
+                                [live_video_comparison, video_download, video_status],
+                                concurrency_id="style-transfer", concurrency_limit=1)
 
         with gr.Column(elem_classes="card"):
             with gr.Row(equal_height=False):
@@ -163,5 +229,7 @@ with gr.Blocks(title="FIFA Vision · Team 8", **BLOCKS_KW) as demo:
 
 
 if __name__ == "__main__":
-    allowed = [str(p) for p in (SHOTS_DIR, ANIME_DIR) if p is not None]
-    demo.launch(allowed_paths=allowed, **LAUNCH_KW)
+    ST.OUTPUTS.mkdir(parents=True, exist_ok=True)
+    allowed = [str(p) for p in (SHOTS_DIR, ANIME_DIR, ST.OUTPUTS) if p is not None]
+    demo.queue().launch(server_name="127.0.0.1", server_port=int(os.environ.get("DEMO_APP_PORT", "7860")),
+                        share=False, allowed_paths=allowed, **LAUNCH_KW)

@@ -1,2 +1,5 @@
 # Same packages as the deployed service (torch, torchvision, opencv, scikit-learn, pandas, gradio, ...)
 -r ../shot_goal_service/requirements.txt
+# Final trained style-transfer models (image and short-video inference).
+-r ../../3-Modeling/style-transfer/model_artifacts/requirements.txt
+gradio>=6.0,<7

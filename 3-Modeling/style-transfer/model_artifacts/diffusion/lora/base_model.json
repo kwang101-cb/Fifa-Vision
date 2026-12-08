@@ -1,0 +1,9 @@
+{
+  "repo_id": "gsdf/Counterfeit-V3.0",
+  "revision": "d8ce63b3eb8e9102e54b3fcc07f9cb7a28ef30fc",
+  "format": "single_file",
+  "license": "creativeml-openrail-m",
+  "filename": "Counterfeit-V3.0_fp32.safetensors",
+  "config_repo_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "config_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+}

@@ -12,7 +12,40 @@ links to the write-up and future deployments include it.
 Matched-input evaluation, source inspection, and independent-frame video previews are now
 implemented. Data-quality failures were found in the pilot's anime selection; see EVALUATION.md.
 
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-08
+
+## Local model artifacts and live demo
+
+Implemented on `model-ops-demo-app`, keeping the original trained checkpoints unchanged.
+`model_artifacts/` contains the exact CycleGAN training checkpoint (495,135,383 bytes),
+an extracted tensor-identical real→anime generator (45,517,364 bytes), the final rank-32
+LoRA (25,548,064 bytes), and the pinned Counterfeit fp32 base (5,672,794,774 bytes).
+Together with offline tokenizer/configuration files and requirements this is about 6.24 GB.
+`manifest.json` records file sizes and SHA-256 hashes. Large weights remain private and ignored
+by Git. `export_model_artifacts.py --profile KWANG_FEVM` recreates the package using the
+authenticated CLI and public base downloads, without copying credentials into code.
+
+The latest `4-Model-Ops/demo_app` offers final CycleGAN, final diffusion+LoRA, and the same
+diffusion base with the adapter disabled. It accepts images and video windows of up to six
+seconds. The default two-second/four-fps preview bounds laptop inference cost; 12 unique fps
+gives the existing 24 fps repeated-frame output. Overlay/audio handling reuses the existing
+video inference helper. Models load lazily, one family at a time, on CUDA/MPS/CPU; per-request
+settings, device, timings, output and comparison paths are saved locally under `outputs/`.
+The existing 35 saved diagnostic videos are also found automatically in `RawData/`.
+
+Preserved Diffusers 0.35.2, Transformers 4.56.2 and PEFT 0.17.1. The local mirror lacks
+Hugging Face Hub 0.36.0, so installation used its official source release; the app's lock file
+records this reproducibly. Offline validation also identified that Diffusers requires an
+explicit adapter `weight_name`; the local loader supplies it and uses `local_files_only=True`.
+Both image models and one-second videos passed on Apple MPS with Hugging Face offline flags.
+Every extracted CycleGAN tensor matches the original training checkpoint. LoRA changes the
+output, and disabling it restores a pixel-identical base prediction with the same seed.
+Nine regression tests passed. Real requests through the running Gradio app completed at the
+default settings: CycleGAN ~0.9 seconds and LoRA ~17.7 seconds per image, plus initial loading.
+The app is bound privately to `http://127.0.0.1:7860` with sharing disabled.
+
+No retraining, new benchmark claims or temporal model work was introduced. The existing
+independent-frame limitations and data-quality findings continue to apply.
 
 ## Presentation handoff and deferred temporal work
 
