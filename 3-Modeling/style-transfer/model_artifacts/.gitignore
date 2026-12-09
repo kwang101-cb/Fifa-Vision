@@ -1,7 +1,9 @@
-# Private, reproducible weight downloads stay on this computer.
+# Include only the final two trained inference artifacts in the submission.
 *.pt
 *.safetensors
 *.bin
 *.pkl
 *.partial
 .cache/
+!cyclegan/generator.safetensors
+!diffusion/lora/pytorch_lora_weights.safetensors
