@@ -183,7 +183,7 @@ def anime_dir() -> tuple[Path | None, list[Path]]:
 
 
 def heldout_anime_table() -> str:
-    t = pd.read_csv(HERE / "heldout_benchmark.csv")
+    t = pd.read_csv(ROOT / "3-Modeling/style-transfer/results/heldout_metrics.csv")
     rows = [[r.label, f"{r.kid:.4f}", f"{r.pose_pck:.2f}", f"{r.dino:.2f}",
              "n/a" if pd.isna(r.model_seconds_per_frame) else f"{r.model_seconds_per_frame:.2f}"]
             for r in t.itertuples()]

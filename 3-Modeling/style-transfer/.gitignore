@@ -1,5 +1,6 @@
-# Private / generated media and model artifacts
+# Generated media, execution records and training checkpoints
 artifacts/
+uploads/
 outputs/
 checkpoints/
 wandb/
@@ -18,3 +19,4 @@ uploads/*.tmp
 *.png
 *.jpg
 *.npz
+model_artifacts/validation.json

@@ -237,3 +237,7 @@ Raw_Data/
 
 # Isaac
 .isaac/
+
+# Local project history and generated assignment package
+/.submission_archive/
+/Fifa-Vision-submission.zip

@@ -54,15 +54,13 @@ def main() -> None:
     for directory in ("s2a", "data_prep", "eval", "track_a_cyclegan", "track_b_diffusers", "configs", "notebooks", "jobs"):
         files.extend(path for path in (PROJECT / directory).rglob("*")
                      if path.is_file() and path.suffix in {".py", ".yaml", ".json", ".md"})
-    files.extend(PROJECT / name for name in ("README.md", "WriteUp.md", "PresentationNotes.md", "PROGRESS.md", "EVALUATION.md", "requirements.txt"))
-    files.extend(PROJECT / name for name in ("ACTION_SHOTS.md", "manual_youtube_clips.md", "sync_action_shots.py")
+    files.extend(PROJECT / name for name in ("README.md", "requirements.txt"))
+    files.extend(PROJECT / name for name in ("manual_youtube_clips.md", "sync_action_shots.py")
                  if (PROJECT / name).is_file())
     created = {WORKSPACE, f"{WORKSPACE}/experiments"}
     for path in sorted(files):
         relative = path.relative_to(PROJECT)
         target = f"{WORKSPACE}/{relative.as_posix()}"
-        if relative.parts[0] == "notebooks" and path.stem in {"cycle_gan_scaffold", "diffusion_scaffold"}:
-            target = f"{WORKSPACE}/{path.name}"
         parent = str(Path(target).parent)
         if parent not in created:
             cli(args.profile, "workspace", "mkdirs", parent)

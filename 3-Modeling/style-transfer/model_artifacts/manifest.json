@@ -15,7 +15,6 @@
     "run_id": "135e8752bbdb4487bdd51c6b1d232054",
     "step": 3000,
     "rank": 32,
-    "source": "/Volumes/kwang_serverless_stable_catalog/kwang_fifa_vision/style_transfer_artifacts/runs/diffusion/135e8752bbdb4487bdd51c6b1d232054/checkpoints/step_003000",
     "base_model": {
       "repo_id": "gsdf/Counterfeit-V3.0",
       "revision": "d8ce63b3eb8e9102e54b3fcc07f9cb7a28ef30fc",
@@ -26,13 +25,8 @@
       "config_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
     }
   },
-  "format": "PyTorch state dict safetensors + SD1.5 single-file base + LoRA",
+  "format": "Final CycleGAN generator and LoRA adapter, in safetensors format",
   "files": [
-    {
-      "path": ".gitattributes",
-      "bytes": 117,
-      "sha256": "38b09e513ff6b4c9e8b19f0ed43e195107c6b3f880bb6bd3b65d1c5a94776a23"
-    },
     {
       "path": "cyclegan/config.json",
       "bytes": 431,
@@ -42,16 +36,6 @@
       "path": "cyclegan/generator.safetensors",
       "bytes": 45517364,
       "sha256": "0e0d9c58552f98277d40143aee2bd99b7344015c4966159f2bbdf40c42dff18a"
-    },
-    {
-      "path": "cyclegan/training_checkpoint.pt",
-      "bytes": 495135383,
-      "sha256": "8f7979168dba372af2c45199dd394db4d123315c2c7b716634771042ebfb62ac"
-    },
-    {
-      "path": "diffusion/base/Counterfeit-V3.0_fp32.safetensors",
-      "bytes": 5672794774,
-      "sha256": "17277fbe68541b183f48855f7998e72068e96dca55c102013a8cefed92aaaaa3"
     },
     {
       "path": "diffusion/base/README.md",
@@ -127,12 +111,16 @@
       "path": "requirements.txt",
       "bytes": 302,
       "sha256": "eb0e6d016f231072d6d96a50724c81498dd75e39aa9963cab133959e45bf5155"
-    },
-    {
-      "path": "validation.json",
-      "bytes": 1077,
-      "sha256": "f9dc97f6efcee913d5cd632973bf421c74b91b177b62e916b2649077793c9575"
     }
   ],
-  "total_bytes": 6240602303
+  "total_bytes": 72670952,
+  "trained_weight_bytes": 71065428,
+  "external_dependencies": [
+    {
+      "path": "diffusion/base/Counterfeit-V3.0_fp32.safetensors",
+      "repo_id": "gsdf/Counterfeit-V3.0",
+      "revision": "d8ce63b3eb8e9102e54b3fcc07f9cb7a28ef30fc",
+      "included_in_submission": false
+    }
+  ]
 }
