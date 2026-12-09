@@ -232,7 +232,8 @@ research/
 scripts/
 Raw_Data/
 /RawData/
-
+3-Modelling/PlayerTracking/
+/3-Modeling/PlayerTracking/
 
 # Isaac
 .isaac/
